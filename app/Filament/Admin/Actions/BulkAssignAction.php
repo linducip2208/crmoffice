@@ -20,7 +20,7 @@ class BulkAssignAction extends BulkAction
 
         $this
             ->label('Assign to User')
-            ->icon('heroicon-o-user-plus')
+            ->icon('tabler-user-plus')
             ->form([
                 Select::make('assigned_to')
                     ->label('User')

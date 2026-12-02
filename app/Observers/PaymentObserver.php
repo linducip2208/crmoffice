@@ -9,6 +9,9 @@ class PaymentObserver
 {
     public function saved(Payment $payment): void
     {
+        if (InvoiceCalculator::isDeferred()) {
+            return;
+        }
         if ($payment->invoice) {
             app(InvoiceCalculator::class)->recalculate($payment->invoice->fresh());
         }
@@ -16,6 +19,9 @@ class PaymentObserver
 
     public function deleted(Payment $payment): void
     {
+        if (InvoiceCalculator::isDeferred()) {
+            return;
+        }
         if ($payment->invoice) {
             app(InvoiceCalculator::class)->recalculate($payment->invoice->fresh());
         }

@@ -9,7 +9,7 @@ use Filament\Pages\Page;
 
 class TaskGantt extends Page
 {
-    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-chart-bar';
+    protected static string|\BackedEnum|null $navigationIcon = 'tabler-chart-bar';
     protected static ?string $navigationLabel = 'Gantt Chart';
     protected static string|\UnitEnum|null $navigationGroup = 'Proyek';
     protected static ?int $navigationSort = 6;

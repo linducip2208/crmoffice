@@ -5,13 +5,12 @@ namespace App\Filament\Admin\Pages;
 use App\Models\AuditLog;
 use App\Models\User;
 use Filament\Pages\Page;
-use Filament\Support\Icons\Heroicon;
 
 class AuditLogViewer extends Page
 {
     protected string $view = 'filament.admin.pages.audit-log';
 
-    protected static string|\BackedEnum|null $navigationIcon = Heroicon::OutlinedShieldCheck;
+    protected static string|\BackedEnum|null $navigationIcon = 'tabler-shield-check';
 
     protected static ?string $navigationLabel = 'Audit Log';
 

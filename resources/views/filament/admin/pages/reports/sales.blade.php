@@ -15,7 +15,7 @@
     <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
         <div class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-4">
             <div class="text-xs font-semibold uppercase tracking-wide text-gray-500">Total Invoiced</div>
-            <div class="mt-2 text-2xl font-bold text-indigo-600">Rp {{ number_format($stats['total_invoiced'], 0, ',', '.') }}</div>
+            <div class="mt-2 text-2xl font-bold text-emerald-600">Rp {{ number_format($stats['total_invoiced'], 0, ',', '.') }}</div>
             <div class="text-xs text-gray-500 mt-1">{{ $stats['invoice_count'] }} invoices</div>
         </div>
         <div class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-4">

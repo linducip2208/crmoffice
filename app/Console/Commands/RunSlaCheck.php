@@ -26,7 +26,8 @@ class RunSlaCheck extends Command
             ->where('first_response_due_at', '<', $now)
             ->whereNull('closed_at')
             ->whereNull('sla_first_response_notified_at')
-            ->get();
+            ->orderBy('id')
+            ->lazyById(200);
 
         $total += $this->notifyBreaches($breachedFirstResponse, 'sla_first_response_notified_at', $now, $processed);
 
@@ -36,7 +37,8 @@ class RunSlaCheck extends Command
             ->where('resolve_due_at', '<', $now)
             ->whereNull('closed_at')
             ->whereNull('sla_resolve_notified_at')
-            ->get();
+            ->orderBy('id')
+            ->lazyById(200);
 
         $total += $this->notifyBreaches($breachedResolve, 'sla_resolve_notified_at', $now, $processed);
 
@@ -50,22 +52,33 @@ class RunSlaCheck extends Command
      * Dengan begitu tiket yang sama tidak memicu notifikasi + webhook
      * berulang setiap menit (breach storm), walau command jalan berkali-kali.
      *
-     * @param  Collection<int, Ticket>  $tickets
+     * @param  iterable<int, Ticket>  $tickets
      * @param  Collection<int, bool>  $processed
      */
-    private function notifyBreaches(Collection $tickets, string $notifiedColumn, Carbon $now, Collection $processed): int
+    private function notifyBreaches(iterable $tickets, string $notifiedColumn, Carbon $now, Collection $processed): int
     {
-        if ($tickets->isEmpty()) {
+        $ids = [];
+        $buffer = [];
+
+        foreach ($tickets as $ticket) {
+            $ids[] = $ticket->id;
+            $buffer[] = $ticket;
+        }
+
+        if (empty($ids)) {
             return 0;
         }
 
-        Ticket::query()
-            ->whereIn('id', $tickets->pluck('id'))
-            ->update([$notifiedColumn => $now]);
+        // Bulk update first so concurrent runs don't double-notify.
+        foreach (array_chunk($ids, 500) as $chunk) {
+            Ticket::query()
+                ->whereIn('id', $chunk)
+                ->update([$notifiedColumn => $now]);
+        }
 
         $dispatched = 0;
 
-        foreach ($tickets as $ticket) {
+        foreach ($buffer as $ticket) {
             // Tiket yang breach first-response DAN resolve cukup 1 event per run.
             if ($processed->has($ticket->id)) {
                 continue;

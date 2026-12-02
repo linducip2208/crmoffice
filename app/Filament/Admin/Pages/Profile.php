@@ -3,7 +3,6 @@
 namespace App\Filament\Admin\Pages;
 
 use Filament\Pages\Page;
-use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Facades\Hash;
 use PragmaRX\Google2FA\Google2FA;
 
@@ -11,7 +10,7 @@ class Profile extends Page
 {
     protected string $view = 'filament.admin.pages.profile';
 
-    protected static string|\BackedEnum|null $navigationIcon = Heroicon::OutlinedUserCircle;
+    protected static string|\BackedEnum|null $navigationIcon = 'tabler-user';
 
     protected static ?string $navigationLabel = 'My Profile';
 

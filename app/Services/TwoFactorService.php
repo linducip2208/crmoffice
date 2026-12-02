@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\User;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use PragmaRX\Google2FA\Google2FA;
 
@@ -83,7 +84,12 @@ class TwoFactorService
 
         try {
             return Crypt::decryptString($user->two_factor_secret);
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
+            Log::warning('TwoFactorService: failed to decrypt 2FA secret', [
+                'user_id' => $user->getKey(),
+                'error' => $e->getMessage(),
+            ]);
+
             return null;
         }
     }

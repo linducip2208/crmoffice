@@ -4,9 +4,10 @@ namespace App\Filament\Admin\Resources\Proposals\Schemas;
 
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
 class ProposalForm
@@ -23,9 +24,10 @@ class ProposalForm
                     ->relationship('client', 'id'),
                 Select::make('lead_id')
                     ->relationship('lead', 'name'),
-                Textarea::make('content')
+                RichEditor::make('content')
                     ->required()
-                    ->columnSpanFull(),
+                    ->columnSpanFull()
+                    ->helperText('Merge tags tersedia: {{client_name}}, {{date}}, {{proposal_number}}, {{total}}. AI draft akan mengisi konten HTML di sini — review sebelum simpan.'),
                 TextInput::make('total')
                     ->required()
                     ->numeric()

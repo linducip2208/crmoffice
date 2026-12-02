@@ -16,7 +16,7 @@
             :disabled="loading || !rawNotes.trim()"
             x-html="loading ? spinner : '✨ Generate dengan AI'"
             class="inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-white shadow-sm transition disabled:opacity-50"
-            :class="loading ? 'bg-gray-400 cursor-wait' : 'bg-gradient-to-r from-indigo-500 to-violet-600 hover:from-indigo-600 hover:to-violet-700'"
+            :class="loading ? 'bg-gray-400 cursor-wait' : 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700'"
         ></button>
         <span x-show="error" x-text="error" class="text-sm text-danger-600"></span>
     </div>

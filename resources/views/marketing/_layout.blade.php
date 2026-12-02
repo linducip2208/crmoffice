@@ -26,6 +26,7 @@
     <meta name="twitter:description" content="{{ $description ?? '' }}">
     <meta name="twitter:image" content="{{ asset('marketing/og.svg') }}">
 
+    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <meta name="theme-color" content="#059669">
 

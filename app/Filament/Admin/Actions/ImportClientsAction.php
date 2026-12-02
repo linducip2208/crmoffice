@@ -23,7 +23,7 @@ class ImportClientsAction extends Action
 
         $this
             ->label('Import CSV')
-            ->icon('heroicon-o-arrow-up-tray')
+            ->icon('tabler-upload')
             ->color('gray')
             ->modalDescription('Upload CSV with columns: company_name, email, phone, address, city, state, zip, country, industry, website')
             ->form([

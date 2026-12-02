@@ -36,7 +36,7 @@ class MeetingNotesAction extends Action
 
         $this
             ->label('Catat Meeting')
-            ->icon('heroicon-o-microphone')
+            ->icon('tabler-microphone')
             ->color('primary')
             ->modalHeading('Catat Meeting — AI')
             ->modalWidth('3xl')

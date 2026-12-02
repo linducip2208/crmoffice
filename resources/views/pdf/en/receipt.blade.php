@@ -9,7 +9,7 @@
   body{font-family:'Inter',system-ui,sans-serif;color:#0f172a;font-size:13px;line-height:1.6}
   .wrap{max-width:500px;margin:0 auto;padding:32px 28px}
   .header{text-align:center;margin-bottom:28px}
-  .header h1{font-size:22px;font-weight:800;color:#4f46e5;letter-spacing:-.02em}
+  .header h1{font-size:22px;font-weight:800;color:#059669;letter-spacing:-.02em}
   .header .meta{font-size:12px;color:#64748b;margin-top:4px}
   .divider{border:none;border-top:2px dashed #e5e7eb;margin:20px 0}
   table{width:100%;border-collapse:collapse;font-size:13px}

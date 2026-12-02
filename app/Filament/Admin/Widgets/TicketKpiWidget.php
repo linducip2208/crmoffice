@@ -3,30 +3,32 @@
 namespace App\Filament\Admin\Widgets;
 
 use App\Models\Ticket;
-use App\Models\TicketReply;
-use Carbon\Carbon;
+use App\Services\DashboardMetrics;
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
+use Illuminate\Support\Facades\Cache;
 
 class TicketKpiWidget extends BaseWidget
 {
     use DashboardWidgetFilter;
 
     protected static ?int $sort = 5;
-    protected ?string $pollingInterval = '60s';
+    protected ?string $pollingInterval = '300s';
 
     protected function getStats(): array
     {
-        $openTickets = Ticket::query()
-            ->whereNull('resolved_at')
-            ->whereNull('closed_at')
-            ->count();
+        return Cache::remember('dashboard:ticket_kpi', 300, fn () => $this->buildStats());
+    }
 
+    protected function buildStats(): array
+    {
+        $openTickets = DashboardMetrics::openTickets();
+
+        $today = now()->toDateString();
         $dueToday = Ticket::query()
             ->whereNull('first_response_at')
             ->whereNotNull('first_response_due_at')
-            ->whereDate('first_response_due_at', '<=', now()->toDateString())
-            ->whereDate('first_response_due_at', '>=', now()->toDateString())
+            ->whereBetween('first_response_due_at', [$today.' 00:00:00', $today.' 23:59:59'])
             ->count();
 
         $breachedSla = Ticket::query()
@@ -35,13 +37,10 @@ class TicketKpiWidget extends BaseWidget
             ->where('first_response_due_at', '<', now())
             ->count();
 
-        $avgResponseMinutes = (int) Ticket::query()
-            ->join('ticket_replies', 'tickets.id', '=', 'ticket_replies.ticket_id')
-            ->whereNotNull('tickets.first_response_at')
-            ->selectRaw('AVG(TIMESTAMPDIFF(MINUTE, ticket_replies.created_at, tickets.first_response_at)) as avg_minutes')
-            ->value('avg_minutes');
+        $avgResponseMinutes = DashboardMetrics::ticketAvgResponse();
+        $avgMinutes = (int) ($avgResponseMinutes ?? 0);
 
-        $hours = $avgResponseMinutes > 0 ? round($avgResponseMinutes / 60, 1) : 0;
+        $hours = $avgMinutes > 0 ? round($avgMinutes / 60, 1) : 0;
 
         return [
             Stat::make('Open Tickets', (string) $openTickets)

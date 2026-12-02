@@ -3,13 +3,12 @@
 namespace App\Filament\Admin\Pages;
 
 use Filament\Pages\Page;
-use Filament\Support\Icons\Heroicon;
 
 class WebToLeadSnippet extends Page
 {
     protected string $view = 'filament.admin.pages.web-to-lead-snippet';
 
-    protected static string|\BackedEnum|null $navigationIcon = Heroicon::OutlinedCodeBracket;
+    protected static string|\BackedEnum|null $navigationIcon = 'tabler-code';
 
     protected static ?string $navigationLabel = 'Web-to-Lead Embed';
 

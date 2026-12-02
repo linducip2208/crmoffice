@@ -21,7 +21,7 @@ class EditProposal extends EditRecord
             DraftWithAi::make(),
             Action::make('saveAsTemplate')
                 ->label('Save as Template')
-                ->icon('heroicon-o-bookmark')
+                ->icon('tabler-bookmark')
                 ->color('warning')
                 ->requiresConfirmation()
                 ->modalDescription('Mark this proposal as a template for reuse. The current content will be preserved.')

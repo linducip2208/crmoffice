@@ -19,7 +19,7 @@ class ListInvoices extends ListRecords
 
             Action::make('exportCsv')
                 ->label('Export CSV')
-                ->icon('heroicon-o-arrow-down-tray')
+                ->icon('tabler-download')
                 ->color('success')
                 ->action(function (CsvExportService $csv) {
                     return $csv->download(

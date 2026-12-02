@@ -8,6 +8,7 @@ use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use App\Filament\Admin\Widgets\KpiOverviewWidget;
 use App\Filament\Admin\Widgets\TicketKpiWidget;
+use App\Filament\Pages\Auth\Login;
 use App\Filament\Admin\Widgets\MyTasksTable;
 use App\Filament\Admin\Widgets\PendingInvoicesTable;
 use App\Filament\Admin\Widgets\RecentLeadsTable;
@@ -38,7 +39,7 @@ class AdminPanelProvider extends PanelProvider
         return $panel
             ->id('admin')
             ->path('admin')
-            ->login()
+            ->login(Login::class)
             ->renderHook(
                 PanelsRenderHook::AUTH_LOGIN_FORM_AFTER,
                 fn (): \Illuminate\Contracts\View\View => view('filament.auth.login-demo-box'),
@@ -56,7 +57,8 @@ class AdminPanelProvider extends PanelProvider
                 fn (): \Illuminate\Contracts\View\View => view('filament.admin.partials.ai-chat-assistant'),
             )
             ->brandName(fn () => config('app.name'))
-            ->brandLogo(fn () => new HtmlString('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" width="48" height="48"><rect width="48" height="48" rx="12" fill="url(#lg)"/><path d="M14 20l6-6 8 8-6 6-8-8z" fill="#fff" opacity="0.9"/><path d="M22 27l6-6 8 8-6 6-8-8z" fill="#fff" opacity="0.6"/><defs><linearGradient id="lg" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#10b981"/><stop offset="1" stop-color="#0d9488"/></linearGradient></defs></svg>'))
+            ->favicon(asset('favicon.svg'))
+            ->brandLogo(fn () => new HtmlString('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" width="32" height="32" aria-hidden="true"><rect width="48" height="48" rx="12" fill="url(#lg)"/><path d="M14 20l6-6 8 8-6 6-8-8z" fill="#fff" opacity="0.9"/><path d="M22 27l6-6 8 8-6 6-8-8z" fill="#fff" opacity="0.6"/><defs><linearGradient id="lg" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#10b981"/><stop offset="1" stop-color="#0d9488"/></linearGradient></defs></svg>'))
             ->colors([
                 'primary' => Color::Emerald,
                 'gray' => Color::Stone,

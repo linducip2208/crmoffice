@@ -6,16 +6,16 @@
 <style>
   @page { margin: 32px 36px; }
   body { font-family: DejaVu Sans, sans-serif; font-size: 11px; color: #1e293b; line-height: 1.5; }
-  h1 { font-size: 28px; margin: 0; color: #4f46e5; letter-spacing: -.02em; }
+  h1 { font-size: 28px; margin: 0; color: #059669; letter-spacing: -.02em; }
   .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid #e5e7eb; }
-  .brand { font-size: 13px; font-weight: 700; color: #4f46e5; }
+  .brand { font-size: 13px; font-weight: 700; color: #059669; }
   .meta { text-align: right; font-size: 11px; color: #475569; }
   .subject { font-size: 22px; font-weight: 700; margin: 16px 0 12px; color: #0f172a; }
   .recipient { background: #f8fafc; padding: 14px; border-radius: 8px; margin-bottom: 18px; font-size: 11px; }
   .body { line-height: 1.7; }
-  .value-box { background: #eef2ff; border-radius: 10px; padding: 18px; margin-top: 24px; text-align: center; }
-  .value-box .label { font-size: 11px; color: #6366f1; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
-  .value-box .amount { font-size: 26px; font-weight: 800; color: #4f46e5; margin-top: 4px; }
+  .value-box { background: #ecfdf5; border-radius: 10px; padding: 18px; margin-top: 24px; text-align: center; }
+  .value-box .label { font-size: 11px; color: #10b981; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+  .value-box .amount { font-size: 26px; font-weight: 800; color: #059669; margin-top: 4px; }
   .sig-block { margin-top: 32px; padding-top: 20px; border-top: 1px solid #e5e7eb; }
   .sig-block .sig-by { font-size: 13px; font-weight: 700; }
   .sig-block .sig-meta { font-size: 10px; color: #94a3b8; margin-top: 4px; }

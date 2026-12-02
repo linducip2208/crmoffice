@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use App\Services\LicenseClient;
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Symfony\Component\HttpFoundation\Response;
 
 class RequirePair
@@ -18,7 +19,12 @@ class RequirePair
         }
 
         $domain = strtolower($request->getHost());
-        $data   = $this->client->verify($domain);
+
+        // Cached 10 minutes per domain; LicenseClient::verify() itself is
+        // cached too and schedules the marketplace heartbeat after response.
+        $data = Cache::remember('license:pair:'.$domain, 600, function () use ($domain) {
+            return $this->client->verify($domain);
+        });
 
         if ($data) {
             $request->attributes->set('license', $data);

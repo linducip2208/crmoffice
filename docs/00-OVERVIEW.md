@@ -11,7 +11,7 @@
 
 `crmoffice` adalah **self-hostable, multi-tenant-capable Business CRM** untuk agency, freelancer, dan SMB yang menggantikan CRM PHP lawas dengan:
 
-- UX modern (**Filament 5** admin + Inertia/Vue 3 portal) — bukan jQuery-era PHP.
+- UX modern (**Filament 5** admin + portal Blade — bukan jQuery-era PHP). Inertia/Vue hanya tersisa di 3 halaman auth portal (login/accept/invitation); `Portal/Dashboard.vue` orphan dan seluruh halaman ber-auth adalah Blade — arah ke depan konsolidasi penuh ke Blade.
 - Modular yang bersih — setiap modul bisa di-disable per tenant.
 - **No vendor lock-in** untuk integrasi — semua provider (payment, mail, SMS, storage, LLM) bersifat dinamis, owner input sendiri di admin UI.
 - **SEO-ready out of the box** — 140+ programmatic SEO routes untuk acquisition.
@@ -35,7 +35,7 @@
 |---|---|---|
 | Stack | CodeIgniter 3 + jQuery | Laravel 11 + Vue 3 + Filament 3 |
 | Admin UX | Custom jQuery tables, slow | Filament 3 (modern, fast, accessible) |
-| Customer portal | Bootstrap 4 + jQuery | Inertia + Vue 3 + Tailwind |
+| Customer portal | Bootstrap 4 + jQuery | Blade (ber-auth) + Inertia/Vue hanya untuk 3 halaman auth; Dashboard.vue orphan |
 | Payment integrations | Hardcoded per gateway (Stripe class, Paypal class, Midtrans class, …) | **Format-based dynamic adapters** — user input credentials di admin |
 | Provider lock-in | Hardcoded mail/SMS/storage in code | Fully dynamic — user pilih dan input |
 | pSEO / Marketing | None — only license-protected dashboard | **Public pSEO site bundled** (Best CRM for X, Alternatives to Y, Compare A vs B) |
@@ -82,7 +82,7 @@
 
 ## 5. Tech Stack (One-Liner)
 
-**Laravel 11** + **MySQL 8** + **Filament 3** (admin) + **Inertia/Vue 3 + Tailwind** (portal & marketing) + **Redis + Horizon** (queue/cache) + **Meilisearch** (search) + **Sanctum** (API auth) + **Spatie Permission + MediaLibrary** + **dompdf/Browsershot** (PDF). Flutter mobile app deferred to Phase 2.
+**Laravel 11** + **MySQL 8** + **Filament 3** (admin) + **Blade + Tailwind** (portal ber-auth & marketing/pSEO; Inertia/Vue 3 hanya untuk 3 halaman auth portal) + **Redis + Horizon** (queue/cache) + **Meilisearch** (search) + **Sanctum** (API auth) + **Spatie Permission + MediaLibrary** + **dompdf** (PDF — satu-satunya renderer; tidak ada Browsershot). Flutter mobile app deferred to Phase 2.
 
 Full rationale → [11-TECH-STACK.md](./11-TECH-STACK.md)
 

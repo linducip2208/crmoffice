@@ -25,7 +25,7 @@ class EditInvoice extends EditRecord
         return [
             Action::make('generateReminder')
                 ->label('Generate Reminder Message')
-                ->icon('heroicon-o-chat-bubble-bottom-center-text')
+                ->icon('tabler-message-circle')
                 ->color('warning')
                 ->visible(function () {
                     $record = $this->record;
@@ -67,7 +67,7 @@ class EditInvoice extends EditRecord
 
             Action::make('recordPayment')
                 ->label('Record Payment')
-                ->icon('heroicon-o-banknotes')
+                ->icon('tabler-cash')
                 ->color('success')
                 ->visible(fn () => ! in_array($this->record->status, ['paid', 'void']))
                 ->form([
@@ -108,7 +108,7 @@ class EditInvoice extends EditRecord
 
             Action::make('markPaid')
                 ->label('Mark as Paid (full)')
-                ->icon('heroicon-o-check-circle')
+                ->icon('tabler-circle-check')
                 ->color('success')
                 ->visible(fn () => $this->record->balance_due > 0 && ! in_array($this->record->status, ['paid', 'void']))
                 ->requiresConfirmation()
@@ -125,7 +125,7 @@ class EditInvoice extends EditRecord
 
             Action::make('void')
                 ->label('Void')
-                ->icon('heroicon-o-x-circle')
+                ->icon('tabler-circle-x')
                 ->color('danger')
                 ->visible(fn () => $this->record->status !== 'void')
                 ->requiresConfirmation()
@@ -138,19 +138,19 @@ class EditInvoice extends EditRecord
 
             Action::make('downloadPdf')
                 ->label('Download PDF')
-                ->icon('heroicon-o-document-arrow-down')
+                ->icon('tabler-download')
                 ->color('info')
                 ->url(fn () => '/admin/invoices/' . $this->record->id . '/pdf', shouldOpenInNewTab: true),
 
             Action::make('viewPdf')
                 ->label('Preview PDF')
-                ->icon('heroicon-o-eye')
+                ->icon('tabler-eye')
                 ->color('gray')
                 ->url(fn () => '/admin/invoices/' . $this->record->id . '/pdf/preview', shouldOpenInNewTab: true),
 
             Action::make('publicLink')
                 ->label('Copy Public Link')
-                ->icon('heroicon-o-link')
+                ->icon('tabler-link')
                 ->color('gray')
                 ->url(fn () => url("/public/invoices/{$this->record->public_token}"), shouldOpenInNewTab: true),
 

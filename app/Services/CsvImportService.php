@@ -3,39 +3,52 @@
 namespace App\Services;
 
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\LazyCollection;
 
 class CsvImportService
 {
     protected array $errors = [];
 
     /**
-     * Parse a CSV file and return header + rows.
+     * Parse a CSV file via streaming (fgetcsv + LazyCollection) so large
+     * files never load the whole content into memory with file().
      *
      * @return array{header: array, rows: array}
      */
     public function parse(string $filePath): array
     {
-        $lines = file($filePath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-
-        if (empty($lines)) {
+        $handle = @fopen($filePath, 'r');
+        if ($handle === false) {
             return ['header' => [], 'rows' => []];
         }
 
-        $header = array_map(fn ($h) => trim(strtolower($h)), str_getcsv(array_shift($lines), escape: "\\"));
+        try {
+            $header = null;
 
-        $rows = [];
-        foreach ($lines as $line) {
-            $row = str_getcsv($line, escape: "\\");
-            if (count($row) !== count($header)) {
-                continue;
-            }
-            $data = @array_combine($header, $row);
-            if ($data) {
-                $rows[] = $data;
-            }
+            $rows = LazyCollection::make(function () use ($handle, &$header) {
+                while (($row = fgetcsv($handle, escape: "\\")) !== false) {
+                    // Skip blank lines.
+                    if ($row === [null] || $row === []) {
+                        continue;
+                    }
+                    if ($header === null) {
+                        $header = array_map(fn ($h) => trim(strtolower((string) $h)), $row);
+                        continue;
+                    }
+                    if (count($row) !== count($header)) {
+                        continue;
+                    }
+                    $data = @array_combine($header, $row);
+                    if ($data) {
+                        yield $data;
+                    }
+                }
+            })->all();
+
+            return ['header' => $header ?? [], 'rows' => $rows];
+        } finally {
+            fclose($handle);
         }
-
-        return ['header' => $header, 'rows' => $rows];
     }
 
     /**

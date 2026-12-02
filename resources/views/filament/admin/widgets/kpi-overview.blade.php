@@ -1,9 +1,9 @@
 @php
     $categories = [
-        ['icon' => 'heroicon-o-banknotes', 'title' => 'Revenue', 'items' => $revenue],
-        ['icon' => 'heroicon-o-users', 'title' => 'CRM', 'items' => $crm],
-        ['icon' => 'heroicon-o-folder-open', 'title' => 'Projects', 'items' => $projects],
-        ['icon' => 'heroicon-o-lifebuoy', 'title' => 'Support', 'items' => $support],
+        ['icon' => 'tabler-cash', 'title' => 'Revenue', 'items' => $revenue],
+        ['icon' => 'tabler-users', 'title' => 'CRM', 'items' => $crm],
+        ['icon' => 'tabler-folder', 'title' => 'Projects', 'items' => $projects],
+        ['icon' => 'tabler-lifebuoy', 'title' => 'Support', 'items' => $support],
     ];
 @endphp
 

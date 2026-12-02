@@ -14,47 +14,17 @@
         <div class="text-stone-400 text-xs hidden md:block">⋯</div>
     </div>
 
-    {{-- Screenshot or fallback --}}
+    {{-- Screenshot if file exists, otherwise honest preview placeholder (no screenshot committed yet) --}}
     @if ($exists)
         <img src="{{ asset($src) }}" alt="{{ $alt }}" class="w-full block" loading="lazy">
     @else
-        {{-- Placeholder skeleton saat screenshot belum digenerate --}}
-        <div class="relative bg-gradient-to-br from-stone-50 to-stone-100 aspect-[16/10] flex flex-col">
-            <div class="flex h-full">
-                <div class="w-48 border-r border-stone-200 p-3 hidden md:block">
-                    <div class="h-6 bg-gradient-to-br from-emerald-500 to-teal-600 rounded mb-4 w-20"></div>
-                    <div class="text-[9px] uppercase tracking-wider text-stone-400 font-bold mt-3 mb-2">CRM</div>
-                    @foreach (['Clients', 'Leads', 'Activities'] as $item)
-                        <div class="h-3 bg-stone-200 rounded mb-2 w-24"></div>
-                    @endforeach
-                    <div class="text-[9px] uppercase tracking-wider text-stone-400 font-bold mt-4 mb-2">Sales</div>
-                    @foreach (['Estimates', 'Invoices', 'Payments'] as $item)
-                        <div class="h-3 bg-stone-200 rounded mb-2 w-28"></div>
-                    @endforeach
-                </div>
-                <div class="flex-1 p-4">
-                    <div class="h-5 bg-stone-300 rounded mb-4 w-1/3"></div>
-                    <div class="grid grid-cols-3 gap-3 mb-4">
-                        @for ($i = 0; $i < 3; $i++)
-                            <div class="h-16 bg-white rounded-lg border border-stone-200 p-2">
-                                <div class="h-2 bg-stone-200 rounded mb-2 w-2/3"></div>
-                                <div class="h-5 bg-gradient-to-r from-emerald-200 to-teal-200 rounded w-1/2"></div>
-                            </div>
-                        @endfor
-                    </div>
-                    <div class="h-32 bg-white rounded-lg border border-stone-200 p-2">
-                        <div class="h-2 bg-stone-200 rounded mb-2 w-1/4"></div>
-                        @for ($i = 0; $i < 4; $i++)
-                            <div class="flex gap-2 my-2">
-                                <div class="h-2.5 bg-stone-100 rounded flex-1"></div>
-                                <div class="h-2.5 bg-stone-100 rounded w-16"></div>
-                                <div class="h-2.5 bg-stone-100 rounded w-12"></div>
-                            </div>
-                        @endfor
-                    </div>
-                </div>
+        {{-- Ilustrasi pratinjau — bukan screenshot asli. Buka URL live untuk tampilan sebenarnya. --}}
+        <div class="relative bg-gradient-to-br from-emerald-50 via-teal-50 to-stone-100 aspect-[16/10] flex flex-col items-center justify-center text-center px-8 py-10">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-lg shadow-emerald-600/20 mb-4" aria-hidden="true">
+                <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 5a2 2 0 012-2h12a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm2 4h12M8 3v4"/></svg>
             </div>
-            <div class="absolute bottom-2 right-3 text-[9px] uppercase tracking-wider font-mono text-stone-400 opacity-60">{{ basename($src ?? 'screenshot.png') }}</div>
+            <p class="text-base font-bold text-stone-800">{{ $alt }}</p>
+            <p class="mt-1.5 text-sm text-stone-500 max-w-md leading-relaxed">Pratinjau ilustrasi — screenshot belum tersedia. Buka <span class="font-mono text-[13px] text-stone-700">{{ $url }}</span> untuk tampilan live aplikasi.</p>
         </div>
     @endif
 </div>

@@ -18,6 +18,7 @@ class Contact extends Authenticatable
     protected $fillable = [
         'client_id', 'first_name', 'last_name', 'email', 'phone', 'position',
         'is_primary', 'portal_access', 'password',
+        'invitation_token', 'invitation_expires_at',
         'receives_invoice_emails', 'receives_ticket_emails', 'receives_project_emails',
         'locale',
     ];

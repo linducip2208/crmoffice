@@ -6,9 +6,9 @@
 <style>
   @page { margin: 32px 36px; }
   body { font-family: DejaVu Sans, sans-serif; font-size: 11px; color: #1e293b; line-height: 1.5; }
-  h1 { font-size: 28px; margin: 0; color: #4f46e5; letter-spacing: -.02em; }
+  h1 { font-size: 28px; margin: 0; color: #059669; letter-spacing: -.02em; }
   .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 28px; }
-  .brand { font-size: 14px; font-weight: 700; color: #4f46e5; margin-bottom: 4px; }
+  .brand { font-size: 14px; font-weight: 700; color: #059669; margin-bottom: 4px; }
   .muted { color: #64748b; }
   .meta { text-align: right; font-size: 11px; }
   .meta strong { display: inline-block; min-width: 70px; }
@@ -23,7 +23,7 @@
   .totals tr td { padding: 5px 8px; font-size: 11px; }
   .totals tr td.label { text-align: right; color: #64748b; }
   .totals tr td.val { text-align: right; min-width: 100px; }
-  .totals tr.grand td { font-size: 14px; font-weight: 700; color: #4f46e5; border-top: 2px solid #4f46e5; padding-top: 8px; }
+  .totals tr.grand td { font-size: 14px; font-weight: 700; color: #059669; border-top: 2px solid #059669; padding-top: 8px; }
   .status { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
   .status-paid { background: #dcfce7; color: #15803d; }
   .status-sent, .status-partial { background: #fef3c7; color: #92400e; }
@@ -60,7 +60,7 @@
   </div>
   <div class="col" style="text-align:right">
     <h3>Total Tagihan</h3>
-    <div style="font-size:24px;font-weight:800;color:#4f46e5">{{ $invoice->currency->symbol ?? 'Rp' }} {{ number_format($invoice->balance_due, 2, ',', '.') }}</div>
+    <div style="font-size:24px;font-weight:800;color:#059669">{{ $invoice->currency->symbol ?? 'Rp' }} {{ number_format($invoice->balance_due, 2, ',', '.') }}</div>
     @if($invoice->status !== 'paid' && $invoice->due_date)
       <div class="muted" style="font-size:10px;margin-top:4px">Jatuh tempo {{ $invoice->due_date->format('d M Y') }}</div>
     @endif

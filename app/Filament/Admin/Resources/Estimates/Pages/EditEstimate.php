@@ -20,7 +20,7 @@ class EditEstimate extends EditRecord
         return [
             Action::make('convertToInvoice')
                 ->label('Convert to Invoice')
-                ->icon('heroicon-o-arrow-right-circle')
+                ->icon('tabler-circle-arrow-right')
                 ->color('success')
                 ->visible(fn () => ! $this->record->converted_invoice_id)
                 ->requiresConfirmation()
@@ -39,7 +39,7 @@ class EditEstimate extends EditRecord
 
             Action::make('viewInvoice')
                 ->label('View Linked Invoice')
-                ->icon('heroicon-o-document-currency-dollar')
+                ->icon('tabler-receipt')
                 ->color('info')
                 ->visible(fn () => (bool) $this->record->converted_invoice_id)
                 ->url(fn () => '/admin/invoices/' . $this->record->converted_invoice_id . '/edit'),

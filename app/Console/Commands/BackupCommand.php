@@ -40,19 +40,28 @@ class BackupCommand extends Command
             ];
             $env = $db['password'] ? ['MYSQL_PWD' => $db['password']] : null;
 
+            // Stream mysqldump output straight to disk instead of buffering
+            // the whole dump string in memory.
+            $out = @fopen($sqlFile, 'wb');
+            if ($out === false) {
+                $this->error('Cannot open dump file for writing: '.$sqlFile);
+
+                return self::FAILURE;
+            }
+
             $process = new Process($cmd, null, $env);
             $process->setTimeout(600);
-            $sql = '';
-            $process->run(function ($_, $buffer) use (&$sql) {
-                $sql .= $buffer;
+            $process->run(function ($_, $buffer) use ($out) {
+                fwrite($out, $buffer);
             });
+            fclose($out);
 
             if (! $process->isSuccessful()) {
+                @unlink($sqlFile);
                 $this->error('mysqldump failed: '.$process->getErrorOutput());
 
                 return self::FAILURE;
             }
-            file_put_contents($sqlFile, $sql);
         } else {
             $this->warn('Backup: non-mysql connection — skipping DB dump.');
         }
@@ -73,8 +82,18 @@ class BackupCommand extends Command
             return self::FAILURE;
         }
 
-        $bytes = file_get_contents(storage_path("app/$archive.tmp"));
-        Storage::disk($disk)->put($archive, $bytes);
+        // Stream the archive to the disk instead of loading it fully into memory.
+        $stream = @fopen(storage_path("app/$archive.tmp"), 'rb');
+        if ($stream === false) {
+            $this->error('Cannot open archive for reading.');
+
+            return self::FAILURE;
+        }
+
+        Storage::disk($disk)->writeStream($archive, $stream);
+        if (is_resource($stream)) {
+            fclose($stream);
+        }
         unlink(storage_path("app/$archive.tmp"));
 
         if (file_exists($sqlFile)) {

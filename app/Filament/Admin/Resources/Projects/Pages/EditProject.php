@@ -25,7 +25,7 @@ class EditProject extends EditRecord
 
             Action::make('invoiceTime')
                 ->label('Invoice Tracked Time')
-                ->icon('heroicon-o-clock')
+                ->icon('tabler-clock')
                 ->color('success')
                 ->requiresConfirmation()
                 ->modalDescription('Generate a draft invoice from all billable, uninvoiced time entries on this project.')

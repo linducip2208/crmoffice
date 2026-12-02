@@ -15,80 +15,75 @@
 
 @section('content')
 <div class="min-h-[calc(100vh-200px)] grid lg:grid-cols-2 gap-0 -mx-4">
-    {{-- Left: hero brand panel --}}
-    <div class="hidden lg:flex relative bg-gradient-to-br from-blue-700 via-blue-800 to-slate-900 p-12 flex-col justify-between overflow-hidden">
+    {{-- Left: hero brand panel (identitas tunggal ada di header marketing._layout) --}}
+    <div class="hidden lg:flex relative bg-gradient-to-br from-emerald-700 via-emerald-800 to-teal-900 p-12 flex-col justify-between overflow-hidden rounded-2xl">
         <div class="absolute inset-0 opacity-30"
-             style="background-image: radial-gradient(circle at 30% 20%, rgba(59,130,246,.4), transparent 50%), radial-gradient(circle at 70% 80%, rgba(37,99,235,.3), transparent 50%);"></div>
-        <div class="absolute -bottom-20 -right-20 text-[20rem] opacity-10">💼</div>
+             style="background-image: radial-gradient(circle at 30% 20%, rgba(16,185,129,.45), transparent 50%), radial-gradient(circle at 70% 80%, rgba(13,148,136,.35), transparent 50%);"></div>
 
-        <div class="relative">
-            <a href="{{ route('home') }}" class="flex items-center gap-2 text-white">
-                <span class="w-9 h-9 rounded-lg bg-white/20 backdrop-blur text-white font-extrabold flex items-center justify-center shadow-md">c</span>
-                <span class="font-extrabold text-2xl tracking-tight">{{ $appName }}</span>
-            </a>
+        <div class="relative text-white pt-4">
+            <p class="text-xs font-bold uppercase tracking-widest text-emerald-200/80 mb-4">Self-hostable Business CRM</p>
+            <h2 class="text-5xl font-extrabold leading-tight mb-4 tracking-tight">Kelola Bisnis Tanpa Batas</h2>
+            <p class="text-emerald-100/90 text-lg leading-relaxed mb-8 max-w-md">CRM self-hosted lengkap untuk agency, freelancer, dan SMB. Clients, leads, invoices, projects, tickets — semua dalam satu dashboard.</p>
+            <ul class="grid grid-cols-3 gap-4 max-w-md list-none p-0 m-0">
+                <li class="bg-white/10 p-4 rounded-2xl ring-1 ring-white/10">
+                    <div class="text-xs font-bold">CRM Lengkap</div>
+                </li>
+                <li class="bg-white/10 p-4 rounded-2xl ring-1 ring-white/10">
+                    <div class="text-xs font-bold">Self-Hosted</div>
+                </li>
+                <li class="bg-white/10 p-4 rounded-2xl ring-1 ring-white/10">
+                    <div class="text-xs font-bold">BYO Integrasi</div>
+                </li>
+            </ul>
         </div>
 
-        <div class="relative text-white">
-            <h2 class="text-5xl font-bold leading-tight mb-4">Kelola Bisnis Tanpa Batas 🚀</h2>
-            <p class="text-blue-100 text-lg leading-relaxed mb-8 max-w-md">CRM self-hosted lengkap untuk agency, freelancer, dan SMB. Clients, leads, invoices, projects, tickets — semua dalam satu dashboard.</p>
-            <div class="grid grid-cols-3 gap-4 max-w-md">
-                <div class="bg-white/10 backdrop-blur p-4 rounded-2xl">
-                    <div class="text-3xl mb-1">💼</div>
-                    <div class="text-xs font-medium">CRM Lengkap</div>
-                </div>
-                <div class="bg-white/10 backdrop-blur p-4 rounded-2xl">
-                    <div class="text-3xl mb-1">⚡</div>
-                    <div class="text-xs font-medium">Self-Hosted</div>
-                </div>
-                <div class="bg-white/10 backdrop-blur p-4 rounded-2xl">
-                    <div class="text-3xl mb-1">🔌</div>
-                    <div class="text-xs font-medium">BYO Integrasi</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="relative text-blue-200/50 text-xs">
+        <div class="relative text-emerald-200/50 text-xs">
             &copy; {{ date('Y') }} {{ $appName }} &middot; Powered by Laravel
         </div>
     </div>
 
     {{-- Right: login form --}}
-    <div class="flex items-center justify-center p-8 lg:p-16">
+    <div class="flex items-center justify-center p-6 sm:p-8 lg:p-16">
         <div class="w-full max-w-md">
-            <h1 class="text-4xl font-bold text-slate-900 mb-2">Masuk</h1>
-            <p class="text-slate-500 mb-8">Masuk ke dashboard {{ $appName }}.</p>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-stone-900 mb-2 tracking-tight">Masuk</h1>
+            <p class="text-stone-500 mb-8">Masuk ke dashboard {{ $appName }}.</p>
 
             @if ($errors->any())
-                <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl text-sm text-red-700">
+                <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl text-sm text-red-700" role="alert" aria-live="assertive">
                     @foreach ($errors->all() as $err)
-                        <div>&#9888;&#65039; {{ $err }}</div>
+                        <div>{{ $err }}</div>
                     @endforeach
                 </div>
             @endif
 
-            <form method="POST" action="{{ route('login') }}" class="space-y-4">
+            <form method="POST" action="{{ route('login') }}" class="space-y-4" x-data="{ show: false, loading: false }" x-on:submit="loading = true">
                 @csrf
                 <div>
-                    <label class="block text-sm font-medium text-slate-700 mb-2">Email</label>
-                    <input type="email" name="email" value="{{ old('email') }}" required autofocus
+                    <label for="email" class="block text-sm font-medium text-stone-700 mb-2">Email</label>
+                    <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="email"
                            placeholder="email@example.com"
-                           class="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl focus:ring-4 focus:ring-blue-100 focus:border-blue-500 transition outline-none">
+                           class="w-full px-4 py-3 bg-white border border-stone-300 rounded-xl focus:ring-4 focus:ring-emerald-100 focus:border-emerald-500 transition outline-none">
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-slate-700 mb-2">Password</label>
-                    <input type="password" name="password" required
-                           placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;"
-                           class="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl focus:ring-4 focus:ring-blue-100 focus:border-blue-500 transition outline-none">
+                    <label for="password" class="block text-sm font-medium text-stone-700 mb-2">Password</label>
+                    <div class="relative">
+                        <input id="password" :type="show ? 'text' : 'password'" name="password" required autocomplete="current-password"
+                               placeholder="••••••••"
+                               class="w-full px-4 py-3 pr-12 bg-white border border-stone-300 rounded-xl focus:ring-4 focus:ring-emerald-100 focus:border-emerald-500 transition outline-none">
+                        <button type="button" x-on:click="show = !show" :aria-label="show ? 'Sembunyikan password' : 'Tampilkan password'" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-stone-500 hover:text-stone-800 px-2 py-1 rounded">
+                            <span x-text="show ? 'Sembunyi' : 'Lihat'"></span>
+                        </button>
+                    </div>
                 </div>
                 <div class="flex items-center justify-between">
-                    <label class="flex items-center gap-2 text-sm text-slate-600 cursor-pointer">
-                        <input type="checkbox" name="remember" value="1" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                    <label class="flex items-center gap-2 text-sm text-stone-600 cursor-pointer">
+                        <input type="checkbox" name="remember" value="1" class="rounded border-stone-300 text-emerald-600 focus:ring-emerald-500">
                         Ingatkan saya
                     </label>
-                    <span class="text-sm text-slate-400">Lupa password? Hubungi administrator</span>
+                    <span class="text-sm text-stone-400">Lupa password? Hubungi administrator</span>
                 </div>
-                <button type="submit" class="w-full py-3.5 bg-gradient-to-br from-blue-500 to-blue-700 text-white font-semibold rounded-xl shadow-lg shadow-blue-500/30 hover:shadow-xl hover:shadow-blue-500/50 active:scale-[0.98] transition">
-                    Masuk &rarr;
+                <button type="submit" :disabled="loading" class="w-full py-3.5 bg-gradient-to-br from-emerald-600 to-teal-600 text-white font-semibold rounded-xl shadow-lg shadow-emerald-500/30 hover:brightness-105 active:scale-[0.98] transition disabled:opacity-60">
+                    <span x-text="loading ? 'Memproses…' : 'Masuk →'"></span>
                 </button>
             </form>
 

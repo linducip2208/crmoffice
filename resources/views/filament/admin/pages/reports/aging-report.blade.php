@@ -30,7 +30,7 @@
     <div class="grid grid-cols-2 gap-4 mb-6">
         <div class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-4">
             <div class="text-xs font-semibold uppercase tracking-wide text-gray-500">Total Outstanding</div>
-            <div class="mt-2 text-2xl font-bold text-indigo-600">Rp {{ number_format($total['total'], 0, ',', '.') }}</div>
+            <div class="mt-2 text-2xl font-bold text-emerald-600">Rp {{ number_format($total['total'], 0, ',', '.') }}</div>
             <div class="text-xs text-gray-500 mt-1">{{ $total['count'] }} unpaid invoices</div>
         </div>
     </div>
@@ -82,7 +82,7 @@
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <script src="{{ asset('vendor/chartjs/chart.umd.min.js') }}"></script>
     <script>
         (function() {
             const ctx = document.getElementById('agingChart');

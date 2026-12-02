@@ -43,6 +43,13 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Sistem ikon Tabler lokal (tanpa package/CDN) — tidak boleh menggagalkan boot.
+        try {
+            \App\Support\TablerFilamentIcons::boot();
+        } catch (\Throwable) {
+            //
+        }
+
         $this->configureRateLimiters();
 
         // Total recalc observers

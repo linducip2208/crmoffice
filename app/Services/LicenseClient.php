@@ -29,10 +29,30 @@ class LicenseClient
 
     /**
      * Returns decoded signed_payload data, or null if missing/tampered/invalid.
-     * Performs heartbeat-on-stale (24h) with grace fallback (7d).
+     * Result cached 10 minutes per domain; heartbeat deferred until after
+     * response so requests never block on marketplace HTTP.
      */
     public function verify(string $domain): ?array
     {
+        $domain = strtolower($domain);
+
+        $data = Cache::remember('license:verify:'.$domain, 600, function () use ($domain) {
+            return $this->verifyFresh($domain);
+        });
+
+        if ($data) {
+            $this->heartbeatAfterResponse($data);
+        }
+
+        return $data;
+    }
+
+    /**
+     * Uncached verification: lock read + domain/expiry checks.
+     */
+    public function verifyFresh(string $domain): ?array
+    {
+        $domain = strtolower($domain);
         $payload = $this->readLock($domain);
         if (!$payload) return null;
 
@@ -40,7 +60,7 @@ class LicenseClient
         if (!$data) return null;
 
         // Domain mismatch (file moved)
-        if (($data['domain'] ?? null) !== strtolower($domain)) {
+        if (($data['domain'] ?? null) !== $domain) {
             return null;
         }
 
@@ -48,8 +68,6 @@ class LicenseClient
         if (!empty($data['expires_at']) && strtotime($data['expires_at']) < time()) {
             return null;
         }
-
-        $this->maybeHeartbeat($data);
 
         return $data;
     }
@@ -90,9 +108,13 @@ class LicenseClient
         // Encrypt + write to lock file
         $this->writeLock($signed, $domain);
 
-        // Reset heartbeat cache so we don't immediately ping again
+        // Reset heartbeat cache so we don't immediately ping again.
         Cache::put(self::HEARTBEAT_KEY, now()->timestamp, now()->addDays(7));
         Cache::forget(self::GRACE_KEY);
+
+        // Invalidate cached verifications for this domain.
+        Cache::forget('license:verify:'.strtolower($domain));
+        Cache::forget('license:pair:'.strtolower($domain));
 
         return ['ok' => true, 'data' => $signed['data']];
     }
@@ -103,11 +125,25 @@ class LicenseClient
         if (file_exists($path)) @unlink($path);
         Cache::forget(self::HEARTBEAT_KEY);
         Cache::forget(self::GRACE_KEY);
-    }
-
-    // ─────────────────────────────────────────────────────────────────
+    }    // ─────────────────────────────────────────────────────────────────
     // Heartbeat
     // ─────────────────────────────────────────────────────────────────
+
+    /**
+     * Schedule the stale-heartbeat check to run after the response is sent,
+     * so marketplace latency never blocks the request. Throttled to the
+     * configured heartbeat interval (default 24h) with 7d offline grace.
+     */
+    private function heartbeatAfterResponse(array $data): void
+    {
+        if (app()->runningInConsole()) {
+            return;
+        }
+
+        app()->terminating(function () use ($data) {
+            $this->maybeHeartbeat($data);
+        });
+    }
 
     private function maybeHeartbeat(array $data): void
     {

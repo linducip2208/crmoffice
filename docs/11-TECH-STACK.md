@@ -62,8 +62,7 @@ Alternatives considered:
 
 | Choice | Why |
 |---|---|
-| **dompdf** (default) | Pure PHP, no system deps; fast enough for invoices/proposals |
-| **Browsershot (Puppeteer)** | Optional opt-in via setting; needed for complex layouts (Phase 3+) |
+| **dompdf** (`barryvdh/laravel-dompdf`) | Pure PHP, no system deps; fast enough for invoices/proposals/contracts. Satu-satunya renderer PDF yang terpasang (verifikasi `composer.json`) — tidak ada Browsershot/Puppeteer, tidak ada setting driver PDF. |
 
 ### Authentication
 
@@ -106,7 +105,7 @@ Reconsider: actually use `spatie/laravel-medialibrary` if image conversions (ava
 | `league/flysystem-aws-s3-v3` | S3 driver |
 | `phpoffice/phpspreadsheet` | CSV/XLSX import-export |
 | `phpmailer/phpmailer` | Already in Laravel — for advanced SMTP edge cases |
-| `webklex/php-imap` | IMAP poll for inbound email |
+| `webklex/php-imap` | IMAP poll for inbound email — **DEFERRED, not installed**; canonical path is the inbound-email webhook |
 | `spatie/laravel-query-builder` | API filter/sort/include conventions |
 | `dedoc/scramble` (or `darkaonline/l5-swagger`) | OpenAPI doc generation |
 
@@ -138,13 +137,16 @@ Reconsider: actually use `spatie/laravel-medialibrary` if image conversions (ava
 
 ## 3. Customer Portal & Marketing
 
-### Customer Portal — **Inertia + Vue 3 + Tailwind**
+### Customer Portal — **Blade (ber-auth) + Inertia/Vue hanya untuk auth**
 
-Per stack-lock skill recommendation (balanced, modern, interactive UX). Reasons:
-- Customer portal benefits from snappy interactivity (invoice browsing, ticket conversation thread)
-- Single SPA-like feel without separate API ceremony
-- Tailwind matches Filament for visual consistency
-- Vue 3 Composition API → reusable composables (`useInvoices`, `useTickets`)
+**Realita implementasi (jujur, per audit 18-B5):** seluruh halaman portal ber-auth (invoices, projects, tickets, dashboard) adalah **Blade** (`resources/views/portal/`, controller `app/Http/Controllers/Portal/`). Inertia/Vue hanya dipakai di **3 halaman auth**: `Portal/Login.vue`, `Portal/AcceptInvitation.vue`, `Portal/InvalidInvitation.vue` via `PortalAuthController` (Inertia::render). `Portal/Dashboard.vue` **orphan** — tidak di-route, dashboard portal yang live adalah Blade (`portal/dashboard.blade.php` + `_announcement-banner`). Arah ke depan: **konsolidasi ke Blade** (tutup celah dua mental model); Vue auth dipertahankan hanya selama belum ada alasan migrasi.
+
+Alasan Blade untuk halaman ber-auth:
+- Tidak ada kebutuhan SPA interaktif yang membenarkan hydration cost di halaman invoice/project/ticket customer.
+- Konsisten dengan marketing/pSEO yang memang Blade-only (SEO + TTFB).
+- Satu pola form/auth (Blade + session guard `customer`) untuk seluruh portal kecuali 3 halaman auth di atas.
+
+**Trade-off:** dua frontend mental model (Vue untuk 3 halaman auth, Blade untuk sisanya). Diterima sementara; target akhir satu model (Blade).
 
 ### Marketing Site / pSEO — **Blade + Tailwind (no Inertia)**
 
@@ -328,14 +330,14 @@ Pipeline file: `.github/workflows/ci.yml`.
 | Framework | Laravel 11 | Stack-lock |
 | DB | MySQL 8 | Stack-lock |
 | Admin UI | Filament 3 | Recommended in stack-lock |
-| Customer Portal | Inertia + Vue 3 + Tailwind | User chose in initial scoping |
+| Customer Portal | Blade (ber-auth) + Inertia/Vue 3 hanya untuk 3 halaman auth; Dashboard.vue orphan | Portal authPages |
 | Marketing/pSEO | Blade + Tailwind + Alpine | Architecture override for SEO perf |
 | Search | Meilisearch | Stack-lock recommended |
 | Queue | Horizon | Stack-lock recommended |
 | Cache | Redis | Stack-lock recommended |
 | Auth | Sanctum | Standard |
 | RBAC | spatie/laravel-permission | Standard |
-| PDF | dompdf default, Browsershot opt-in | Pragmatic |
+| PDF | dompdf only (`barryvdh/laravel-dompdf`) | Pragmatic |
 | Mobile | Flutter (Phase 2) | Stack-lock |
 | Object storage | S3-compatible (dynamic) | Global rule |
 | Email | SMTP / REST (dynamic) | Global rule |

@@ -11,14 +11,13 @@ use App\Models\LeadStatus;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
-use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
 class LeadStatusResource extends Resource
 {
     protected static ?string $model = LeadStatus::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedFlag;
+    protected static string|BackedEnum|null $navigationIcon = 'tabler-flag';
 
     protected static ?string $navigationLabel = 'Lead Statuses';
 

@@ -32,8 +32,8 @@ $waNumber = '0812-9605-2010';
     <p>One-time payment. Tidak ada biaya bulanan. Tidak ada per-user fee. Beli sekali, pakai selamanya.</p>
     <div class="cards">
       @foreach($sc['pricing_tiers'] as $tier)
-      <div class="card" style="border-width:{{ $loop->index === 1 ? '2px' : '1px' }};border-color:{{ $loop->index === 1 ? '#4f46e5' : '#e5e7eb' }}">
-        @if($loop->index === 1)<div style="position:absolute;top:-10px;right:16px;padding:4px 12px;background:#4f46e5;color:#fff;border-radius:99px;font-size:11px;font-weight:700">POPULER</div>@endif
+      <div class="card" style="border-width:{{ $loop->index === 1 ? '2px' : '1px' }};border-color:{{ $loop->index === 1 ? '#059669' : '#e5e7eb' }}">
+        @if($loop->index === 1)<div style="position:absolute;top:-10px;right:16px;padding:4px 12px;background:#059669;color:#fff;border-radius:99px;font-size:11px;font-weight:700">POPULER</div>@endif
         <h3 style="margin-top:0">{{ $tier['name'] }}</h3>
         <div style="font-size:28px;font-weight:800;color:#0f172a;margin:8px 0 4px">{{ $tier['price'] }}</div>
         <p style="font-size:13px;color:#64748b;margin-bottom:12px">{{ $tier['description'] }}</p>
@@ -42,7 +42,7 @@ $waNumber = '0812-9605-2010';
           <li style="padding:4px 0;font-size:13px;color:#334155">✓ {{ $f }}</li>
           @endforeach
         </ul>
-        <a href="{{ $wa }}" target="_blank" rel="noopener" style="display:block;text-align:center;padding:10px;background:#4f46e5;color:#fff;border-radius:8px;font-weight:600;text-decoration:none;font-size:14px">Pesan via WhatsApp</a>
+        <a href="{{ $wa }}" target="_blank" rel="noopener" style="display:block;text-align:center;padding:10px;background:#059669;color:#fff;border-radius:8px;font-weight:600;text-decoration:none;font-size:14px">Pesan via WhatsApp</a>
       </div>
       @endforeach
     </div>
@@ -81,7 +81,7 @@ $waNumber = '0812-9605-2010';
     <h2>⚖️ crmoffice vs Kompetitor</h2>
     <table class="compare-table">
       <thead>
-        <tr><th>Kriteria</th><th style="background:#eef2ff">crmoffice</th><th>HubSpot</th><th>Zoho CRM</th></tr>
+        <tr><th>Kriteria</th><th style="background:#ecfdf5">crmoffice</th><th>HubSpot</th><th>Zoho CRM</th></tr>
       </thead>
       <tbody>
         <tr><td>Self-Hosted</td><td class="win">✓</td><td>✗</td><td>✗</td></tr>

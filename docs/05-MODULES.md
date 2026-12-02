@@ -351,8 +351,8 @@ Per-module feature spec, key flows, and screens. Use together with [02-ERD.md](.
 
 **Flows**
 - **New ticket via web (portal)** → save → assign per department default → notify assignee
-- **New ticket via email pipe**:
-  - `PollEmailInboxForTicketReplies` scheduled job polls IMAP / fetches Mailgun route inbox
+- **New ticket via email pipe (canonical: inbound webhook)**:
+  - Provider webhook `POST /webhooks/inbound-email/{token}` (Mailgun/Postmark/SendGrid parse) → ticket pipe. IMAP polling is **DEFERRED** — `crmoffice:poll-inbound-email` is a no-op stub and its schedule is disabled in `routes/console.php`; there is no `PollEmailInboxForTicketReplies` job.
   - Parse subject untuk existing ticket reference `[#NUMBER]` → if found, append as reply
   - Else create new ticket → match `email_from` to existing contact → if matched, link client+contact; else create as anonymous
   - Attachments processed (validate, virus scan optional, store)
@@ -548,9 +548,8 @@ Configurable in settings:
 All entities can have files via polymorphic `files.attachable_*`. UI: drag-drop uploader with progress, virus scan (optional), preview thumbnails for images.
 
 ### Email pipe (inbound)
-- **Mode A: IMAP poll** — config IMAP host/user/pass per department, polled every 2 min
-- **Mode B: Webhook route** — provider sends to `/webhooks/inbound-email/{token}` (Mailgun, Postmark format)
-- Both can run simultaneously
+- **Mode A: IMAP poll — DEFERRED (stub).** No IMAP library installed; `crmoffice:poll-inbound-email` is a no-op and its schedule is commented out. Do not present as working.
+- **Mode B (canonical): Webhook route** — provider sends to `/webhooks/inbound-email/{token}` (Mailgun, Postmark format)
 
 ### Public links security
 - Token = `Str::random(40)` (alpha-num)

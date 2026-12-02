@@ -8,7 +8,7 @@
     <div class="fi-section-header rc-header">
         <div>
             <h3 class="fi-section-header-heading">{{ static::$heading ?? 'Revenue' }}</h3>
-            <p class="fi-section-header-description">Paid vs outstanding — tren pendapatan bulanan</p>
+            <p class="fi-section-header-description">Paid vs outstanding — {{ $periodLabel ?? 'tren pendapatan bulanan' }}</p>
         </div>
 
         <div class="rc-periods" role="group" aria-label="Pilih rentang waktu">
@@ -66,6 +66,12 @@
             </div>
 
             <div class="rc-canvas-wrap">
+                @if(empty($hasData))
+                    <div class="flex flex-col items-center justify-center h-full text-center py-10" role="status">
+                        <p class="text-sm font-semibold text-stone-700">Belum ada data pendapatan</p>
+                        <p class="text-xs text-stone-500 mt-1">Buat invoice pertama untuk melihat tren di sini. <a href="/admin/invoices/create" class="text-emerald-700 font-semibold hover:underline">Buat invoice →</a></p>
+                    </div>
+                @endif
                 <canvas x-ref="canvas" aria-label="Grafik pendapatan bulanan" role="img"></canvas>
                 <div style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">
                     @foreach ($months as $i => $label)

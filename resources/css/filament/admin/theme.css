@@ -1,5 +1,6 @@
 @import 'tailwindcss' source(none);
 @import '../../../../vendor/filament/filament/resources/css/theme.css';
+@import '../../tabler/tokens.css';
 
 @source '../../../../app/Filament';
 @source '../../../../resources/views/filament';
@@ -12,7 +13,8 @@
 
 @layer base {
     html { font-feature-settings: 'cv11','ss01','ss03'; }
-    body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+    body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; background-color: #fafaf9; }
+    :focus-visible { outline: 2px solid #059669; outline-offset: 2px; border-radius: 6px; }
 
     /* Palet hangat + aksen emerald — konsisten dengan landing page. */
     :root {
@@ -27,6 +29,13 @@
         --crm-line-soft: 245 245 244;    /* stone-100 */
         --crm-surface: 255 255 255;
         --crm-surface-soft: 250 250 249; /* stone-50 */
+        --crm-radius-sm: 8px;
+        --crm-radius-md: 12px;
+        --crm-radius-lg: 14px;
+        --crm-shadow-sm: 0 1px 2px rgba(28,25,23,.05);
+        --crm-shadow-md: 0 4px 16px -4px rgba(28,25,23,.08);
+        --crm-control-h: 42px;
+        --crm-app-bg: #fafaf9;
     }
 }
 
@@ -562,3 +571,131 @@
 .dark .gantt .lower-text { fill: #d6d3d1; }
 .dark .gantt-container .popup-wrapper { background: #1c1917; color: #e7e5e4; }
 .dark .gantt-container .popup-wrapper .pointer { border-top-color: #1c1917; }
+
+/* ============================================================ */
+/* TABLER PORT — adaptasi pola POS Retail (token tb-*, ikon     */
+/* outline lokal, sidebar gelap, topbar putih solid, tombol     */
+/* flat, tabel radius 10 + header uppercase). Primary tetap      */
+/* emerald identitas CRM.                                       */
+/* ============================================================ */
+:root {
+    --crm-navy: #0a1f1c;
+    --crm-navy-2: #12332c;
+    --crm-nav-active: #059669;
+    --crm-nav-label: #8fb5ab;
+    --crm-nav-icon: #c9e4dc;
+}
+
+body, .fi-main { background: var(--tb-bg); }
+
+/* ---- Sidebar gelap ---- */
+.fi-sidebar {
+    background: var(--crm-navy) !important;
+    border-right: 1px solid var(--crm-navy);
+    scrollbar-color: rgba(201, 228, 220, 0.25) transparent;
+}
+.fi-sidebar-header { background: transparent; border-bottom: 1px solid rgba(201, 228, 220, 0.14); }
+.fi-sidebar-header .fi-logo { color: #ffffff; }
+.fi-sidebar-group-label { color: var(--crm-nav-label); }
+.dark .fi-sidebar-group-label { color: var(--crm-nav-label); }
+.fi-sidebar-item { margin: 1px 8px; }
+.fi-sidebar .fi-sidebar-item-button,
+.fi-sidebar-item .fi-sidebar-item-btn {
+    border-radius: 8px;
+    min-height: 38px;
+    color: #ffffff;
+    font-size: 13px;
+}
+.fi-sidebar-item-button:hover, .fi-sidebar-item .fi-sidebar-item-btn:hover { background: var(--crm-navy-2); color: #ffffff; transform: none; }
+.fi-sidebar-item-active > .fi-sidebar-item-button,
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background: var(--crm-nav-active);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+.fi-sidebar-item-active > .fi-sidebar-item-button::before { display: none; }
+.fi-sidebar-item .fi-sidebar-item-icon { color: var(--crm-nav-icon); width: 18px; height: 18px; }
+.fi-sidebar-item.fi-active .fi-sidebar-item-icon,
+.fi-sidebar-item .fi-sidebar-item-btn:hover .fi-sidebar-item-icon { color: #ffffff; }
+.fi-sidebar-item .fi-sidebar-item-label { color: #ffffff; }
+.fi-sidebar-item.fi-active .fi-sidebar-item-label,
+.fi-sidebar-item .fi-sidebar-item-btn:hover .fi-sidebar-item-label { color: #ffffff; }
+.fi-sidebar-group-collapse-btn { color: var(--crm-nav-label) !important; }
+.dark .fi-sidebar { background: #07120f !important; border-right-color: rgba(255,255,255,0.06); }
+.dark .fi-sidebar-item.fi-active > .fi-sidebar-item-btn { background: var(--crm-nav-active); color: #fff; }
+
+/* ---- Pencarian menu (filter sisi klien) ---- */
+.fi-sidebar-search { position: relative; margin: 4px 12px 8px; }
+.fi-sidebar-search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--crm-nav-label); pointer-events: none; }
+.fi-sidebar-search-input { width: 100%; min-height: 36px; padding: 6px 10px 6px 32px; font-size: 13px; color: #ffffff; background: rgba(201, 228, 220, 0.1); border: 1px solid rgba(201, 228, 220, 0.2); border-radius: 8px; }
+.fi-sidebar-search-input::placeholder { color: var(--crm-nav-label); }
+.fi-sidebar-search-input:focus { outline: none; border-color: var(--crm-nav-active); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.35); background: rgba(201, 228, 220, 0.14); }
+.fi-sidebar::-webkit-scrollbar { width: 8px; }
+.fi-sidebar::-webkit-scrollbar-thumb { background: rgba(201, 228, 220, 0.22); border-radius: 8px; }
+
+/* ---- Topbar putih solid 56px ---- */
+.fi-topbar { min-height: 56px; background: #ffffff !important; border-bottom: 1px solid var(--tb-border); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.dark .fi-topbar { background: #101614 !important; border-bottom-color: rgba(255, 255, 255, 0.07); }
+
+/* ---- Section / card ---- */
+.fi-section { border-radius: 10px; box-shadow: var(--tb-shadow-sm); border: 1px solid var(--tb-border); }
+.fi-section:hover { box-shadow: var(--tb-shadow); }
+.fi-section-header { padding: 16px 20px; }
+.fi-section-content-ctn > .fi-section-content { padding: 20px; }
+
+/* ---- Stats ---- */
+.fi-wi-stats-overview-stat { border-radius: 10px; background: #ffffff !important; border: 1px solid var(--tb-border); box-shadow: var(--tb-shadow-sm); padding: 14px 16px; }
+.fi-wi-stats-overview-stat:hover { transform: none; border-color: var(--tb-border); box-shadow: var(--tb-shadow-sm); }
+.fi-wi-stats-overview-stat-value { font-weight: 800 !important; font-size: 22px !important; letter-spacing: -0.01em; color: var(--tb-body) !important; font-variant-numeric: tabular-nums; }
+.fi-wi-stats-overview-stat-label { font-size: 12px !important; color: var(--tb-muted) !important; text-transform: none; letter-spacing: 0; }
+.fi-wi-stats-overview-stat-description { font-size: 12px !important; }
+@media (min-width: 1024px) {
+    .fi-wi-stats-overview .fi-grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ---- Tabel ---- */
+.fi-ta-ctn { border: 1px solid var(--tb-border); border-radius: 10px; overflow: hidden; background: #ffffff; box-shadow: var(--tb-shadow-sm); }
+.fi-ta-header-cell { background: var(--tb-bg); }
+.fi-ta-row { border-bottom: 1px solid var(--tb-border); }
+.fi-ta-row:hover { background: rgba(5, 150, 105, 0.04); }
+.fi-ta-cell { padding: 10px 14px; font-size: 13px; color: var(--tb-body); }
+.fi-ta-cell .font-mono, .fi-ta-text-item .font-mono { font-variant-numeric: tabular-nums; }
+.fi-pagination { padding: 12px 16px; }
+
+/* ---- Page header ---- */
+.fi-page-header-heading { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; color: var(--tb-body); }
+.fi-page-sub-heading, .fi-section-header-description { font-size: 13px; color: var(--tb-muted); }
+
+/* ---- Badge pill Tabler ---- */
+.fi-badge { border-radius: 999px !important; font-weight: 600 !important; font-size: 11px !important; padding: 2px 10px !important; }
+
+/* ---- Tombol flat ---- */
+.fi-btn { border-radius: 8px !important; font-weight: 600 !important; min-height: 36px; }
+.fi-btn:active { transform: translateY(1px); }
+.fi-btn-color-primary.fi-btn-style-filled,
+.fi-btn-color-primary:not(.fi-btn-style-outlined):not(.fi-btn-style-ghost) {
+    background: var(--tb-primary); box-shadow: none; border: 0;
+}
+.fi-btn-color-primary.fi-btn-style-filled:hover,
+.fi-btn-color-primary:not(.fi-btn-style-outlined):not(.fi-btn-style-ghost):hover { transform: none; filter: none; background: var(--tb-primary-dark); box-shadow: none; }
+.fi-btn:focus-visible { outline: 2px solid var(--tb-primary); outline-offset: 2px; }
+
+/* ---- Form ---- */
+.fi-input, .fi-input-wrp, .fi-select-input, .fi-textarea { border-radius: 8px !important; }
+.fi-input:focus, .fi-input-wrp input:focus, .fi-select-input:focus, .fi-textarea:focus,
+input.fi-input:focus, select.fi-select-input:focus, textarea.fi-textarea:focus {
+    border-width: 1.5px; border-color: var(--tb-primary) !important; box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12) !important; outline: none;
+}
+
+/* ---- Modal mobile + touch ---- */
+.fi-modal-window { max-width: 94vw !important; }
+.fi-dropdown-panel { max-width: 90vw; }
+@media (pointer: coarse) {
+    .fi-sidebar-item button, .fi-sidebar-item a { min-height: 44px; padding: 10px 14px; }
+    .fi-btn { min-height: 44px; }
+    .fi-icon-btn { min-width: 44px; min-height: 44px; }
+}
+
+/* ---- Login split: radius Tabler ---- */
+.fi-login-form { border-radius: 10px; box-shadow: var(--tb-shadow); border: 1px solid var(--tb-border); }

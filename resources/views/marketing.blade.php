@@ -197,12 +197,15 @@
             </div>
         </div>
 
-        {{-- Screenshot produk utama --}}
+        {{-- Pratinjau produk (ilustrasi bila screenshot belum tersedia) --}}
         <div class="relative mt-14 md:mt-16 max-w-6xl mx-auto">
             <div class="absolute -inset-x-10 -top-10 bottom-6 hero-glow pointer-events-none"></div>
             <div class="relative">
                 @include('marketing.partials.browser-frame', ['url' => '/admin', 'src' => $screenPath('dashboard.png'), 'exists' => $screenExists('dashboard.png'), 'alt' => 'Dashboard crmoffice'])
             </div>
+            @if (! $screenExists('dashboard.png'))
+                <p class="mt-3 text-center text-xs text-stone-500">Pratinjau di atas ilustrasi — login demo untuk melihat tampilan live.</p>
+            @endif
         </div>
     </div>
 
@@ -305,7 +308,7 @@
         <div class="text-center max-w-3xl mx-auto mb-16">
             <span class="text-xs uppercase tracking-wider font-bold text-emerald-700">{{ __('crm.marketing.features_label') }}</span>
             <h2 class="mt-3 text-3xl md:text-5xl font-extrabold tracking-tight text-balance text-stone-900">{{ __('crm.marketing.features_title') }}</h2>
-            <p class="mt-4 text-lg text-stone-600 max-w-2xl mx-auto">8 modul utama, semua sudah jadi & terintegrasi. Bukan janji "akan datang" — buka panel sekarang dan kerjain.</p>
+            <p class="mt-4 text-lg text-stone-600 max-w-2xl mx-auto">8 modul utama yang sudah bisa dipakai di panel admin. Pratinjau di bawah ini ilustrasi — buka panel untuk tampilan live.</p>
         </div>
 
         <div class="space-y-24 md:space-y-32">
@@ -349,7 +352,12 @@
                     @if ($screenExists($g['file']))
                         <img src="{{ asset($screenPath($g['file'])) }}" alt="{{ $g['caption'] }}" class="w-full h-40 object-cover object-top group-hover:scale-[1.03] transition-transform duration-500" loading="lazy">
                     @else
-                        <div class="w-full h-40 shimmer flex items-center justify-center text-stone-400 text-[10px] uppercase tracking-wider font-mono">{{ $g['file'] }}</div>
+                        <div class="w-full h-40 bg-gradient-to-br from-emerald-50 via-teal-50 to-stone-100 flex flex-col items-center justify-center text-center px-4 py-6">
+                            <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-md shadow-emerald-600/20 mb-2" aria-hidden="true">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4-4 4 4 4-6 4 4M4 5h16a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1z"/></svg>
+                            </span>
+                            <span class="text-xs font-semibold text-stone-600">Ilustrasi — lihat live di admin</span>
+                        </div>
                     @endif
                     <div class="px-3.5 py-3 text-[13px] font-medium text-stone-700 border-t border-stone-100">{{ $g['caption'] }}</div>
                 </div>

@@ -11,7 +11,6 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
-use Filament\Support\Icons\Heroicon;
 use Filament\Tables;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
@@ -21,7 +20,7 @@ class SurveyResource extends Resource
 {
     protected static ?string $model = Survey::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClipboardDocumentList;
+    protected static string|BackedEnum|null $navigationIcon = 'tabler-clipboard-list';
 
     protected static ?string $navigationLabel = 'Surveys';
 
@@ -54,7 +53,7 @@ class SurveyResource extends Resource
             ->actions([
                 Action::make('viewResults')
                     ->label('Results')
-                    ->icon(Heroicon::OutlinedChartBar)
+                    ->icon('tabler-chart-bar')
                     ->color('gray')
                     ->url(fn (Survey $record): string => SurveyResource::getUrl('results', ['record' => $record])),
             ])

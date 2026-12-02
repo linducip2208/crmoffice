@@ -11,14 +11,13 @@ use App\Models\LeadSource;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
-use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
 class LeadSourceResource extends Resource
 {
     protected static ?string $model = LeadSource::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedGlobeAlt;
+    protected static string|BackedEnum|null $navigationIcon = 'tabler-world';
 
     protected static ?string $navigationLabel = 'Lead Sources';
 

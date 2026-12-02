@@ -4,7 +4,7 @@
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
         <div class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-4">
             <div class="text-xs uppercase text-gray-500 font-semibold">Total Revenue</div>
-            <div class="mt-2 text-2xl font-bold text-indigo-600">Rp {{ number_format($t['revenue'], 0, ',', '.') }}</div>
+            <div class="mt-2 text-2xl font-bold text-emerald-600">Rp {{ number_format($t['revenue'], 0, ',', '.') }}</div>
         </div>
         <div class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-4">
             <div class="text-xs uppercase text-gray-500 font-semibold">Total Expenses</div>
@@ -38,7 +38,7 @@
                 <tbody>
                     @forelse($rows as $r)
                         <tr class="border-b border-gray-100 dark:border-gray-800">
-                            <td class="py-2 font-medium"><a href="/admin/projects/{{ $r['id'] }}/edit" class="text-indigo-600 hover:underline">{{ $r['name'] }}</a></td>
+                            <td class="py-2 font-medium"><a href="/admin/projects/{{ $r['id'] }}/edit" class="text-emerald-600 hover:underline">{{ $r['name'] }}</a></td>
                             <td class="py-2 text-gray-600">{{ $r['client'] ?? '—' }}</td>
                             <td class="py-2 text-right font-mono">{{ number_format($r['revenue'], 0, ',', '.') }}</td>
                             <td class="py-2 text-right font-mono text-orange-600">{{ number_format($r['expenses'], 0, ',', '.') }}</td>

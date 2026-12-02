@@ -13,21 +13,29 @@ class StatsOverview extends BaseWidget
     use DashboardWidgetFilter;
 
     protected static ?int $sort = 1;
-    protected ?string $pollingInterval = '60s';
+    protected ?string $pollingInterval = '300s';
 
     protected function getStats(): array
     {
+        return \Illuminate\Support\Facades\Cache::remember('dashboard:stats_overview', 300, function () {
+            return $this->buildStats();
+        });
+    }
+
+    protected function buildStats(): array
+    {
+        $monthStart = now()->startOfMonth()->toDateString();
+        $monthEnd = now()->endOfMonth()->toDateString();
         $monthRevenue = Invoice::query()
             ->where('status', 'paid')
-            ->whereMonth('invoice_date', now()->month)
-            ->whereYear('invoice_date', now()->year)
+            ->whereBetween('invoice_date', [$monthStart, $monthEnd])
             ->sum('total');
 
         $outstanding = Invoice::query()
             ->whereIn('status', ['sent', 'partial', 'overdue'])
             ->sum('balance_due');
 
-        $openTickets = Ticket::query()->whereNull('resolved_at')->whereNull('closed_at')->count();
+        $openTickets = \App\Services\DashboardMetrics::openTickets();
 
         $hotLeads = Lead::query()
             ->whereNull('converted_at')
@@ -43,25 +51,25 @@ class StatsOverview extends BaseWidget
         return [
             Stat::make('Revenue (this month)', number_format($monthRevenue, 0, ',', '.'))
                 ->description(now()->format('M Y'))
-                ->descriptionIcon('heroicon-m-arrow-trending-up')
+                ->descriptionIcon('tabler-trending-up')
                 ->color('success')
                 ->chart($this->dailySeries(Invoice::query()->where('status', 'paid'), 'invoice_date', 'total', 14)),
 
             Stat::make('Outstanding balance', number_format($outstanding, 0, ',', '.'))
                 ->description('Sent / partial / overdue')
-                ->descriptionIcon('heroicon-m-clock')
+                ->descriptionIcon('tabler-clock')
                 ->color($outstanding > 0 ? 'warning' : 'success')
                 ->chart($this->weeklySeries(Invoice::query()->whereIn('status', ['sent', 'partial', 'overdue']), 'balance_due', 8)),
 
             Stat::make('Open tickets', (string) $openTickets)
                 ->description('Not resolved or closed')
-                ->descriptionIcon('heroicon-m-ticket')
+                ->descriptionIcon('tabler-ticket')
                 ->color($openTickets > 0 ? 'warning' : 'success')
                 ->chart($this->weeklySeries(Ticket::query(), null, 8, count: true)),
 
             Stat::make('New leads (this week)', (string) $newLeadsThisWeek)
                 ->description($hotLeads ? 'Top lead: ' . number_format((float) $hotLeads, 0, ',', '.') : 'Pipeline empty')
-                ->descriptionIcon('heroicon-m-user-plus')
+                ->descriptionIcon('tabler-user-plus')
                 ->color('info')
                 ->chart($this->dailySeries(Lead::query(), 'created_at', null, 7, count: true)),
         ];

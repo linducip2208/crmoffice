@@ -19,8 +19,8 @@
             <p class="text-xs text-gray-500 mt-1">
               {{ $r['total_responses'] }} respons &middot; Tipe: <span class="uppercase font-medium text-gray-600">{{ $r['type'] }}</span>
               @if($r['is_required']) <span class="text-red-500 ml-1">*</span> @endif
-              @if($r['average'] !== null) &middot; Rata-rata: <strong class="text-indigo-600">{{ $r['average'] }}</strong> @endif
-              @if($r['nps_score'] !== null) &middot; NPS: <strong class="text-indigo-600">{{ $r['nps_score'] }}</strong> @endif
+              @if($r['average'] !== null) &middot; Rata-rata: <strong class="text-emerald-600">{{ $r['average'] }}</strong> @endif
+              @if($r['nps_score'] !== null) &middot; NPS: <strong class="text-emerald-600">{{ $r['nps_score'] }}</strong> @endif
             </p>
           </div>
         </div>
@@ -90,7 +90,7 @@
         @elseif($r['type'] === 'rating')
           @if($r['average'] !== null)
             <div class="mb-4 flex items-center gap-2">
-              <span class="text-3xl font-extrabold text-indigo-600">{{ $r['average'] }}</span>
+              <span class="text-3xl font-extrabold text-emerald-600">{{ $r['average'] }}</span>
               <div class="flex items-center gap-0.5 text-amber-400">
                 @for($s = 1; $s <= 5; $s++)
                   <svg class="w-6 h-6" fill="{{ $s <= round($r['average']) ? 'currentColor' : 'none' }}" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>

@@ -39,13 +39,13 @@ class ViewSurveyResults extends Page
             Action::make('edit')
                 ->label('Edit Survey')
                 ->url(SurveyResource::getUrl('edit', ['record' => $this->record]))
-                ->icon('heroicon-o-pencil-square'),
+                ->icon('tabler-pencil'),
 
             Action::make('back')
                 ->label('Back to Surveys')
                 ->url(SurveyResource::getUrl('index'))
                 ->color('gray')
-                ->icon('heroicon-o-arrow-left'),
+                ->icon('tabler-arrow-left'),
         ];
     }
 

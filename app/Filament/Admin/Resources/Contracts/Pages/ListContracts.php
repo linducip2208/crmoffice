@@ -19,7 +19,7 @@ class ListContracts extends ListRecords
             CreateAction::make(),
             Action::make('newFromTemplate')
                 ->label('New from Template')
-                ->icon('heroicon-o-document-duplicate')
+                ->icon('tabler-copy')
                 ->color('gray')
                 ->modalHeading('Select a Template')
                 ->modalDescription('Choose a contract template to pre-fill the create form.')

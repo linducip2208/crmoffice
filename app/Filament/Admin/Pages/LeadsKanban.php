@@ -6,14 +6,13 @@ use App\Models\Lead;
 use App\Models\LeadStatus;
 use App\Models\User;
 use Filament\Pages\Page;
-use Filament\Support\Icons\Heroicon;
 use Illuminate\Contracts\Support\Htmlable;
 
 class LeadsKanban extends Page
 {
     protected string $view = 'filament.admin.pages.leads-kanban';
 
-    protected static string|\BackedEnum|null $navigationIcon = Heroicon::OutlinedViewColumns;
+    protected static string|\BackedEnum|null $navigationIcon = 'tabler-layout-grid';
 
     protected static ?string $navigationLabel = 'Kanban';
 

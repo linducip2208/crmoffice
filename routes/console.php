@@ -18,7 +18,10 @@ Schedule::command('crmoffice:dunning-reminders')->everySixHours()->withoutOverla
 Schedule::command('crmoffice:sla-check')->everyMinute()->withoutOverlapping();
 
 // Inbound email poll every 2 minutes (Phase 5)
-Schedule::command('crmoffice:poll-inbound-email')->everyTwoMinutes()->withoutOverlapping();
+// Disabled: IMAP polling is DEFERRED (stub, no webklex/laravel-imap installed).
+// Use the inbound webhook instead: POST /webhooks/inbound-email/{token}
+// (see App\Http\Controllers\Webhook\InboundEmailWebhookController).
+// Schedule::command('crmoffice:poll-inbound-email')->everyTwoMinutes()->withoutOverlapping();
 
 // Sitemap rebuild hourly (Phase 6)
 Schedule::command('crmoffice:rebuild-sitemap')->hourly();

@@ -14,13 +14,13 @@
         <div class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6">
             <div class="flex items-center justify-between mb-3">
                 <h3 class="text-base font-semibold">HTML Snippet</h3>
-                <button onclick="navigator.clipboard.writeText(document.getElementById('snippet-code').textContent); this.textContent='✓ Copied!'; setTimeout(()=>this.textContent='Copy to clipboard', 2000)" class="rounded-md bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1 text-xs font-semibold">Copy to clipboard</button>
+                <button onclick="navigator.clipboard.writeText(document.getElementById('snippet-code').textContent); this.textContent='✓ Copied!'; setTimeout(()=>this.textContent='Copy to clipboard', 2000)" class="rounded-md bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1 text-xs font-semibold">Copy to clipboard</button>
             </div>
             <pre class="bg-gray-900 text-green-300 rounded-md p-4 text-xs overflow-x-auto font-mono whitespace-pre" style="max-height:500px"><code id="snippet-code">{{ $this->getEmbedSnippet() }}</code></pre>
         </div>
 
         <div class="rounded-lg border border-blue-200 bg-blue-50 dark:bg-blue-950/30 p-4 text-sm">
-            <strong class="text-blue-900 dark:text-blue-200">Tip:</strong> rate-limited 10 submissions/jam per IP. Untuk traffic tinggi, hubungi tim untuk increase limit atau gunakan Honeypot field.
+            <strong class="text-blue-900 dark:text-emerald-200">Tip:</strong> rate-limited 10 submissions/jam per IP. Untuk traffic tinggi, hubungi tim untuk increase limit atau gunakan Honeypot field.
         </div>
     </div>
 </x-filament-panels::page>

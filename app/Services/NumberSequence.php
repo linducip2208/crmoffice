@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Setting;
 use Illuminate\Support\Facades\DB;
 
 class NumberSequence
@@ -77,7 +78,7 @@ class NumberSequence
     {
         $settingKey = self::PREFIX_MAP[$key] ?? null;
         if ($settingKey) {
-            $value = \App\Models\Setting::get($settingKey);
+            $value = Setting::get($settingKey);
             if ($value) {
                 return $value;
             }

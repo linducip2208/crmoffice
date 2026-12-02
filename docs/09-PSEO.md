@@ -304,19 +304,21 @@ public function featureCentric(string $feature): View
 Each method:
 1. Validate slug exists in catalog → 404 if not
 2. Load data (config + JSON files + DB if Phase 3)
-3. Render Inertia page with structured props
+3. Render **Blade view** (`resources/views/pseo/*.blade.php`) with structured data + JSON-LD
 4. Add Vary headers, cache 24h via response macro
 
-### 4.3 Vue Page Templates
+> **Koreksi jujur (audit 18-B4):** versi lama docs ini menyebut controller me-render halaman Inertia/Vue. Itu salah — tidak ada `resources/js/Pages/Public/` apa pun; seluruh pSEO live adalah **Blade-only**. Tidak ada rencana mengembalikan pSEO ke Vue.
 
-`resources/js/Pages/Public/Pseo/`:
-- `BestCrmFor.vue`
-- `AlternativesTo.vue`
-- `Compare.vue`
-- `CrmFor.vue`
-- `FeatureCentric.vue`
+### 4.3 Blade Page Templates (bukan Vue)
 
-Shared partials: `<HeroSection>`, `<FeatureTable>`, `<FaqSection>`, `<RelatedLinks>`, `<JsonLd>`.
+`resources/views/pseo/`:
+- `best-crm-for.blade.php`
+- `alternatives-to.blade.php`
+- `compare.blade.php`
+- `crm-for.blade.php`
+- `feature-centric.blade.php`
+
+Shared partials: `<x-pseo.hero>`, tabel fitur, FAQ section, related links, JSON-LD block. Alasan: server-rendered = SEO-perfect, TTFB <200ms, nol hydration cost, cache HTML penuh di Redis.
 
 ### 4.4 Routing (`routes/public.php`)
 
@@ -364,9 +366,9 @@ Route::get('/{feature}', [ProgrammaticSeoController::class, 'featureCentric'])
 - Images lazy-loaded, WebP, dimensions set
 - No client-side JS required to read content
 
-**Implementation:** Inertia SSR is overkill if Filament admin doesn't need it. Decision: use **server-rendered Blade for pSEO pages specifically** (not Inertia) — gives best SEO + zero hydration cost. Customer portal stays on Inertia/Vue. Marketing pages → Blade + Tailwind + minimal Alpine for accordion/tabs.
+**Implementation:** use **server-rendered Blade untuk seluruh pSEO + marketing + halaman portal ber-auth** — best SEO + zero hydration cost. Inertia/Vue hanya tersisa di 3 halaman auth portal (login/accept/invitation); `Portal/Dashboard.vue` orphan, arah ke depan konsolidasi ke Blade.
 
-**Update from §05 modules:** Adjusted public marketing surface to use Blade-only for pSEO routes (better TTFB, no JS needed). Customer portal keeps Inertia/Vue 3 as planned.
+**Update from §05 modules:** public marketing surface memakai Blade-only untuk pSEO routes (better TTFB, no JS needed). Customer portal ber-auth juga Blade — hanya 3 halaman auth yang Inertia/Vue 3 (`Portal/Login`, `AcceptInvitation`, `InvalidInvitation`); `Dashboard.vue` orphan.
 
 ---
 

@@ -8,62 +8,77 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $code ?? 'Error' }} — {{ $appName }}</title>
     <meta name="robots" content="noindex, nofollow">
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800|jetbrains-mono:400,500,700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: { extend: {
-          fontFamily: { sans: ['Inter','ui-sans-serif','system-ui'], mono: ['JetBrains Mono','ui-monospace'] },
-          colors: { brand: { 500:'#6366f1', 600:'#4f46e5', 700:'#4338ca' }, violet: { 500:'#8b5cf6', 600:'#7c3aed' } },
-          backgroundImage: { 'gradient-brand': 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)' },
-        }}
-      }
-    </script>
-    <style>.bg-dot{background-image:radial-gradient(rgb(99 102 241 / 0.18) 1px,transparent 1px);background-size:20px 20px}</style>
+    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+    <style>
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#f5f5f4;background:#09090b;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+        a{border-radius:6px}
+        a:focus-visible{outline:2px solid #10b981;outline-offset:2px}
+        header{padding:20px clamp(20px,4vw,32px)}
+        header a{display:inline-flex;align-items:center;gap:10px;color:#fafaf9;text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.01em}
+        .logo-mark{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,#10b981,#0d9488);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+        main{position:relative;flex:1;display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden;text-align:center}
+        .bg-dot{position:absolute;inset:0;background-image:radial-gradient(rgba(16,185,129,.14) 1px,transparent 1px);background-size:20px 20px;opacity:.3;pointer-events:none}
+        .glow{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(90px);opacity:.25;pointer-events:none}
+        .glow-a{top:-160px;left:-160px;background:#059669}
+        .glow-b{bottom:-160px;right:-160px;background:#0d9488}
+        .inner{position:relative;max-width:640px;padding:48px 0}
+        .pill{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#a7f3d0;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:6px 14px;margin-bottom:32px}
+        .code{font-size:clamp(72px,14vw,144px);font-weight:800;line-height:1;letter-spacing:-.03em;background:linear-gradient(90deg,#6ee7b7,#5eead4,#f9a8d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+        h2{margin-top:24px;font-size:clamp(24px,4vw,36px);font-weight:800;letter-spacing:-.02em}
+        .msg{margin-top:16px;color:#d6d3d1;font-size:clamp(15px,2vw,18px);line-height:1.7;max-width:480px;margin-left:auto;margin-right:auto}
+        .actions{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px}
+        .btn-primary{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:600;background:#fff;color:#09090b;padding:14px 24px;border-radius:12px;text-decoration:none}
+        .btn-primary:hover{background:#f5f5f4}
+        .btn-ghost{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:600;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;padding:14px 24px;border-radius:12px;text-decoration:none}
+        .btn-ghost:hover{background:rgba(255,255,255,.14)}
+        .detail{margin-top:40px;display:inline-block;text-align:left;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 20px;font-family:ui-monospace,monospace;font-size:12px;color:#a8a29e}
+        footer{padding:20px;text-align:center;font-size:12px;color:#78716c}
+        footer a{color:#a8a29e}
+        footer a:hover{color:#fff}
+    </style>
 </head>
-<body class="font-sans bg-slate-950 text-white antialiased min-h-screen flex flex-col">
-  <header class="px-5 md:px-8 py-5">
-    <a href="/" class="inline-flex items-center gap-2.5">
-      <span class="w-9 h-9 rounded-lg bg-gradient-brand text-white font-extrabold flex items-center justify-center shadow-lg shadow-brand-600/30">c</span>
-      <span class="font-extrabold text-lg tracking-tight">{{ $appName }}</span>
+<body>
+  <header>
+    <a href="/">
+      <span class="logo-mark">c</span>
+      <span>{{ $appName }}</span>
     </a>
   </header>
 
-  <main class="relative flex-1 flex items-center justify-center px-5 overflow-hidden">
-    <div class="absolute inset-0 bg-dot opacity-30"></div>
-    <div class="absolute -top-32 -left-32 w-[420px] h-[420px] rounded-full bg-brand-600/30 blur-3xl"></div>
-    <div class="absolute -bottom-32 -right-32 w-[420px] h-[420px] rounded-full bg-violet-600/30 blur-3xl"></div>
+  <main>
+    <div class="bg-dot"></div>
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
 
-    <div class="relative text-center max-w-2xl py-12">
-      <div class="inline-flex items-center gap-2 text-xs font-bold tracking-wider uppercase text-brand-200 bg-white/5 border border-white/10 rounded-full px-3 py-1.5 mb-8">
+    <div class="inner">
+      <div class="pill">
         Error · {{ $code ?? '???' }}
       </div>
-      <h1 class="text-7xl md:text-9xl font-extrabold leading-none bg-gradient-to-r from-brand-300 via-violet-400 to-pink-400 bg-clip-text text-transparent tracking-tight">
-        {{ $code ?? '???' }}
-      </h1>
-      <h2 class="mt-6 text-2xl md:text-4xl font-extrabold tracking-tight">{{ $heading ?? 'Sesuatu salah.' }}</h2>
-      <p class="mt-4 text-slate-300 text-base md:text-lg leading-relaxed">{{ $message ?? 'Halaman ini tidak tersedia. Coba kembali ke beranda.' }}</p>
+      <div class="code">{{ $code ?? '???' }}</div>
+      <h2>{{ $heading ?? 'Sesuatu salah.' }}</h2>
+      <p class="msg">{{ $message ?? 'Halaman ini tidak tersedia. Coba kembali ke beranda.' }}</p>
 
-      <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
-        <a href="/" class="inline-flex items-center gap-2 text-base font-semibold bg-white text-slate-900 px-6 py-3.5 rounded-xl hover:bg-slate-100 transition shadow-xl">
+      <div class="actions">
+        <a href="/" class="btn-primary">
           ← Kembali ke Beranda
         </a>
-        <a href="/contact" class="inline-flex items-center gap-2 text-base font-semibold bg-white/10 border border-white/20 text-white px-6 py-3.5 rounded-xl hover:bg-white/15 transition">
+        <a href="/contact" class="btn-ghost">
           Lapor Masalah
         </a>
       </div>
 
       @isset($detail)
-        <div class="mt-10 inline-block text-left bg-black/30 border border-white/10 rounded-xl px-5 py-3 font-mono text-xs text-slate-400">
+        <div class="detail">
           {{ $detail }}
         </div>
       @endisset
     </div>
   </main>
 
-  <footer class="px-5 md:px-8 py-5 text-center text-xs text-slate-500">
-    © {{ date('Y') }} {{ $appName }} · <a href="/sitemap.xml" class="hover:text-white">Sitemap</a> · <a href="/api/v1/health" class="hover:text-white">Status</a>
+  <footer>
+    © {{ date('Y') }} {{ $appName }} · <a href="/sitemap.xml">Sitemap</a> · <a href="/api/v1/health">Status</a>
   </footer>
 </body>
 </html>

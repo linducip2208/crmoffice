@@ -20,7 +20,7 @@ class EditTicket extends EditRecord
         return [
             Action::make('summarize')
                 ->label('Summarize with AI')
-                ->icon('heroicon-o-sparkles')
+                ->icon('tabler-sparkles')
                 ->color('info')
                 ->modalHeading('AI Conversation Summary')
                 ->modalContent(function () {
@@ -55,7 +55,7 @@ class EditTicket extends EditRecord
 
             Action::make('draftReply')
                 ->label('Draft Reply with AI')
-                ->icon('heroicon-o-pencil-square')
+                ->icon('tabler-pencil')
                 ->color('success')
                 ->modalHeading('AI Reply Draft')
                 ->modalContent(function () {

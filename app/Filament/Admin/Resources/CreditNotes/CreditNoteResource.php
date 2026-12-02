@@ -11,14 +11,13 @@ use App\Models\CreditNote;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
-use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
 class CreditNoteResource extends Resource
 {
     protected static ?string $model = CreditNote::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedReceiptRefund;
+    protected static string|BackedEnum|null $navigationIcon = 'tabler-receipt';
 
     protected static ?string $navigationLabel = 'Credit Notes';
 

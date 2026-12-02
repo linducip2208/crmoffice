@@ -20,7 +20,7 @@ class ListLeads extends ListRecords
 
             Action::make('viewKanban')
                 ->label('Kanban View')
-                ->icon('heroicon-o-view-columns')
+                ->icon('tabler-layout-grid')
                 ->color('gray')
                 ->url('/admin/leads-kanban'),
 
@@ -28,7 +28,7 @@ class ListLeads extends ListRecords
 
             Action::make('exportCsv')
                 ->label('Export CSV')
-                ->icon('heroicon-o-arrow-down-tray')
+                ->icon('tabler-download')
                 ->color('success')
                 ->action(function (CsvExportService $csv) {
                     return $csv->download(

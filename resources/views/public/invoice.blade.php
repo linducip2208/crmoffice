@@ -25,7 +25,7 @@
     </div>
     <div class="section" style="text-align:right">
       <h3>Total Due</h3>
-      <div style="font-size:28px;font-weight:800;color:#4f46e5">{{ $invoice->currency->symbol ?? 'Rp' }} {{ number_format($invoice->balance_due, 0, ',', '.') }}</div>
+      <div style="font-size:28px;font-weight:800;color:#059669">{{ $invoice->currency->symbol ?? 'Rp' }} {{ number_format($invoice->balance_due, 0, ',', '.') }}</div>
     </div>
   </div>
 

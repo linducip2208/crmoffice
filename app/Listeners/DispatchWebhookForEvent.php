@@ -79,7 +79,7 @@ class DispatchWebhookForEvent
             'status' => $task->status,
             'due_date' => $task->due_date?->toIso8601String(),
             'created_by' => $task->created_by,
-            'assignee_ids' => $task->assignees()->pluck('id')->toArray(),
+            'assignee_ids' => $task->assignees()->pluck('users.id')->toArray(),
         ]);
     }
 

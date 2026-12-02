@@ -27,7 +27,7 @@ class DraftWithAi extends Action
 
         $this
             ->label('Draft with AI')
-            ->icon('heroicon-o-sparkles')
+            ->icon('tabler-sparkles')
             ->color('warning')
             ->modalDescription('AI will draft proposal content based on the selected client/lead and your instructions. Review and edit before saving.')
             ->modalSubmitActionLabel('Generate Draft')

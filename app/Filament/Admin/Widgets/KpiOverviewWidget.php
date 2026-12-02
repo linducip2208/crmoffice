@@ -9,7 +9,9 @@ use App\Models\Lead;
 use App\Models\Project;
 use App\Models\Task;
 use App\Models\Ticket;
+use App\Services\DashboardMetrics;
 use Filament\Widgets\Widget;
+use Illuminate\Support\Facades\Cache;
 
 class KpiOverviewWidget extends Widget
 {
@@ -18,30 +20,34 @@ class KpiOverviewWidget extends Widget
     protected static ?int $sort = 7;
     protected int|string|array $columnSpan = 'full';
     protected string $view = 'filament.admin.widgets.kpi-overview';
+    protected ?string $pollingInterval = '300s';
 
     protected function getViewData(): array
     {
-        return [
-            'revenue' => $this->revenueKpis(),
-            'crm' => $this->crmKpis(),
-            'projects' => $this->projectKpis(),
-            'support' => $this->supportKpis(),
-        ];
+        return Cache::remember('dashboard:kpi_overview', 300, function () {
+            return [
+                'revenue' => $this->revenueKpis(),
+                'crm' => $this->crmKpis(),
+                'projects' => $this->projectKpis(),
+                'support' => $this->supportKpis(),
+            ];
+        });
     }
 
     protected function revenueKpis(): array
     {
         $now = now();
+        [$ms, $me] = $this->monthRange($now);
+        [$ls, $le] = $this->monthRange($now->copy()->subMonth());
+
         $thisMonth = (int) Invoice::query()
             ->where('status', 'paid')
-            ->whereMonth('invoice_date', $now->month)
-            ->whereYear('invoice_date', $now->year)
+            ->whereBetween('invoice_date', [$ms, $me])
             ->sum('total');
 
         $lastMonth = (int) Invoice::query()
             ->where('status', 'paid')
-            ->whereMonth('invoice_date', $now->copy()->subMonth()->month)
-            ->whereYear('invoice_date', $now->copy()->subMonth()->year)
+            ->whereBetween('invoice_date', [$ls, $le])
             ->sum('total');
 
         $goal = Goal::query()
@@ -57,8 +63,7 @@ class KpiOverviewWidget extends Widget
 
         $lastMonthOutstanding = (int) Invoice::query()
             ->whereNotIn('status', ['paid', 'void', 'draft', 'cancelled'])
-            ->whereMonth('invoice_date', $now->copy()->subMonth()->month)
-            ->whereYear('invoice_date', $now->copy()->subMonth()->year)
+            ->whereBetween('invoice_date', [$ls, $le])
             ->sum('balance_due');
 
         $paidTotal = (int) Invoice::query()
@@ -68,13 +73,14 @@ class KpiOverviewWidget extends Widget
             ? round(($paidTotal / ($paidTotal + $outstanding)) * 100, 1)
             : 0;
 
+        $monthStart = $now->copy()->startOfMonth()->toDateTimeString();
         $lastPaidTotal = (int) Invoice::query()
             ->where('status', 'paid')
-            ->where('invoice_date', '<', $now->startOfMonth())
+            ->where('invoice_date', '<', $monthStart)
             ->sum('total');
         $lastOutstanding = (int) Invoice::query()
             ->whereNotIn('status', ['paid', 'void', 'draft', 'cancelled'])
-            ->where('invoice_date', '<', $now->startOfMonth())
+            ->where('invoice_date', '<', $monthStart)
             ->sum('balance_due');
         $lastCollectionRate = ($lastPaidTotal + $lastOutstanding) > 0
             ? round(($lastPaidTotal / ($lastPaidTotal + $lastOutstanding)) * 100, 1)
@@ -85,7 +91,7 @@ class KpiOverviewWidget extends Widget
                 'label' => 'MTD Revenue',
                 'value' => number_format($thisMonth, 0, ',', '.'),
                 'trend' => $this->trend($thisMonth, $lastMonth),
-                'icon' => 'heroicon-o-banknotes',
+                'icon' => 'tabler-cash',
             ],
             [
                 'label' => 'MTD Target',
@@ -93,19 +99,19 @@ class KpiOverviewWidget extends Widget
                 'trend' => $target !== null && $target > 0
                     ? ['pct' => round(($thisMonth / $target) * 100, 1), 'up' => true]
                     : null,
-                'icon' => 'heroicon-o-flag',
+                'icon' => 'tabler-flag',
             ],
             [
                 'label' => 'Outstanding AR',
                 'value' => number_format($outstanding, 0, ',', '.'),
                 'trend' => $this->trend($outstanding, $lastMonthOutstanding, true),
-                'icon' => 'heroicon-o-chart-bar',
+                'icon' => 'tabler-chart-bar',
             ],
             [
                 'label' => 'Collection Rate',
                 'value' => number_format($collectionRate, 1, ',', '.') . '%',
                 'trend' => ['pct' => round($collectionRate - $lastCollectionRate, 1), 'up' => $collectionRate >= $lastCollectionRate],
-                'icon' => 'heroicon-o-check-badge',
+                'icon' => 'tabler-circle-check',
             ],
         ];
     }
@@ -113,31 +119,32 @@ class KpiOverviewWidget extends Widget
     protected function crmKpis(): array
     {
         $now = now();
+        [$ms, $me] = $this->monthRange($now);
+        [$ls, $le] = $this->monthRange($now->copy()->subMonth());
 
         $totalClients = Client::query()->count();
         $lastMonthClients = Client::query()
-            ->where('created_at', '<', $now->startOfMonth())
+            ->where('created_at', '<', $now->copy()->startOfMonth())
             ->count();
 
         $newLeads = Lead::query()
-            ->whereMonth('created_at', $now->month)
-            ->whereYear('created_at', $now->year)
+            ->whereBetween('created_at', [$ms, $me])
             ->count();
         $lastMonthLeads = Lead::query()
-            ->whereMonth('created_at', $now->copy()->subMonth()->month)
-            ->whereYear('created_at', $now->copy()->subMonth()->year)
+            ->whereBetween('created_at', [$ls, $le])
             ->count();
 
         $totalLeads = Lead::query()->count();
         $convertedLeads = Lead::query()->whereNotNull('converted_at')->count();
         $conversionRate = $totalLeads > 0 ? round(($convertedLeads / $totalLeads) * 100, 1) : 0;
 
+        $monthStart = $now->copy()->startOfMonth();
         $lastTotalLeads = Lead::query()
-            ->where('created_at', '<', $now->startOfMonth())
+            ->where('created_at', '<', $monthStart)
             ->count();
         $lastConverted = Lead::query()
             ->whereNotNull('converted_at')
-            ->where('converted_at', '<', $now->startOfMonth())
+            ->where('converted_at', '<', $monthStart)
             ->count();
         $lastConversionRate = $lastTotalLeads > 0 ? round(($lastConverted / $lastTotalLeads) * 100, 1) : 0;
 
@@ -146,7 +153,7 @@ class KpiOverviewWidget extends Widget
             ->sum('estimated_value');
         $lastPipelineValue = (int) Lead::query()
             ->whereNull('converted_at')
-            ->where('created_at', '<', $now->startOfMonth())
+            ->where('created_at', '<', $monthStart)
             ->sum('estimated_value');
 
         return [
@@ -154,25 +161,25 @@ class KpiOverviewWidget extends Widget
                 'label' => 'Total Clients',
                 'value' => (string) $totalClients,
                 'trend' => $this->trend($totalClients, $lastMonthClients),
-                'icon' => 'heroicon-o-building-office-2',
+                'icon' => 'tabler-building',
             ],
             [
                 'label' => 'New Leads (MTD)',
                 'value' => (string) $newLeads,
                 'trend' => $this->trend($newLeads, $lastMonthLeads),
-                'icon' => 'heroicon-o-user-plus',
+                'icon' => 'tabler-user-plus',
             ],
             [
                 'label' => 'Conversion Rate',
                 'value' => number_format($conversionRate, 1, ',', '.') . '%',
                 'trend' => ['pct' => round($conversionRate - $lastConversionRate, 1), 'up' => $conversionRate >= $lastConversionRate],
-                'icon' => 'heroicon-o-arrow-path',
+                'icon' => 'tabler-refresh',
             ],
             [
                 'label' => 'Pipeline Value',
                 'value' => number_format($pipelineValue, 0, ',', '.'),
                 'trend' => $this->trend($pipelineValue, $lastPipelineValue),
-                'icon' => 'heroicon-o-chart-pie',
+                'icon' => 'tabler-chart-bar',
             ],
         ];
     }
@@ -185,7 +192,7 @@ class KpiOverviewWidget extends Widget
         $activeProjects = Project::query()->whereIn('status', $activeStatuses)->count();
         $lastActiveProjects = Project::query()
             ->whereIn('status', $activeStatuses)
-            ->where('created_at', '<', $now->startOfMonth())
+            ->where('created_at', '<', $now->copy()->startOfMonth())
             ->count();
 
         $avgProgress = (float) Project::query()
@@ -200,18 +207,18 @@ class KpiOverviewWidget extends Widget
         $lastOverdueTasks = Task::query()
             ->where('due_date', '<', $now)
             ->whereNotIn('status', ['done', 'cancelled'])
-            ->where('created_at', '<', $now->startOfMonth())
+            ->where('created_at', '<', $now->copy()->startOfMonth())
             ->count();
 
+        [$ms, $me] = $this->monthRange($now);
+        [$ls, $le] = $this->monthRange($now->copy()->subMonth());
         $completedThisMonth = Task::query()
             ->where('status', 'done')
-            ->whereMonth('completed_at', $now->month)
-            ->whereYear('completed_at', $now->year)
+            ->whereBetween('completed_at', [$ms, $me])
             ->count();
         $completedLastMonth = Task::query()
             ->where('status', 'done')
-            ->whereMonth('completed_at', $now->copy()->subMonth()->month)
-            ->whereYear('completed_at', $now->copy()->subMonth()->year)
+            ->whereBetween('completed_at', [$ls, $le])
             ->count();
 
         return [
@@ -219,7 +226,7 @@ class KpiOverviewWidget extends Widget
                 'label' => 'Active Projects',
                 'value' => (string) $activeProjects,
                 'trend' => $this->trend($activeProjects, $lastActiveProjects),
-                'icon' => 'heroicon-o-folder-open',
+                'icon' => 'tabler-folder',
             ],
             [
                 'label' => 'Avg Progress',
@@ -227,19 +234,19 @@ class KpiOverviewWidget extends Widget
                 'trend' => $maxProgress > 0
                     ? ['pct' => round($avgProgress, 1), 'up' => $avgProgress >= 50]
                     : null,
-                'icon' => 'heroicon-o-presentation-chart-line',
+                'icon' => 'tabler-presentation-analytics',
             ],
             [
                 'label' => 'Overdue Tasks',
                 'value' => (string) $overdueTasks,
                 'trend' => $this->trend($overdueTasks, $lastOverdueTasks, true),
-                'icon' => 'heroicon-o-exclamation-triangle',
+                'icon' => 'tabler-alert-triangle',
             ],
             [
                 'label' => 'Completed (MTD)',
                 'value' => (string) $completedThisMonth,
                 'trend' => $this->trend($completedThisMonth, $completedLastMonth),
-                'icon' => 'heroicon-o-check-badge',
+                'icon' => 'tabler-circle-check',
             ],
         ];
     }
@@ -247,70 +254,56 @@ class KpiOverviewWidget extends Widget
     protected function supportKpis(): array
     {
         $now = now();
+        [$ms, $me] = $this->monthRange($now);
+        [$ls, $le] = $this->monthRange($now->copy()->subMonth());
 
-        $openTickets = Ticket::query()
-            ->whereNull('resolved_at')
-            ->whereNull('closed_at')
-            ->count();
+        $openTickets = DashboardMetrics::openTickets();
         $lastOpenTickets = Ticket::query()
             ->whereNull('resolved_at')
             ->whereNull('closed_at')
-            ->where('created_at', '<', $now->startOfMonth())
+            ->where('created_at', '<', $now->copy()->startOfMonth())
             ->count();
 
-        $avgResponseMinutes = Ticket::query()
-            ->whereNotNull('first_response_at')
-            ->whereMonth('resolved_at', $now->month)
-            ->whereYear('resolved_at', $now->year)
-            ->selectRaw('AVG(TIMESTAMPDIFF(MINUTE, created_at, first_response_at)) as avg_minutes')
-            ->value('avg_minutes');
-        $avgResponseHours = $avgResponseMinutes ? round((float) $avgResponseMinutes / 60, 1) : null;
+        $avgResponseMinutes = DashboardMetrics::ticketAvgResponse($now->copy()->startOfMonth(), $now->copy()->endOfMonth());
+        $avgResponseHours = $avgResponseMinutes ? round($avgResponseMinutes / 60, 1) : null;
 
-        $lastAvgResponseMinutes = Ticket::query()
-            ->whereNotNull('first_response_at')
-            ->whereMonth('resolved_at', $now->copy()->subMonth()->month)
-            ->whereYear('resolved_at', $now->copy()->subMonth()->year)
-            ->selectRaw('AVG(TIMESTAMPDIFF(MINUTE, created_at, first_response_at)) as avg_minutes')
-            ->value('avg_minutes');
-        $lastAvgResponseHours = $lastAvgResponseMinutes ? round((float) $lastAvgResponseMinutes / 60, 1) : null;
+        $lastAvgResponseMinutes = DashboardMetrics::ticketAvgResponse(
+            $now->copy()->subMonth()->startOfMonth(),
+            $now->copy()->subMonth()->endOfMonth()
+        );
+        $lastAvgResponseHours = $lastAvgResponseMinutes ? round($lastAvgResponseMinutes / 60, 1) : null;
 
         $slaCompliant = Ticket::query()
             ->whereNotNull('first_response_at')
             ->whereNotNull('first_response_due_at')
-            ->whereMonth('resolved_at', $now->month)
-            ->whereYear('resolved_at', $now->year)
+            ->whereBetween('resolved_at', [$ms, $me])
             ->whereRaw('first_response_at <= first_response_due_at')
             ->count();
         $slaTotal = Ticket::query()
             ->whereNotNull('first_response_at')
             ->whereNotNull('first_response_due_at')
-            ->whereMonth('resolved_at', $now->month)
-            ->whereYear('resolved_at', $now->year)
+            ->whereBetween('resolved_at', [$ms, $me])
             ->count();
         $slaRate = $slaTotal > 0 ? round(($slaCompliant / $slaTotal) * 100, 1) : 100;
 
         $lastSlaCompliant = Ticket::query()
             ->whereNotNull('first_response_at')
             ->whereNotNull('first_response_due_at')
-            ->whereMonth('resolved_at', $now->copy()->subMonth()->month)
-            ->whereYear('resolved_at', $now->copy()->subMonth()->year)
+            ->whereBetween('resolved_at', [$ls, $le])
             ->whereRaw('first_response_at <= first_response_due_at')
             ->count();
         $lastSlaTotal = Ticket::query()
             ->whereNotNull('first_response_at')
             ->whereNotNull('first_response_due_at')
-            ->whereMonth('resolved_at', $now->copy()->subMonth()->month)
-            ->whereYear('resolved_at', $now->copy()->subMonth()->year)
+            ->whereBetween('resolved_at', [$ls, $le])
             ->count();
         $lastSlaRate = $lastSlaTotal > 0 ? round(($lastSlaCompliant / $lastSlaTotal) * 100, 1) : 100;
 
         $resolvedThisMonth = Ticket::query()
-            ->whereMonth('resolved_at', $now->month)
-            ->whereYear('resolved_at', $now->year)
+            ->whereBetween('resolved_at', [$ms, $me])
             ->count();
         $resolvedLastMonth = Ticket::query()
-            ->whereMonth('resolved_at', $now->copy()->subMonth()->month)
-            ->whereYear('resolved_at', $now->copy()->subMonth()->year)
+            ->whereBetween('resolved_at', [$ls, $le])
             ->count();
 
         return [
@@ -318,7 +311,7 @@ class KpiOverviewWidget extends Widget
                 'label' => 'Open Tickets',
                 'value' => (string) $openTickets,
                 'trend' => $this->trend($openTickets, $lastOpenTickets, true),
-                'icon' => 'heroicon-o-ticket',
+                'icon' => 'tabler-ticket',
             ],
             [
                 'label' => 'Avg First Response',
@@ -329,20 +322,33 @@ class KpiOverviewWidget extends Widget
                         'up' => $avgResponseHours <= $lastAvgResponseHours,
                     ]
                     : null,
-                'icon' => 'heroicon-o-clock',
+                'icon' => 'tabler-clock',
             ],
             [
                 'label' => 'SLA Compliance',
                 'value' => number_format($slaRate, 1, ',', '.') . '%',
                 'trend' => ['pct' => round($slaRate - $lastSlaRate, 1), 'up' => $slaRate >= $lastSlaRate],
-                'icon' => 'heroicon-o-shield-check',
+                'icon' => 'tabler-shield-check',
             ],
             [
                 'label' => 'Resolved (MTD)',
                 'value' => (string) $resolvedThisMonth,
                 'trend' => $this->trend($resolvedThisMonth, $resolvedLastMonth),
-                'icon' => 'heroicon-o-check-badge',
+                'icon' => 'tabler-circle-check',
             ],
+        ];
+    }
+
+    /**
+     * @return array{0: string, 1: string}
+     */
+    protected function monthRange(\Carbon\Carbon|\Illuminate\Support\Carbon $ref): array
+    {
+        $ref = $ref->copy();
+
+        return [
+            $ref->copy()->startOfMonth()->toDateTimeString(),
+            $ref->copy()->endOfMonth()->toDateTimeString(),
         ];
     }
 

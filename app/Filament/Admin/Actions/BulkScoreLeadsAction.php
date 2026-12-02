@@ -19,7 +19,7 @@ class BulkScoreLeadsAction extends BulkAction
 
         $this
             ->label('Score Leads')
-            ->icon('heroicon-o-sparkles')
+            ->icon('tabler-sparkles')
             ->color('info')
             ->action(function ($records) {
                 $service = app(AiLeadScoringService::class);

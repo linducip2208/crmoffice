@@ -2,24 +2,55 @@
 
 namespace App\Services;
 
+use App\Events\InvoiceOverdue;
+use App\Events\InvoicePaid;
 use App\Models\Estimate;
 use App\Models\Invoice;
 use App\Models\TaxRate;
 
 class InvoiceCalculator
 {
+    /**
+     * When true, observers skip per-row recalculate so a repeater/batch
+     * save can recalculate once via withoutRecalc().
+     */
+    public static bool $defer = false;
+
+    public static function withoutRecalc(callable $callback): mixed
+    {
+        $previous = static::$defer;
+        static::$defer = true;
+
+        try {
+            return $callback();
+        } finally {
+            static::$defer = $previous;
+        }
+    }
+
+    public static function isDeferred(): bool
+    {
+        return static::$defer;
+    }
+
     public function recalculate(Invoice $invoice): void
     {
         $items = $invoice->items()->get();
         $subtotal = 0;
         $taxTotal = 0;
 
+        // Preload all tax rates in one query instead of N+1 TaxRate::find().
+        $taxIds = $items->pluck('tax_rate_id')->filter()->unique()->values()->all();
+        $rates = $taxIds
+            ? TaxRate::whereIn('id', $taxIds)->pluck('percentage', 'id')
+            : collect();
+
         foreach ($items as $item) {
             $subtotal += (float) $item->line_total;
             if ($item->tax_rate_id) {
-                $rate = TaxRate::find($item->tax_rate_id);
-                if ($rate) {
-                    $taxTotal += (float) $item->line_total * ((float) $rate->percentage / 100);
+                $pct = (float) ($rates[$item->tax_rate_id] ?? 0);
+                if ($pct > 0) {
+                    $taxTotal += (float) $item->line_total * ($pct / 100);
                 }
             }
         }
@@ -50,11 +81,11 @@ class InvoiceCalculator
         ]);
 
         if ($previousStatus !== 'paid' && $status === 'paid') {
-            \App\Events\InvoicePaid::dispatch($invoice->fresh(), $invoice->payments()->latest('paid_at')->first());
+            InvoicePaid::dispatch($invoice->fresh(), $invoice->payments()->latest('paid_at')->first());
         }
 
         if ($previousStatus !== 'overdue' && $status === 'overdue') {
-            \App\Events\InvoiceOverdue::dispatch($invoice->fresh());
+            InvoiceOverdue::dispatch($invoice->fresh());
         }
     }
 
@@ -64,12 +95,17 @@ class InvoiceCalculator
         $subtotal = 0;
         $taxTotal = 0;
 
+        $taxIds = $items->pluck('tax_rate_id')->filter()->unique()->values()->all();
+        $rates = $taxIds
+            ? TaxRate::whereIn('id', $taxIds)->pluck('percentage', 'id')
+            : collect();
+
         foreach ($items as $item) {
             $subtotal += (float) $item->line_total;
             if ($item->tax_rate_id) {
-                $rate = TaxRate::find($item->tax_rate_id);
-                if ($rate) {
-                    $taxTotal += (float) $item->line_total * ((float) $rate->percentage / 100);
+                $pct = (float) ($rates[$item->tax_rate_id] ?? 0);
+                if ($pct > 0) {
+                    $taxTotal += (float) $item->line_total * ($pct / 100);
                 }
             }
         }

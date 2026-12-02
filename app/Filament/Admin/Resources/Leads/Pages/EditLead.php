@@ -22,7 +22,7 @@ class EditLead extends EditRecord
         return [
             Action::make('scoreLead')
                 ->label('Score Lead')
-                ->icon('heroicon-o-sparkles')
+                ->icon('tabler-sparkles')
                 ->color('info')
                 ->action(function () {
                     $result = app(AiLeadScoringService::class)->scoreLead($this->record);
@@ -55,7 +55,7 @@ class EditLead extends EditRecord
 
             Action::make('convertToClient')
                 ->label('Convert to Client')
-                ->icon('heroicon-o-arrow-right-circle')
+                ->icon('tabler-circle-arrow-right')
                 ->color('success')
                 ->visible(fn () => ! $this->record->converted_to_client_id)
                 ->requiresConfirmation()
@@ -74,7 +74,7 @@ class EditLead extends EditRecord
 
             Action::make('viewClient')
                 ->label('View Converted Client')
-                ->icon('heroicon-o-building-office-2')
+                ->icon('tabler-building')
                 ->color('info')
                 ->visible(fn () => (bool) $this->record->converted_to_client_id)
                 ->url(fn () => '/admin/clients/' . $this->record->converted_to_client_id . '/edit'),

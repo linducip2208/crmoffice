@@ -67,24 +67,28 @@ class IcsFeedController extends Controller
 
     private function getTasks(User $user): array
     {
-        return Task::where('due_date', '>=', now()->subDays(30))
+        return Task::with(['assignees', 'project'])
+            ->where('due_date', '>=', now()->subDays(30))
             ->where(function ($q) use ($user) {
                 $q->where('created_by', $user->id)
                   ->orWhereHas('assignees', fn ($sq) => $sq->where('user_id', $user->id));
             })
             ->orderBy('due_date')
+            ->limit(500)
             ->get()
             ->all();
     }
 
     private function getMilestones(User $user): array
     {
-        return Milestone::where('due_date', '>=', now()->subDays(30))
+        return Milestone::with('project')
+            ->where('due_date', '>=', now()->subDays(30))
             ->whereHas('project', function ($q) use ($user) {
                 $q->where('project_manager_id', $user->id)
                   ->orWhereHas('tasks.assignees', fn ($sq) => $sq->where('user_id', $user->id));
             })
             ->orderBy('due_date')
+            ->limit(500)
             ->get()
             ->all();
     }

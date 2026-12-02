@@ -19,6 +19,9 @@ class EstimateItemObserver
 
     public function saved(EstimateItem $item): void
     {
+        if (InvoiceCalculator::isDeferred()) {
+            return;
+        }
         if ($item->estimate) {
             app(InvoiceCalculator::class)->recalculateEstimate($item->estimate->fresh());
         }
@@ -26,6 +29,9 @@ class EstimateItemObserver
 
     public function deleted(EstimateItem $item): void
     {
+        if (InvoiceCalculator::isDeferred()) {
+            return;
+        }
         if ($item->estimate) {
             app(InvoiceCalculator::class)->recalculateEstimate($item->estimate->fresh());
         }

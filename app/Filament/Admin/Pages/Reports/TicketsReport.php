@@ -3,21 +3,65 @@
 namespace App\Filament\Admin\Pages\Reports;
 
 use App\Models\Ticket;
-use App\Models\User;
+use App\Services\CsvExportService;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Filament\Actions\Action;
 use Filament\Pages\Page;
-use Filament\Support\Icons\Heroicon;
 
 class TicketsReport extends Page
 {
     protected string $view = 'filament.admin.pages.reports.tickets';
 
-    protected static string|\BackedEnum|null $navigationIcon = Heroicon::OutlinedTicket;
+    protected static string|\BackedEnum|null $navigationIcon = 'tabler-ticket';
 
     protected static ?string $navigationLabel = 'Tickets Report';
 
     protected static string|\UnitEnum|null $navigationGroup = 'Laporan';
 
     protected static ?int $navigationSort = 4;
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            Action::make('exportCsv')
+                ->label('Export CSV')
+                ->icon('tabler-download')
+                ->color('gray')
+                ->action(fn () => $this->exportCsv()),
+            Action::make('exportPdf')
+                ->label('Export PDF')
+                ->icon('tabler-file-type-pdf')
+                ->color('gray')
+                ->action(fn () => $this->exportPdf()),
+        ];
+    }
+
+    public function exportCsv()
+    {
+        return app(CsvExportService::class)->download(
+            Ticket::query()->with(['status:id,name', 'assignee:id,name'])->orderBy('id'),
+            [
+                'Number' => 'number',
+                'Subject' => 'subject',
+                'Status' => fn ($t) => $t->status?->name ?? '—',
+                'Assignee' => fn ($t) => $t->assignee?->name ?? '—',
+                'Created At' => fn ($t) => $t->created_at?->format('Y-m-d') ?? '',
+                'Resolved At' => fn ($t) => $t->resolved_at?->format('Y-m-d') ?? '',
+            ],
+            'tickets-report.csv'
+        );
+    }
+
+    public function exportPdf()
+    {
+        $pdf = Pdf::loadView('pdf.reports.tickets', [
+            'stats' => $this->getStats(),
+            'byAgent' => $this->getByAgent(),
+            'generatedAt' => now(),
+        ])->setPaper('a4');
+
+        return $pdf->download('tickets-report.pdf');
+    }
 
     public function getStats(): array
     {

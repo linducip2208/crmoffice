@@ -8,7 +8,6 @@ use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
-use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Concerns\InteractsWithTable;
 use Filament\Tables\Contracts\HasTable;
@@ -18,7 +17,7 @@ class WebhookDeliveries extends Page implements HasTable
 {
     use InteractsWithTable;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedQueueList;
+    protected static string|BackedEnum|null $navigationIcon = 'tabler-list';
 
     protected static ?string $navigationLabel = 'Webhook Deliveries';
 
@@ -50,7 +49,7 @@ class WebhookDeliveries extends Page implements HasTable
             ])
             ->actions([
                 Action::make('replay')
-                    ->icon('heroicon-o-arrow-path')
+                    ->icon('tabler-refresh')
                     ->action(function (WebhookDelivery $record) {
                         $payload = $record->payload['data'] ?? $record->payload ?? [];
                         $event = $record->payload['event'] ?? $record->webhook?->event;

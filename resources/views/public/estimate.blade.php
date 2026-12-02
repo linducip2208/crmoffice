@@ -21,7 +21,7 @@
     </div>
     <div class="section" style="text-align:right">
       <h3>Total</h3>
-      <div style="font-size:28px;font-weight:800;color:#4f46e5">{{ $estimate->currency->symbol ?? 'Rp' }} {{ number_format($estimate->total, 0, ',', '.') }}</div>
+      <div style="font-size:28px;font-weight:800;color:#059669">{{ $estimate->currency->symbol ?? 'Rp' }} {{ number_format($estimate->total, 0, ',', '.') }}</div>
     </div>
   </div>
 

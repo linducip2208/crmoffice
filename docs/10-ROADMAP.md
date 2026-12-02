@@ -236,8 +236,8 @@
 - [x] SLA checker scheduled command (every 1 minute)
 
 ### Email Pipe
-- [x] IMAP poll adapter — scheduled command
-- [x] Webhook inbound email route `/webhooks/inbound-email/{token}`
+- [ ] IMAP poll adapter — **DEFERRED (stub)** — `crmoffice:poll-inbound-email` is a no-op; schedule disabled in `routes/console.php`. Canonical path is the inbound webhook below. Re-enable only after a real IMAP/OAuth implementation lands (`webklex/php-imap` not installed).
+- [x] Webhook inbound email route `/webhooks/inbound-email/{token}` (canonical — Mailgun/Postmark/SendGrid parse via provider adapter)
 - [x] Email-to-ticket logic: new ticket vs reply matching via `[#TICKET-ID]`
 - [x] Attachment extraction from inbound emails
 
@@ -396,7 +396,7 @@
 - [ ] `/api/v1/search` endpoint for frontend / Flutter
 
 ### Calendar
-- [ ] ICS calendar feed — export tasks, milestones, ticket deadlines
+- [x] ICS calendar feed — export tasks, milestones, ticket deadlines (`GET /calendar.ics?token={ics_token}` via `IcsFeedController@feed`, `ics_token` auto-generated on `User`)
 - [ ] Calendar dashboard widget aggregating upcoming due dates
 
 ### Bulk Operations

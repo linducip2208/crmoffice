@@ -7,13 +7,12 @@ use App\Models\Invoice;
 use App\Models\Task;
 use App\Models\Ticket;
 use Filament\Pages\Page;
-use Filament\Support\Icons\Heroicon;
 
 class Calendar extends Page
 {
     protected string $view = 'filament.admin.pages.calendar';
 
-    protected static string|\BackedEnum|null $navigationIcon = Heroicon::OutlinedCalendarDays;
+    protected static string|\BackedEnum|null $navigationIcon = 'tabler-calendar';
 
     protected static ?string $navigationLabel = 'Calendar';
 

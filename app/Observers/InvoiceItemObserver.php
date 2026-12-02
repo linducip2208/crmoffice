@@ -19,6 +19,9 @@ class InvoiceItemObserver
 
     public function saved(InvoiceItem $item): void
     {
+        if (InvoiceCalculator::isDeferred()) {
+            return;
+        }
         if ($item->invoice) {
             app(InvoiceCalculator::class)->recalculate($item->invoice->fresh());
         }
@@ -26,6 +29,9 @@ class InvoiceItemObserver
 
     public function deleted(InvoiceItem $item): void
     {
+        if (InvoiceCalculator::isDeferred()) {
+            return;
+        }
         if ($item->invoice) {
             app(InvoiceCalculator::class)->recalculate($item->invoice->fresh());
         }

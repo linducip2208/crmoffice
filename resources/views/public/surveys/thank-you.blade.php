@@ -3,7 +3,7 @@
 @section('content')
 <style>
   .ty-wrap { text-align: center; padding: 40px 0; }
-  .ty-icon { display: inline-flex; align-items: center; justify-content: center; width: 72px; height: 72px; border-radius: 99px; background: linear-gradient(135deg, #4f46e5, #7c3aed); margin-bottom: 24px; }
+  .ty-icon { display: inline-flex; align-items: center; justify-content: center; width: 72px; height: 72px; border-radius: 99px; background: linear-gradient(135deg, #059669, #0d9488); margin-bottom: 24px; }
   .ty-icon svg { width: 36px; height: 36px; stroke: #fff; }
   .ty-wrap h1 { font-size: 28px; font-weight: 800; color: #0f172a; letter-spacing: -0.02em; margin-bottom: 12px; }
   .ty-wrap p { font-size: 16px; color: #475569; line-height: 1.6; max-width: 460px; margin: 0 auto 32px; }

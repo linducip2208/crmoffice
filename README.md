@@ -2,8 +2,8 @@
 
 > Self-hostable Business CRM for agencies, freelancers, and SMBs — built on Laravel 13 + Filament 5 + Tailwind 4 + Vue 3/Inertia.
 
-**Status:** 🟢 Phase 0–8 complete · 🟢 AI features live · 🟢 125 tests passing  
-**Last updated:** 2026-05-30
+**Status:** 🟢 Phase 0–8 complete · 🟢 AI features live · 🟢 150 tests passing (1122 assertions)  
+**Last updated:** 2026-12-02
 
 ---
 
@@ -73,13 +73,13 @@ composer run dev    # spawns server + queue + log tail + vite
 
 | Metric | Value |
 |---|---|
-| Routes | 323 |
+| Routes | 359 |
 | Filament Resources | 38 (10 nav groups) |
 | Models | 59 |
-| Migrations | 74 |
-| Dashboard Widgets | 8 (per-role visibility) |
+| Migrations | 77 |
+| Dashboard Widgets | 9 (per-role visibility) |
 | Report Pages | 7 |
-| PEST Tests | 125 (415 assertions) |
+| PEST Tests | 150 (1122 assertions) |
 | pSEO Routes | 140+ |
 | AI Features | 5 (Proposal Draft, Auto-Tag, Summarize, KB Suggest, Reply Draft) |
 
@@ -174,7 +174,7 @@ The marketing surface generates 140+ programmatic SEO pages out of the box:
 ## Tests
 
 ```bash
-php artisan test                # 125 tests, 415 assertions
+php artisan test                # 150 tests, 1122 assertions
 composer test                   # alias (auto config:clear)
 vendor/bin/phpstan analyse      # static analysis (level 5)
 vendor/bin/pint --test          # code style check

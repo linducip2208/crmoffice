@@ -1,22 +1,23 @@
 <x-filament-panels::page>
     <div class="space-y-4">
         <div class="flex items-center gap-3">
-            <label class="text-sm font-medium text-gray-700 dark:text-gray-300">Filter by user:</label>
-            <select wire:model.live="filterUser" class="rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900 text-sm">
+            <label for="kanban-user-filter" class="text-sm font-medium text-gray-700 dark:text-gray-300">Filter by user:</label>
+            <select id="kanban-user-filter" wire:model.live="filterUser" class="rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900 text-sm focus:ring-emerald-500 focus:border-emerald-500">
                 <option value="">All users</option>
                 @foreach($this->getUsers() as $id => $name)
                     <option value="{{ $id }}">{{ $name }}</option>
                 @endforeach
             </select>
+            <p class="text-xs text-gray-500">Seret kartu antar kolom, atau gunakan dropdown status di tiap kartu (mode sentuh/keyboard).</p>
         </div>
 
         <div
             x-data="leadsKanban()"
-            x-init="initSortable()"
             class="overflow-x-auto pb-4"
         >
+            @php $columns = $this->getColumns(); @endphp
             <div class="flex gap-4 min-w-max">
-                @foreach($this->getColumns() as $col)
+                @foreach($columns as $col)
                     <div class="kanban-col w-72 flex-shrink-0 rounded-lg bg-gray-50 dark:bg-gray-900/40 p-3 border border-gray-200 dark:border-gray-700">
                         <div class="flex items-center justify-between mb-3 pb-2 border-b border-gray-200 dark:border-gray-700">
                             <div class="flex items-center gap-2">
@@ -29,35 +30,55 @@
                             @endif
                         </div>
                         <div
-                            class="kanban-list min-h-12 space-y-2"
+                            class="kanban-list min-h-12 space-y-2 rounded-md transition"
+                            :class="dropTarget === {{ $col['id'] }} ? 'ring-2 ring-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/20' : ''"
                             data-status-id="{{ $col['id'] }}"
+                            x-on:dragover.prevent="dropTarget = {{ $col['id'] }}"
+                            x-on:dragleave="dropTarget = null"
+                            x-on:drop.prevent="onDrop({{ $col['id'] }})"
                         >
                             @foreach($col['leads'] as $lead)
-                                <a
-                                    href="/admin/leads/{{ $lead->id }}/edit"
-                                    class="kanban-card block rounded-md bg-white dark:bg-gray-800 p-3 shadow-sm border border-gray-200 dark:border-gray-700 hover:border-primary-500 cursor-grab"
+                                <div
+                                    class="kanban-card block rounded-md bg-white dark:bg-gray-800 p-3 shadow-sm border border-gray-200 dark:border-gray-700 hover:border-emerald-500 cursor-grab active:cursor-grabbing"
+                                    draggable="true"
+                                    x-on:dragstart="onDragStart($event, {{ $lead->id }}, {{ $col['id'] }})"
+                                    x-on:dragend="onDragEnd()"
                                     data-lead-id="{{ $lead->id }}"
                                 >
-                                    <div class="font-medium text-sm text-gray-900 dark:text-gray-100">{{ $lead->name }}</div>
-                                    @if($lead->company)
-                                        <div class="text-xs text-gray-500 mt-1">{{ $lead->company }}</div>
-                                    @endif
-                                    @if($lead->estimated_value)
-                                        <div class="text-xs font-medium text-green-600 dark:text-green-400 mt-1">
-                                            Rp {{ number_format($lead->estimated_value, 0, ',', '.') }}
+                                    <a href="/admin/leads/{{ $lead->id }}/edit" class="block rounded focus-visible:outline-2 focus-visible:outline-emerald-600">
+                                        <div class="font-medium text-sm text-gray-900 dark:text-gray-100">{{ $lead->name }}</div>
+                                        @if($lead->company)
+                                            <div class="text-xs text-gray-500 mt-1">{{ $lead->company }}</div>
+                                        @endif
+                                        @if($lead->estimated_value)
+                                            <div class="text-xs font-medium text-green-600 dark:text-green-400 mt-1">
+                                                Rp {{ number_format($lead->estimated_value, 0, ',', '.') }}
+                                            </div>
+                                        @endif
+                                        <div class="flex items-center justify-between mt-2 text-xs">
+                                            @if($lead->source)
+                                                <span class="px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300">{{ $lead->source->name }}</span>
+                                            @else
+                                                <span></span>
+                                            @endif
+                                            @if($lead->assignedTo)
+                                                <span class="text-gray-500">{{ $lead->assignedTo->name }}</span>
+                                            @endif
                                         </div>
-                                    @endif
-                                    <div class="flex items-center justify-between mt-2 text-xs">
-                                        @if($lead->source)
-                                            <span class="px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300">{{ $lead->source->name }}</span>
-                                        @else
-                                            <span></span>
-                                        @endif
-                                        @if($lead->assignedTo)
-                                            <span class="text-gray-500">{{ $lead->assignedTo->name }}</span>
-                                        @endif
-                                    </div>
-                                </a>
+                                    </a>
+                                    <label class="mt-2 flex items-center gap-1.5 text-[11px] text-gray-500">
+                                        <span class="sr-only">Pindah status {{ $lead->name }}</span>
+                                        <select
+                                            class="w-full rounded border-gray-200 dark:border-gray-700 dark:bg-gray-900 text-[11px] py-1 focus:ring-emerald-500 focus:border-emerald-500"
+                                            @change="$wire.call('moveLead', {{ $lead->id }}, parseInt($event.target.value))"
+                                            aria-label="Pindah {{ $lead->name }} ke status lain"
+                                        >
+                                            @foreach($columns as $opt)
+                                                <option value="{{ $opt['id'] }}" @selected($opt['id'] === $col['id'])>{{ $opt['name'] }}</option>
+                                            @endforeach
+                                        </select>
+                                    </label>
+                                </div>
                             @endforeach
                         </div>
                     </div>
@@ -66,40 +87,34 @@
         </div>
     </div>
 
-    @push('styles')
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.css">
-    @endpush
-
     @script
     <script>
+        // Kanban drag-and-drop native (tanpa library eksternal).
+        // Bekerja dengan mouse + keyboard/touch via dropdown status per kartu.
         window.leadsKanban = () => ({
-            initSortable() {
-                if (! window.Sortable) {
-                    const s = document.createElement('script');
-                    s.src = 'https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js';
-                    s.onload = () => this.setupLists();
-                    document.head.appendChild(s);
-                } else {
-                    this.setupLists();
-                }
+            dragLeadId: null,
+            dragSourceStatus: null,
+            dropTarget: null,
+            onDragStart(event, leadId, sourceStatusId) {
+                this.dragLeadId = leadId;
+                this.dragSourceStatus = sourceStatusId;
+                try { event.dataTransfer.effectAllowed = 'move'; event.dataTransfer.setData('text/plain', String(leadId)); } catch (e) {}
             },
-            setupLists() {
-                document.querySelectorAll('.kanban-list').forEach(el => {
-                    new Sortable(el, {
-                        group: 'leads',
-                        animation: 150,
-                        ghostClass: 'opacity-40',
-                        onEnd: (evt) => {
-                            const leadId = parseInt(evt.item.dataset.leadId);
-                            const targetStatusId = parseInt(evt.to.dataset.statusId);
-                            const sourceStatusId = parseInt(evt.from.dataset.statusId);
-                            if (targetStatusId !== sourceStatusId) {
-                                @this.call('moveLead', leadId, targetStatusId);
-                            }
-                        }
-                    });
-                });
-            }
+            onDragEnd() {
+                this.dragLeadId = null;
+                this.dragSourceStatus = null;
+                this.dropTarget = null;
+            },
+            onDrop(targetStatusId) {
+                const leadId = this.dragLeadId;
+                const source = this.dragSourceStatus;
+                this.dropTarget = null;
+                if (leadId && source !== null && targetStatusId !== source) {
+                    this.$wire.call('moveLead', leadId, targetStatusId);
+                }
+                this.dragLeadId = null;
+                this.dragSourceStatus = null;
+            },
         });
     </script>
     @endscript

@@ -27,7 +27,7 @@
               <td><span class="badge badge-{{ $t->priority?->slug === 'urgent' ? 'danger' : 'info' }}">{{ $t->priority?->name ?? '—' }}</span></td>
               <td><span class="badge badge-info">{{ $t->status?->name ?? '—' }}</span></td>
               <td>{{ $t->created_at?->format('d M Y') }}</td>
-              <td><a href="{{ route('portal.tickets.show', $t->id) }}" style="color:#4f46e5;font-weight:600;font-size:13px">Detail</a></td>
+              <td><a href="{{ route('portal.tickets.show', $t->id) }}" style="color:#059669;font-weight:600;font-size:13px">Detail</a></td>
             </tr>
           @endforeach
         </tbody>

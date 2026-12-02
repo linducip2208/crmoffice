@@ -17,7 +17,7 @@ class CreateTicket extends CreateRecord
         return [
             Action::make('suggestKb')
                 ->label('Suggest KB Articles')
-                ->icon('heroicon-o-light-bulb')
+                ->icon('tabler-bulb')
                 ->color('warning')
                 ->modalHeading('Suggested Knowledge Base Articles')
                 ->modalContent(function () {

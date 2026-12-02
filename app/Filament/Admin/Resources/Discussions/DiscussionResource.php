@@ -11,14 +11,13 @@ use App\Models\Discussion;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
-use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
 class DiscussionResource extends Resource
 {
     protected static ?string $model = Discussion::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedChatBubbleLeftRight;
+    protected static string|BackedEnum|null $navigationIcon = 'tabler-message-circle';
 
     protected static ?string $navigationLabel = 'Discussions';
 

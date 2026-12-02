@@ -61,7 +61,7 @@ class TicketsTable
                 BulkActionGroup::make([
                     BulkAction::make('changeStatus')
                         ->label('Change Status')
-                        ->icon('heroicon-o-arrows-right-left')
+                        ->icon('tabler-arrows-exchange')
                         ->color('warning')
                         ->form([
                             Select::make('status_id')

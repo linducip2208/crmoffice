@@ -11,14 +11,13 @@ use App\Models\TicketPriority;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
-use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
 class TicketPriorityResource extends Resource
 {
     protected static ?string $model = TicketPriority::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedExclamationTriangle;
+    protected static string|BackedEnum|null $navigationIcon = 'tabler-alert-triangle';
 
     protected static ?string $navigationLabel = 'Ticket Priorities';
 

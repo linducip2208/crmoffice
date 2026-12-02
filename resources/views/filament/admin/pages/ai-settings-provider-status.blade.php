@@ -1,7 +1,7 @@
 <div class="rounded-lg border p-4">
     <div class="flex items-center gap-3">
         @if ($hasProvider)
-            <x-filament::icon icon="heroicon-o-check-circle" class="h-6 w-6 text-green-500" />
+            <x-filament::icon icon="tabler-circle-check" class="h-6 w-6 text-green-500" />
             <div>
                 <p class="text-sm font-medium text-green-600">LLM provider configured</p>
                 <p class="text-sm text-gray-500 dark:text-gray-400">
@@ -12,7 +12,7 @@
                 </p>
             </div>
         @else
-            <x-filament::icon icon="heroicon-o-exclamation-triangle" class="h-6 w-6 text-red-500" />
+            <x-filament::icon icon="tabler-alert-triangle" class="h-6 w-6 text-red-500" />
             <div>
                 <p class="text-sm font-medium text-red-600">No LLM provider configured</p>
                 <p class="text-sm text-gray-500 dark:text-gray-400">

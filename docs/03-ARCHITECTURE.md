@@ -158,9 +158,9 @@ crmoffice/
 │   │   ├── Commands/                  # Artisan commands (import, recurring, dunning)
 │   │   └── Kernel.php                  # Schedule
 │   ├── Filament/
-│   │   ├── Resources/                  # 35 resources in 9 navigation groups (Master Data, Penjualan, Finance, Operasional, Security, Laporan, Marketing, Integrasi, Sistem)
-│   │   ├── Pages/                      # Custom pages: Dashboard, 6 Report pages (Sales, Leads, Project Profitability, Time Tracking, Tickets, Expense), Task Gantt Chart
-│   │   ├── Widgets/                    # 7 dashboard widgets with per-role visibility (StatsOverview, RevenueChartWidget, RecentLeadsTable, PendingInvoicesTable, MyTasksTable, SupportQueueTable, AccountWidget)
+│   │   ├── Resources/                  # 38 resources in 10 navigation groups (Master Data, CRM, Penjualan, Finance, Proyek, Support, Laporan, Marketing, Integrasi, Sistem)
+│   │   ├── Pages/                      # Custom pages: Dashboard, 7 Report pages (Aging, Sales, Leads, Project Profitability, Time Tracking, Tickets, Expense), Task Gantt Chart, Leads Kanban, Tasks Kanban, Calendar + Settings/Profile/AI/Webhook/Audit pages
+│   │   ├── Widgets/                    # 9 dashboard widgets with per-role visibility (StatsOverview, RevenueChartWidget, KpiOverviewWidget, TicketKpiWidget, RecentLeadsTable, PendingInvoicesTable, MyTasksTable, SupportQueueTable, AccountWidget + DashboardWidgetFilter)
 │   │   └── Clusters/                   # Grouped resources (Sales cluster, etc.)
 │   ├── Http/
 │   │   ├── Controllers/
@@ -171,7 +171,7 @@ crmoffice/
 │   │   ├── Middleware/
 │   │   ├── Requests/                   # FormRequests for validation
 │   │   └── Resources/                  # API resources (transformers)
-│   ├── Models/                         # 56 Eloquent models
+│   ├── Models/                         # 59 Eloquent models
 │   ├── Domain/
 │   │   ├── Crm/                        # Clients, Leads, Contacts services
 │   │   ├── Sales/                      # Estimate, Invoice, Payment services
@@ -219,7 +219,7 @@ crmoffice/
 │   └── ...
 ├── database/
 │   ├── factories/
-│   ├── migrations/                     # 63 migration files
+│   ├── migrations/                     # 77 migration files
 │   └── seeders/
 ├── lang/
 │   ├── en/
@@ -230,9 +230,8 @@ crmoffice/
 │   │       └── admin/
 │   │           └── theme.css            # Custom premium Filament theme (responsive, dark mode, glass topbar, gradient primary)
 │   ├── js/
-│   │   ├── Pages/                      # Vue 3 Inertia pages (public marketing + pSEO)
-│   │   │   └── Public/                 # Marketing + pSEO pages
-│   │   ├── Components/                 # Shared Vue components
+│   │   ├── Pages/                      # Vue 3 Inertia pages — HANYA Portal auth (Login, AcceptInvitation, InvalidInvitation; Dashboard.vue orphan/tidak di-route). pSEO + marketing + halaman portal ber-auth = Blade-only.
+│   │   ├── Components/                 # Shared Vue components (portal auth)
 │   │   ├── Layouts/
 │   │   └── app.js
 │   └── views/

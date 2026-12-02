@@ -8,7 +8,7 @@
         </div>
         <div class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-4">
             <div class="text-xs uppercase text-gray-500 font-semibold">This Month</div>
-            <div class="mt-2 text-2xl font-bold text-indigo-600">{{ $s['thisMonth'] }}</div>
+            <div class="mt-2 text-2xl font-bold text-emerald-600">{{ $s['thisMonth'] }}</div>
         </div>
         <div class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-4">
             <div class="text-xs uppercase text-gray-500 font-semibold">Converted</div>

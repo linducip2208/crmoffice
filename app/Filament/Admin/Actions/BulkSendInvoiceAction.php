@@ -19,7 +19,7 @@ class BulkSendInvoiceAction extends BulkAction
 
         $this
             ->label('Send via Email')
-            ->icon('heroicon-o-paper-airplane')
+            ->icon('tabler-send')
             ->color('success')
             ->requiresConfirmation()
             ->modalHeading('Send selected invoices')

@@ -9,7 +9,7 @@
 
 ## ✅ Status Implementasi — Batch 1 (2026-10-16)
 
-Sudah dikerjakan & hijau di suite (125 passed / 415 assertions):
+Sudah dikerjakan & hijau di suite (150 passed / 1122 assertions, verifikasi `php artisan test` 2026-12-02):
 
 | Item (Top 10) | Status | Perubahan |
 |---|---|---|

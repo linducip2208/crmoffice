@@ -6,9 +6,9 @@
 <style>
   @page { margin: 32px 36px; }
   body { font-family: DejaVu Sans, sans-serif; font-size: 11px; color: #1e293b; line-height: 1.6; }
-  h1 { font-size: 28px; margin: 0; color: #4f46e5; }
+  h1 { font-size: 28px; margin: 0; color: #059669; }
   .header { display: flex; justify-content: space-between; margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid #e5e7eb; }
-  .brand { font-size: 13px; font-weight: 700; color: #4f46e5; }
+  .brand { font-size: 13px; font-weight: 700; color: #059669; }
   .meta { text-align: right; font-size: 11px; color: #475569; }
   .subject { font-size: 22px; font-weight: 700; margin: 16px 0 12px; }
   .parties { display: table; width: 100%; margin: 18px 0; }

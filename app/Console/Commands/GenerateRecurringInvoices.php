@@ -17,23 +17,24 @@ class GenerateRecurringInvoices extends Command
     public function handle(): int
     {
         $today = Carbon::today();
-        $parents = Invoice::query()
+        $baseQuery = fn () => Invoice::query()
+            ->with(['items', 'client'])
             ->where('is_recurring', true)
             ->whereNotNull('next_recurring_date')
             ->where('next_recurring_date', '<=', $today)
             ->where(function ($q) {
                 $q->whereNull('recurring_remaining')->orWhere('recurring_remaining', '>', 0);
             })
-            ->get();
+            ->orderBy('id');
 
-        if ($parents->isEmpty()) {
+        if ((clone $baseQuery())->count() === 0) {
             $this->info('No recurring invoices due today.');
 
             return self::SUCCESS;
         }
 
         $count = 0;
-        foreach ($parents as $parent) {
+        foreach ((clone $baseQuery())->lazyById(200) as $parent) {
             if ($this->option('dry-run')) {
                 $this->line("DRY: would generate child for {$parent->number} (next: {$parent->next_recurring_date->format('Y-m-d')})");
 
@@ -58,12 +59,18 @@ class GenerateRecurringInvoices extends Command
             $child->viewed_at = null;
             $child->save();
 
-            foreach ($parent->items as $item) {
-                $child->items()->create($item->only([
-                    'item_id', 'description', 'quantity', 'unit_price',
-                    'tax_rate_id', 'discount_pct', 'line_total', 'order',
-                ]));
+            // Items already eager-loaded; insert in one query.
+            $rows = $parent->items->map(fn ($item) => array_merge($item->only([
+                'item_id', 'description', 'quantity', 'unit_price',
+                'tax_rate_id', 'discount_pct', 'line_total', 'order',
+            ]), ['invoice_id' => $child->id]))->all();
+
+            if ($rows) {
+                \App\Models\InvoiceItem::insert($rows);
             }
+
+            // Single recalculate for the new child (bulk insert bypasses observers).
+            app(\App\Services\InvoiceCalculator::class)->recalculate($child->fresh());
 
             // Advance parent's next_recurring_date
             $next = match ($parent->recurring_period) {

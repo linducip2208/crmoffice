@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <title>{{ $title ?? 'Document' }} — {{ $appName ?? 'crmoffice' }}</title>
-<link rel="preconnect" href="https://fonts.bunny.net">
-<link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800&display=swap" rel="stylesheet">
+<link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+@vite(['resources/css/app.css', 'resources/js/marketing.js'])
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Inter',system-ui,sans-serif;color:#0f172a;background:#f8fafc;line-height:1.6}
 .brand-bar{padding:18px 0;background:#fff;border-bottom:1px solid #e5e7eb}
 .brand-inner{max-width:880px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;color:#0f172a;text-decoration:none}
-.logo-mark{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.logo-mark{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,#059669,#0d9488);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
 .container{max-width:880px;margin:36px auto;padding:0 24px}
 .doc{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:40px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
 .doc-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid #e5e7eb}
-.doc-title{font-size:32px;font-weight:800;color:#4f46e5;letter-spacing:-.02em}
+.doc-title{font-size:32px;font-weight:800;color:#059669;letter-spacing:-.02em}
 .doc-num{color:#64748b;font-size:14px;margin-top:4px}
 .meta{text-align:right;font-size:13px;color:#475569}
 .meta strong{color:#0f172a}
@@ -38,16 +38,16 @@ td.r{text-align:right}
 .totals tr td{padding:6px 8px}
 .totals tr td.label{text-align:right;color:#64748b}
 .totals tr td.val{text-align:right;min-width:120px}
-.totals tr.grand td{font-size:18px;font-weight:800;color:#4f46e5;padding-top:12px;border-top:2px solid #4f46e5}
+.totals tr.grand td{font-size:18px;font-weight:800;color:#059669;padding-top:12px;border-top:2px solid #059669}
 .body-content{font-size:14px;line-height:1.7;color:#1e293b}
 .actions{display:flex;gap:12px;justify-content:center;margin:32px 0}
 .btn{display:inline-flex;align-items:center;gap:6px;padding:12px 24px;border-radius:8px;font-weight:600;text-decoration:none;border:none;cursor:pointer;font-family:inherit;font-size:14px}
-.btn-primary{background:#4f46e5;color:#fff}
-.btn-primary:hover{background:#4338ca}
+.btn-primary{background:#059669;color:#fff}
+.btn-primary:hover{background:#047857}
 .btn-success{background:#22c55e;color:#fff}
 .btn-success:hover{background:#16a34a}
 .btn-outline{border:1px solid #cbd5e1;background:#fff;color:#0f172a}
-.btn-outline:hover{border-color:#4f46e5}
+.btn-outline:hover{border-color:#059669}
 .btn-danger{background:#fff;border:1px solid #fecaca;color:#991b1b}
 .btn-danger:hover{background:#fee2e2}
 .alert{padding:14px 18px;border-radius:8px;margin-bottom:24px;font-size:14px}
@@ -78,8 +78,7 @@ td.r{text-align:right}
   @yield('content')
 </div>
 
-<div class="footer">Powered by {{ $appName ?? 'crmoffice' }} · Generated {{ now()->format('d M Y') }}</div>
+<div class="footer">Powered by {{ $appName ?? 'crmoffice' }} · Generated {{ now()->timezone(config('app.timezone', 'Asia/Jakarta'))->format('d M Y') }}</div>
 @include('components.cookie-consent')
-<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </body>
 </html>

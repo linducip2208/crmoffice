@@ -9,12 +9,17 @@ class PollInboundEmail extends Command
 {
     protected $signature = 'crmoffice:poll-inbound-email';
 
-    protected $description = 'Poll IMAP inboxes for each department and pipe new mail to tickets.';
+    protected $description = 'DEFERRED/STUB: IMAP polling is not implemented. Use the inbound-email webhook instead (see routes/webhooks.php).';
 
     public function handle(): int
     {
-        // Stub implementation — real IMAP polling requires webklex/laravel-imap configured per department.
-        // For each Department where email_pipe is set and provider settings exist:
+        // DEFERRED STUB — IMAP polling is not implemented (no webklex/laravel-imap in composer.json).
+        // Canonical inbound path is the provider webhook: POST /webhooks/inbound-email/{token}
+        // (see App\Http\Controllers\Webhook\InboundEmailWebhookController).
+        // Kept as a no-op so `artisan list` documents the deferred option without
+        // implying real polling. Do NOT re-enable on a schedule until a real
+        // IMAP/OAuth implementation lands.
+        // Deferred implementation sketch (for future work):
         //   1. Connect via IMAP/OAuth
         //   2. Fetch UNSEEN
         //   3. Parse subject for [#TICKET-NUMBER] → append reply

@@ -25,7 +25,7 @@
               <td>Rp {{ number_format($inv->total, 0, ',', '.') }}</td>
               <td>Rp {{ number_format($inv->balance_due, 0, ',', '.') }}</td>
               <td><span class="badge badge-{{ $inv->status }}">{{ ucfirst($inv->status) }}</span></td>
-              <td><a href="{{ route('portal.invoices.show', $inv->id) }}" style="color:#4f46e5;font-weight:600;font-size:13px">Detail</a></td>
+              <td><a href="{{ route('portal.invoices.show', $inv->id) }}" style="color:#059669;font-weight:600;font-size:13px">Detail</a></td>
             </tr>
           @endforeach
         </tbody>
