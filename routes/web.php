@@ -15,6 +15,10 @@ Route::get('/', function () {
     return response()->view('marketing');
 })->name('home');
 
+Route::get('/landing-v2', function () {
+    return response()->view('marketing.landing-v2');
+})->name('landing.v2');
+
 Route::get('/login', [LoginController::class, 'show'])->name('login');
 Route::post('/login', [LoginController::class, 'login'])->middleware('throttle:auth')->name('login.attempt');
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
