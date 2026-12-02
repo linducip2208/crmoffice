@@ -10,27 +10,43 @@
     <link href="{{ asset('vendor/tabler/css/tabler.min.css') }}" rel="stylesheet">
     <style>
         :root {
-            --tblr-primary: #059669;
-            --tblr-primary-rgb: 5, 150, 105;
+            --tblr-primary: #E41F07;
+            --tblr-primary-rgb: 228, 31, 7;
             --tblr-primary-fg: #ffffff;
-            --tblr-primary-darken: #047857;
-            --tblr-link-color: #059669;
-            --tblr-link-hover-color: #047857;
+            --tblr-primary-darken: #c11a06;
+            --tblr-link-color: #E41F07;
+            --tblr-link-hover-color: #c11a06;
         }
         .navbar-brand-logo {
             width: 32px; height: 32px; border-radius: 8px; flex: none;
             display: inline-flex; align-items: center; justify-content: center;
-            font-weight: 800; color: #fff; background: linear-gradient(135deg, #10b981, #0d9488);
+            font-weight: 800; color: #fff; background: linear-gradient(135deg, #E41F07, #FFA201);
         }
         a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
-            outline: 2px solid #059669; outline-offset: 2px;
+            outline: 2px solid #E41F07; outline-offset: 2px;
         }
+        /* Mega-menu ala Tillora: grid 2 kolom link + panel pintasan merah */
+        .t-mega { width: min(680px, calc(100vw - 2rem)); padding: 1rem; }
+        .t-mega-grid { display: grid; grid-template-columns: 1fr 1fr 200px; gap: 1rem; }
+        .t-mega-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #9D9D9D; margin: 0 0 0.35rem 0.5rem; }
+        .t-mega-link { display: flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.5rem; border-radius: 8px; color: #1F2020; text-decoration: none; }
+        .t-mega-link:hover { background: #fce9e6; color: #1F2020; }
+        .t-mega-link.active { background: #fce9e6; color: #E41F07; font-weight: 600; }
+        .t-mega-ico { width: 32px; height: 32px; border-radius: 8px; background: #F7F8F9; border: 1px solid #E8E8E8; display: inline-flex; align-items: center; justify-content: center; color: #454646; flex: none; }
+        .t-mega-link:hover .t-mega-ico, .t-mega-link.active .t-mega-ico { background: #E41F07; border-color: #E41F07; color: #fff; }
+        .t-mega-feature { border-radius: 10px; padding: 1rem; color: #fff; text-decoration: none; display: flex; flex-direction: column; gap: 0.35rem; background: linear-gradient(135deg, #E41F07 0%, #7f0d02 100%); }
+        .t-mega-feature:hover { color: #fff; filter: brightness(1.05); }
+        .t-mega-feature .t-mega-feature-title { font-weight: 800; font-size: 14px; }
+        .t-mega-feature .t-mega-feature-text { font-size: 12px; color: rgba(255,255,255,0.8); }
+        .t-mega-feature .t-mega-feature-cta { font-size: 13px; font-weight: 700; }
+        @media (max-width: 767px) { .t-mega { width: auto; } .t-mega-grid { grid-template-columns: 1fr; } .t-mega-feature { display: none; } }
+        .navbar .nav-link.active { color: #E41F07 !important; }
     </style>
     @stack('head')
 </head>
 <body>
 <div class="page">
-    <header class="navbar navbar-expand-md d-print-none" data-bs-theme="dark" style="background:#0a1f1c">
+    <header class="navbar navbar-expand-md d-print-none" style="background:#ffffff;border-bottom:1px solid #E2E8F0">
         <div class="container-xl">
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-menu" aria-controls="navbar-menu" aria-expanded="false" aria-label="Menu navigasi">
                 <span class="navbar-toggler-icon"></span>
@@ -38,7 +54,7 @@
             <a href="{{ route('t.home') }}" class="navbar-brand navbar-brand-autodark d-none-navbar-horizontal pe-0 pe-md-3">
                 <span class="navbar-brand-logo" aria-hidden="true">c</span>
                 <span>{{ config('app.name', 'crmoffice') }}</span>
-                <span class="badge bg-green-lt ms-2">Tabler</span>
+                <span class="badge bg-red-lt ms-2">Tabler</span>
             </a>
             <div class="navbar-nav flex-row order-md-last">
                 <div class="nav-item dropdown">
@@ -73,13 +89,33 @@
                                     <a class="nav-link dropdown-toggle" href="#navbar-{{ Str::slug($group) }}" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false">
                                         <span class="nav-link-title">{{ $group }}</span>
                                     </a>
-                                    <div class="dropdown-menu">
-                                        @foreach ($visible as $key)
-                                            @php $rcfg = \App\Tabler\Registry::get($key); @endphp
-                                            <a class="dropdown-item {{ request()->is('t/r/'.$key.'*') || ($key === 'clients' && request()->is('t/clients*')) ? 'active' : '' }}" href="{{ \App\Tabler\Registry::url($key) }}">
-                                                <x-ti name="{{ $rcfg['icon'] }}" class="icon dropdown-item-icon" /> {{ $rcfg['title'] }}
+                                    <div class="dropdown-menu t-mega">
+                                        @php
+                                            $cols = collect($visible)->chunk((int) ceil(count($visible) / 2));
+                                            $firstUrl = \App\Tabler\Registry::url($visible[0]);
+                                        @endphp
+                                        <div class="t-mega-grid">
+                                            @foreach ($cols as $ci => $chunk)
+                                                <div>
+                                                    @if ($ci === 0)
+                                                        <div class="t-mega-title">{{ $group }}</div>
+                                                    @endif
+                                                    @foreach ($chunk as $key)
+                                                        @php $rcfg = \App\Tabler\Registry::get($key); @endphp
+                                                        <a class="t-mega-link {{ request()->is('t/r/'.$key.'*') || ($key === 'clients' && request()->is('t/clients*')) ? 'active' : '' }}" href="{{ \App\Tabler\Registry::url($key) }}">
+                                                            <span class="t-mega-ico"><x-ti name="{{ $rcfg['icon'] }}" class="icon" /></span>
+                                                            <span>{{ $rcfg['title'] }}</span>
+                                                        </a>
+                                                    @endforeach
+                                                </div>
+                                            @endforeach
+                                            <a class="t-mega-feature" href="{{ $firstUrl }}">
+                                                <span style="font-size:22px">⚡</span>
+                                                <span class="t-mega-feature-title">Pintasan {{ $group }}</span>
+                                                <span class="t-mega-feature-text">Buka halaman pertama grup ini untuk mulai bekerja.</span>
+                                                <span class="t-mega-feature-cta">Buka →</span>
                                             </a>
-                                        @endforeach
+                                        </div>
                                     </div>
                                 </li>
                             @endif

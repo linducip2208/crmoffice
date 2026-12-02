@@ -1,0 +1,23 @@
+const { chromium } = require('playwright');
+const path = require('path');
+(async () => {
+    const browser = await chromium.launch({ headless: true });
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    const errs = [];
+    page.on('pageerror', (e) => errs.push('pageerror: ' + String(e).split('\n')[0]));
+    await page.goto('http://127.0.0.1:8000/t/login', { waitUntil: 'networkidle', timeout: 30000 });
+    await page.screenshot({ path: path.resolve('public/marketing/landing/_check-t-login.png') });
+    await page.fill('input[type=email]', 'owner@crmoffice.local');
+    await page.fill('input[name=password], input[type=password]', 'password');
+    await page.click('button[type=submit]');
+    await page.waitForURL((u) => u.pathname !== '/t/login', { timeout: 30000 });
+    await page.goto('http://127.0.0.1:8000/t', { waitUntil: 'networkidle', timeout: 30000 });
+    await page.waitForTimeout(1500);
+    await page.screenshot({ path: path.resolve('public/marketing/landing/_check-t-home.png') });
+    await page.goto('http://127.0.0.1:8000/t/r/leads', { waitUntil: 'networkidle', timeout: 30000 });
+    await page.waitForTimeout(1200);
+    await page.screenshot({ path: path.resolve('public/marketing/landing/_check-t-leads.png') });
+    console.log('JS errors:', errs.length ? errs.join(' | ') : '(none)');
+    await browser.close();
+})();
