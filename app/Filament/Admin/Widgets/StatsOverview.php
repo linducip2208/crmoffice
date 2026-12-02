@@ -5,24 +5,53 @@ namespace App\Filament\Admin\Widgets;
 use App\Models\Invoice;
 use App\Models\Lead;
 use App\Models\Ticket;
+use App\Services\DashboardMetrics;
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
+use Illuminate\Support\Facades\Cache;
 
 class StatsOverview extends BaseWidget
 {
     use DashboardWidgetFilter;
 
     protected static ?int $sort = 1;
+
     protected ?string $pollingInterval = '300s';
 
     protected function getStats(): array
     {
-        return \Illuminate\Support\Facades\Cache::remember('dashboard:stats_overview', 300, function () {
-            return $this->buildStats();
-        });
+        // Cache HANYA data skalar/array — Stat adalah objek komponen (berisi
+        // Closure) yang rusak bila di-serialize (__PHP_Incomplete_Class).
+        $d = Cache::remember('dashboard:stats_overview', 300, fn () => $this->buildStatsData());
+
+        return [
+            Stat::make('Revenue (this month)', $d['monthRevenue'])
+                ->description($d['monthLabel'])
+                ->descriptionIcon('tabler-trending-up')
+                ->color('success')
+                ->chart($d['monthChart']),
+
+            Stat::make('Outstanding balance', $d['outstanding'])
+                ->description('Sent / partial / overdue')
+                ->descriptionIcon('tabler-clock')
+                ->color($d['outstandingRaw'] > 0 ? 'warning' : 'success')
+                ->chart($d['outstandingChart']),
+
+            Stat::make('Open tickets', $d['openTickets'])
+                ->description('Not resolved or closed')
+                ->descriptionIcon('tabler-ticket')
+                ->color($d['openTicketsRaw'] > 0 ? 'warning' : 'success')
+                ->chart($d['openTicketsChart']),
+
+            Stat::make('New leads (this week)', $d['newLeads'])
+                ->description($d['topLeadLabel'])
+                ->descriptionIcon('tabler-user-plus')
+                ->color('info')
+                ->chart($d['newLeadsChart']),
+        ];
     }
 
-    protected function buildStats(): array
+    protected function buildStatsData(): array
     {
         $monthStart = now()->startOfMonth()->toDateString();
         $monthEnd = now()->endOfMonth()->toDateString();
@@ -35,7 +64,7 @@ class StatsOverview extends BaseWidget
             ->whereIn('status', ['sent', 'partial', 'overdue'])
             ->sum('balance_due');
 
-        $openTickets = \App\Services\DashboardMetrics::openTickets();
+        $openTickets = DashboardMetrics::openTickets();
 
         $hotLeads = Lead::query()
             ->whereNull('converted_at')
@@ -49,30 +78,24 @@ class StatsOverview extends BaseWidget
             ->count();
 
         return [
-            Stat::make('Revenue (this month)', number_format($monthRevenue, 0, ',', '.'))
-                ->description(now()->format('M Y'))
-                ->descriptionIcon('tabler-trending-up')
-                ->color('success')
-                ->chart($this->dailySeries(Invoice::query()->where('status', 'paid'), 'invoice_date', 'total', 14)),
-
-            Stat::make('Outstanding balance', number_format($outstanding, 0, ',', '.'))
-                ->description('Sent / partial / overdue')
-                ->descriptionIcon('tabler-clock')
-                ->color($outstanding > 0 ? 'warning' : 'success')
-                ->chart($this->weeklySeries(Invoice::query()->whereIn('status', ['sent', 'partial', 'overdue']), 'balance_due', 8)),
-
-            Stat::make('Open tickets', (string) $openTickets)
-                ->description('Not resolved or closed')
-                ->descriptionIcon('tabler-ticket')
-                ->color($openTickets > 0 ? 'warning' : 'success')
-                ->chart($this->weeklySeries(Ticket::query(), null, 8, count: true)),
-
-            Stat::make('New leads (this week)', (string) $newLeadsThisWeek)
-                ->description($hotLeads ? 'Top lead: ' . number_format((float) $hotLeads, 0, ',', '.') : 'Pipeline empty')
-                ->descriptionIcon('tabler-user-plus')
-                ->color('info')
-                ->chart($this->dailySeries(Lead::query(), 'created_at', null, 7, count: true)),
+            'monthRevenue' => number_format($monthRevenue, 0, ',', '.'),
+            'monthLabel' => now()->format('M Y'),
+            'monthChart' => $this->dailySeries(Invoice::query()->where('status', 'paid'), 'invoice_date', 'total', 14),
+            'outstanding' => number_format($outstanding, 0, ',', '.'),
+            'outstandingRaw' => (float) $outstanding,
+            'outstandingChart' => $this->weeklySeries(Invoice::query()->whereIn('status', ['sent', 'partial', 'overdue']), 'balance_due', 8),
+            'openTickets' => (string) $openTickets,
+            'openTicketsRaw' => (int) $openTickets,
+            'openTicketsChart' => $this->weeklySeries(Ticket::query(), null, 8, count: true),
+            'newLeads' => (string) $newLeadsThisWeek,
+            'topLeadLabel' => $hotLeads ? 'Top lead: '.number_format((float) $hotLeads, 0, ',', '.') : 'Pipeline empty',
+            'newLeadsChart' => $this->dailySeries(Lead::query(), 'created_at', null, 7, count: true),
         ];
+    }
+
+    protected function buildStats(): array
+    {
+        return $this->getStats();
     }
 
     /**
@@ -84,7 +107,7 @@ class StatsOverview extends BaseWidget
 
         $rows = (clone $query)
             ->where($dateColumn, '>=', $start)
-            ->selectRaw("DATE({$dateColumn}) as d, " . ($count ? 'COUNT(*)' : "SUM({$sumColumn})") . ' as v')
+            ->selectRaw("DATE({$dateColumn}) as d, ".($count ? 'COUNT(*)' : "SUM({$sumColumn})").' as v')
             ->groupBy('d')
             ->pluck('v', 'd');
 
@@ -106,7 +129,7 @@ class StatsOverview extends BaseWidget
 
         $rows = (clone $query)
             ->where('created_at', '>=', $start)
-            ->selectRaw('YEARWEEK(created_at, 3) as wk, ' . ($count ? 'COUNT(*)' : "SUM({$sumColumn})") . ' as v')
+            ->selectRaw('YEARWEEK(created_at, 3) as wk, '.($count ? 'COUNT(*)' : "SUM({$sumColumn})").' as v')
             ->groupBy('wk')
             ->pluck('v', 'wk');
 

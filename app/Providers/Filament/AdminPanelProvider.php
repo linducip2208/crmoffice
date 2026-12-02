@@ -2,28 +2,29 @@
 
 namespace App\Providers\Filament;
 
-use Filament\Http\Middleware\Authenticate;
-use Filament\Http\Middleware\AuthenticateSession;
-use Filament\Http\Middleware\DisableBladeIconComponents;
-use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use App\Filament\Admin\Pages\NotificationPreferences;
 use App\Filament\Admin\Widgets\KpiOverviewWidget;
-use App\Filament\Admin\Widgets\TicketKpiWidget;
-use App\Filament\Pages\Auth\Login;
 use App\Filament\Admin\Widgets\MyTasksTable;
 use App\Filament\Admin\Widgets\PendingInvoicesTable;
 use App\Filament\Admin\Widgets\RecentLeadsTable;
 use App\Filament\Admin\Widgets\RevenueChartWidget;
 use App\Filament\Admin\Widgets\StatsOverview;
 use App\Filament\Admin\Widgets\SupportQueueTable;
-use App\Filament\Admin\Pages\NotificationPreferences;
-use Filament\Pages\Dashboard;
+use App\Filament\Admin\Widgets\TicketKpiWidget;
+use App\Filament\Pages\Auth\Login;
+use App\Http\Middleware\RequireTwoFactor;
+use Filament\Http\Middleware\Authenticate;
+use Filament\Http\Middleware\AuthenticateSession;
+use Filament\Http\Middleware\DisableBladeIconComponents;
+use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Navigation\NavigationGroup;
+use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
-use Filament\Support\Facades\FilamentView;
 use Filament\View\PanelsRenderHook;
 use Filament\Widgets\AccountWidget;
+use Illuminate\Contracts\View\View;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -42,25 +43,25 @@ class AdminPanelProvider extends PanelProvider
             ->login(Login::class)
             ->renderHook(
                 PanelsRenderHook::AUTH_LOGIN_FORM_AFTER,
-                fn (): \Illuminate\Contracts\View\View => view('filament.auth.login-demo-box'),
+                fn (): View => view('filament.auth.login-demo-box'),
             )
             ->renderHook(
                 PanelsRenderHook::HEAD_START,
-                fn (): \Illuminate\Contracts\View\View => view('filament.admin.partials.sidebar-storage-fix'),
+                fn (): View => view('filament.admin.partials.sidebar-storage-fix'),
             )
             ->renderHook(
                 PanelsRenderHook::BODY_END,
-                fn (): \Illuminate\Contracts\View\View => view('filament.admin.partials.charts'),
+                fn (): View => view('filament.admin.partials.charts'),
             )
             ->renderHook(
                 PanelsRenderHook::BODY_END,
-                fn (): \Illuminate\Contracts\View\View => view('filament.admin.partials.ai-chat-assistant'),
+                fn (): View => view('filament.admin.partials.ai-chat-assistant'),
             )
             ->brandName(fn () => config('app.name'))
             ->favicon(asset('favicon.svg'))
-            ->brandLogo(fn () => new HtmlString('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" width="32" height="32" aria-hidden="true"><rect width="48" height="48" rx="12" fill="url(#lg)"/><path d="M14 20l6-6 8 8-6 6-8-8z" fill="#fff" opacity="0.9"/><path d="M22 27l6-6 8 8-6 6-8-8z" fill="#fff" opacity="0.6"/><defs><linearGradient id="lg" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#10b981"/><stop offset="1" stop-color="#0d9488"/></linearGradient></defs></svg>'))
+            ->brandLogo(fn () => new HtmlString('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" width="32" height="32" aria-hidden="true"><rect width="48" height="48" rx="12" fill="url(#lg)"/><path d="M14 20l6-6 8 8-6 6-8-8z" fill="#fff" opacity="0.9"/><path d="M22 27l6-6 8 8-6 6-8-8z" fill="#fff" opacity="0.6"/><defs><linearGradient id="lg" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#E41F07"/><stop offset="1" stop-color="#FFA201"/></linearGradient></defs></svg>'))
             ->colors([
-                'primary' => Color::Emerald,
+                'primary' => Color::hex('#E41F07'),
                 'gray' => Color::Stone,
             ])
             ->viteTheme('resources/css/filament/admin/theme.css')
@@ -112,7 +113,7 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
-                \App\Http\Middleware\RequireTwoFactor::class,
+                RequireTwoFactor::class,
             ]);
     }
 }

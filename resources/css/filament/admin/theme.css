@@ -699,3 +699,100 @@ input.fi-input:focus, select.fi-select-input:focus, textarea.fi-textarea:focus {
 
 /* ---- Login split: radius Tabler ---- */
 .fi-login-form { border-radius: 10px; box-shadow: var(--tb-shadow); border: 1px solid var(--tb-border); }
+
+/* ============================================================ */
+/* CRMS SKIN — Dreams CRMS Bootstrap template look (tampilan   */
+/* saja; core Filament utuh). Primer #E41F07, aksen #FFA201,    */
+/* sidebar putih, bg #F7F8F9, teks #1F2020/#707070.            */
+/* ============================================================ */
+@layer base {
+    :root {
+        --crm-accent: 228 31 7;        /* #E41F07 */
+        --crm-accent-strong: 193 26 6; /* hover */
+        --crm-accent-deep: 255 162 1;  /* #FFA201 secondary */
+        --crm-ink: 31 32 32;
+        --crm-ink-soft: 112 112 112;
+        --crm-muted: 112 112 112;
+        --crm-muted-soft: 181 181 181;
+        --crm-line: 226 232 240;
+        --crm-line-soft: 247 248 249;
+        --crm-app-bg: #F7F8F9;
+        --crm-radius-sm: 5px;
+        --crm-radius-md: 8px;
+        --crm-radius-lg: 10px;
+        --crm-shadow-sm: 0px 4px 4px 0px rgba(219, 219, 219, 0.25);
+    }
+    body { background-color: var(--crm-app-bg); }
+}
+
+/* Sidebar putih ala CRMS */
+.fi-sidebar {
+    background: #ffffff !important;
+    border-right: 1px solid rgb(var(--crm-line));
+    box-shadow: none;
+}
+.fi-sidebar-header { border-bottom: 1px solid rgb(var(--crm-line)); }
+.fi-sidebar-group-label { color: rgb(var(--crm-muted-soft)); }
+.fi-sidebar-item-button { border-radius: 5px; color: rgb(var(--crm-ink-soft)); }
+.fi-sidebar-item-button:hover { background-color: rgba(228, 31, 7, 0.06); transform: none; }
+.fi-sidebar-item-active > .fi-sidebar-item-button {
+    background: #fce9e6;
+    color: rgb(var(--crm-accent));
+    font-weight: 600;
+}
+.fi-sidebar-item-active > .fi-sidebar-item-button::before { display: none; }
+.dark .fi-sidebar { background: #131417 !important; }
+.dark .fi-sidebar-item-active > .fi-sidebar-item-button { background: rgba(228, 31, 7, 0.16); color: #ff8a70; }
+
+/* Topbar putih 56px */
+.fi-topbar { min-height: 56px; background: #ffffff !important; border-bottom: 1px solid rgb(var(--crm-line)); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* Cards radius CRMS */
+.fi-section { border-radius: 8px; border: 1px solid rgb(var(--crm-line)); box-shadow: var(--crm-shadow-sm); }
+.fi-section:hover { box-shadow: 0px 4px 10px 0px rgba(219, 219, 219, 0.5); }
+.fi-wi-stats-overview-stat { border-radius: 8px; }
+.fi-wi-stats-overview-stat:hover { transform: none; border-color: rgba(228, 31, 7, 0.35); box-shadow: 0 8px 20px -10px rgba(228, 31, 7, 0.25); }
+
+/* Tombol primer merah CRMS */
+.fi-btn-color-primary.fi-btn-style-filled,
+.fi-btn-color-primary:not(.fi-btn-style-outlined):not(.fi-btn-style-ghost) {
+    background: linear-gradient(135deg, #E41F07 0%, #c11a06 100%);
+    box-shadow: 0 1px 2px rgba(228, 31, 7, 0.25);
+    border: 0;
+}
+.fi-btn-color-primary.fi-btn-style-filled:hover,
+.fi-btn-color-primary:not(.fi-btn-style-outlined):not(.fi-btn-style-ghost):hover {
+    transform: none; filter: brightness(1.06);
+}
+
+/* Focus ring merah */
+.fi-input:focus, .fi-select-input:focus, .fi-fo-textarea:focus {
+    box-shadow: 0 0 0 3px rgba(228, 31, 7, 0.12);
+    border-color: rgb(var(--crm-accent));
+}
+:focus-visible { outline-color: #E41F07; }
+
+/* Tabel hover merah muda */
+.fi-ta-row:hover { background-color: rgba(228, 31, 7, 0.035); }
+.fi-ta-header-cell { color: rgb(var(--crm-ink-soft)); }
+
+/* Scrollbar netral */
+* { scrollbar-color: rgba(112, 112, 112, 0.3) transparent; }
+*::-webkit-scrollbar-thumb { background: rgba(112, 112, 112, 0.25); }
+*::-webkit-scrollbar-thumb:hover { background: rgba(228, 31, 7, 0.45); }
+
+/* Login: kartu + tombol merah */
+.fi-login-form { border-radius: 8px; }
+
+/* CRMS active states: merah, bukan emerald */
+:root { --crm-nav-active: #E41F07; }
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn { background: #E41F07 !important; }
+.rc-period-btn-active {
+    background: linear-gradient(135deg, #E41F07 0%, #c11a06 100%);
+    box-shadow: 0 1px 2px rgba(228, 31, 7, 0.3), 0 4px 10px -2px rgba(228, 31, 7, 0.4);
+}
+.kpi-category-icon { background: rgba(228, 31, 7, 0.10); color: #c11a06; }
+.kpi-card:hover, .fi-wi-stats-overview-stat:hover { border-color: rgba(228, 31, 7, 0.35); }
+.kpi-card:hover .kpi-card-icon { color: #c11a06; border-color: rgba(228, 31, 7, 0.4); }
+.kpi-trend-up { background: #fce9e6; color: #c11a06; }
+.rc-delta-up { background: #fce9e6; color: #c11a06; }

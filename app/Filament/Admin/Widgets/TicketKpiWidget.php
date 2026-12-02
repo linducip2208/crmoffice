@@ -13,14 +13,35 @@ class TicketKpiWidget extends BaseWidget
     use DashboardWidgetFilter;
 
     protected static ?int $sort = 5;
+
     protected ?string $pollingInterval = '300s';
 
     protected function getStats(): array
     {
-        return Cache::remember('dashboard:ticket_kpi', 300, fn () => $this->buildStats());
+        // Cache HANYA data skalar — Stat adalah objek komponen (berisi
+        // Closure) yang rusak bila di-serialize (__PHP_Incomplete_Class).
+        $d = Cache::remember('dashboard:ticket_kpi', 300, fn () => $this->buildStatsData());
+
+        return [
+            Stat::make('Open Tickets', $d['openTickets'])
+                ->description('Not resolved or closed')
+                ->color($d['openTicketsRaw'] > 0 ? 'warning' : 'success'),
+
+            Stat::make('Due Today', $d['dueToday'])
+                ->description('First response due today')
+                ->color($d['dueTodayRaw'] > 0 ? 'warning' : 'success'),
+
+            Stat::make('Breached SLA', $d['breachedSla'])
+                ->description('First response overdue')
+                ->color($d['breachedSlaRaw'] > 0 ? 'danger' : 'success'),
+
+            Stat::make('Avg Response Time', $d['avgResponse'])
+                ->description('Avg first response time')
+                ->color($d['avgHours'] > 4 ? 'warning' : 'success'),
+        ];
     }
 
-    protected function buildStats(): array
+    protected function buildStatsData(): array
     {
         $openTickets = DashboardMetrics::openTickets();
 
@@ -43,21 +64,19 @@ class TicketKpiWidget extends BaseWidget
         $hours = $avgMinutes > 0 ? round($avgMinutes / 60, 1) : 0;
 
         return [
-            Stat::make('Open Tickets', (string) $openTickets)
-                ->description('Not resolved or closed')
-                ->color($openTickets > 0 ? 'warning' : 'success'),
-
-            Stat::make('Due Today', (string) $dueToday)
-                ->description('First response due today')
-                ->color($dueToday > 0 ? 'warning' : 'success'),
-
-            Stat::make('Breached SLA', (string) $breachedSla)
-                ->description('First response overdue')
-                ->color($breachedSla > 0 ? 'danger' : 'success'),
-
-            Stat::make('Avg Response Time', number_format($hours, 1, ',', '.') . ' jam')
-                ->description('Avg first response time')
-                ->color($hours > 4 ? 'warning' : 'success'),
+            'openTickets' => (string) $openTickets,
+            'openTicketsRaw' => (int) $openTickets,
+            'dueToday' => (string) $dueToday,
+            'dueTodayRaw' => (int) $dueToday,
+            'breachedSla' => (string) $breachedSla,
+            'breachedSlaRaw' => (int) $breachedSla,
+            'avgResponse' => number_format($hours, 1, ',', '.').' jam',
+            'avgHours' => (float) $hours,
         ];
+    }
+
+    protected function buildStats(): array
+    {
+        return $this->getStats();
     }
 }
