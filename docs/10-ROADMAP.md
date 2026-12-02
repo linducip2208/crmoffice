@@ -4,19 +4,19 @@
 **Last updated:** 2026-05-30
 **Stack:** Laravel 13.7 + Filament 5 + Tailwind 4 + Vue 3 + Inertia + MySQL + Meilisearch + Redis
 
-**Snapshot — what's built:**
+**Snapshot — what's built (verifikasi 2026-12-02):**
 | Metric | Count |
 |---|---|
-| Filament Resources | 35 |
-| Eloquent Models | 56 |
-| Database Migrations | 63 |
-| Registered Routes | 270+ |
-| Navigation Groups | 9 |
-| Dashboard Widgets | 7 (per-role visibility) |
-| Report Pages | 6 |
+| Filament Resources | 38 |
+| Eloquent Models | 59 |
+| Database Migrations | 77 |
+| Registered Routes | 359 |
+| Navigation Groups | 10 |
+| Dashboard Widgets | 9 (per-role visibility) |
+| Report Pages | 7 |
 | pSEO Routes | 140+ |
 | User Roles | 7 |
-| Docs files in `/docs` | 17 |
+| Docs files in `/docs` | 22 (+ `22-FINAL-100.md` baru = 23) |
 
 ---
 
@@ -134,16 +134,16 @@
 - [x] Convert estimate → invoice action
 
 ### Proposals
-- [x] ProposalResource with TipTap editor + merge tags
+- [x] ProposalResource with Filament RichEditor (= TipTap-based) + merge tags
 - [x] Proposal template system
 - [x] Public proposal view `/public/proposals/{token}`
-- [x] Digital signature capture on public view (canvas + image)
+- [x] Digital signature capture on public view (typed name + **canvas draw pad** `sigPad` di `public/proposal.blade.php` — terverifikasi ada)
 - [x] Accept/decline workflow
 
 ### Contracts
-- [x] ContractResource with TipTap editor
+- [x] ContractResource with Filament RichEditor (= TipTap-based)
 - [x] Start/end date + renewal tracking
-- [x] Public sign flow
+- [x] Public sign flow (typed name + **canvas draw pad** `sigPad` di `public/contract.blade.php` — terverifikasi ada)
 - [x] Expiry tracking
 
 ### Invoices
@@ -190,7 +190,7 @@
 - [x] Milestone-based invoicing action
 
 ### Tasks
-- [x] TaskResource — list view, kanban board view
+- [x] TaskResource — list view + **kanban board view** (`TasksKanban` page terverifikasi ada di `app/Filament/Admin/Pages/TasksKanban.php`, pola sama dengan `LeadsKanban`)
 - [x] Multi-assignee support
 - [x] Priority levels, dependencies between tasks
 - [x] Checklist sub-items
@@ -243,7 +243,7 @@
 
 ### Knowledge Base
 - [x] KbCategoryResource CRUD
-- [x] KbArticleResource CRUD with TipTap editor
+- [x] KbArticleResource CRUD with Filament RichEditor (= TipTap-based)
 - [x] Public KB pages (Blade views for SEO)
 - [x] Voting system (helpful/unhelpful, IP-rate-limited)
 - [x] Meilisearch index on KB articles
@@ -336,27 +336,30 @@
 - [x] Unique Heroicon per resource
 - [x] All labels in Bahasa Indonesia
 
-### Dashboard Widgets (7 widgets, per-role visibility)
+### Dashboard Widgets (9 widgets, per-role visibility)
 | Widget | Visible To |
 |---|---|
 | StatsOverview | All roles |
 | RevenueChartWidget | Owner, Admin, Accountant |
+| KpiOverviewWidget | Per-role KPI set |
+| TicketKpiWidget | Owner, Admin, Support |
 | RecentLeadsTable | Owner, Admin, Sales |
 | PendingInvoicesTable | Owner, Admin, Accountant |
 | MyTasksTable | PM, Staff (own tasks only) |
 | SupportQueueTable | Owner, Admin, Support |
-| AccountWidget | All roles (user info) |
+| AccountWidget + DashboardWidgetFilter | All roles (user info + dashboard filter) |
 
-### Report Pages (6 pages)
+### Report Pages (7 pages — Aging + 6)
 | Report | Description |
 |---|---|
+| AgingReport | AR aging buckets + top-10 outstanding clients |
 | SalesReport | Revenue by period, by client, by item; date range + group-by toggle |
 | LeadsReport | Lead funnel, source breakdown, conversion rate |
 | ProjectProfitabilityReport | Revenue vs cost per project, billable hours |
 | TimeReport | Time entries by user/project/date range |
 | TicketsReport | Avg response time, resolve time, SLA compliance |
 | ExpenseReport | Expenses by category, by project, date range |
-- [x] Each report: date filter, summary cards, chart (Chart.js), detail table, PDF export
+- [x] Each report: date filter, summary cards, chart (Chart.js), detail table, **CSV export** (`CsvExportService::download` di semua 7 report + ListInvoices/ListClients/ListLeads — terverifikasi). PDF dokumen (invoice/proposal/contract via dompdf) terpisah dan sudah ada; **PDF per-report page belum ada (deferred)**.
 
 ### Customer Portal (`/portal`)
 - [x] Login/logout via customer guard
