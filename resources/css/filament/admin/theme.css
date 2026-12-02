@@ -784,6 +784,25 @@ input.fi-input:focus, select.fi-select-input:focus, textarea.fi-textarea:focus {
 /* Login: kartu + tombol merah */
 .fi-login-form { border-radius: 8px; }
 
+/* CRMS sidebar terang: label & ikon gelap (timpa aturan sidebar-gelap Tabler) */
+.fi-sidebar .fi-sidebar-item-button,
+.fi-sidebar-item .fi-sidebar-item-btn { color: #1F2020; }
+.fi-sidebar .fi-sidebar-item-label,
+.fi-sidebar-item .fi-sidebar-item-label { color: #1F2020 !important; }
+.fi-sidebar .fi-sidebar-item-icon,
+.fi-sidebar-item .fi-sidebar-item-icon { color: #707070 !important; }
+.fi-sidebar-item .fi-sidebar-item-btn:hover .fi-sidebar-item-label { color: #E41F07; }
+.fi-sidebar-item .fi-sidebar-item-btn:hover .fi-sidebar-item-icon { color: #E41F07; }
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-label,
+.fi-sidebar-item-active > .fi-sidebar-item-button .fi-sidebar-item-label { color: #ffffff !important; }
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-icon,
+.fi-sidebar-item-active > .fi-sidebar-item-button .fi-sidebar-item-icon { color: #ffffff !important; }
+.fi-sidebar-group-label { color: #707070 !important; }
+.fi-sidebar-group-collapse-btn { color: #707070 !important; }
+.fi-sidebar-search-input { color: #1F2020; background: #F7F8F9; border-color: #E2E8F0; }
+.fi-sidebar-search-input::placeholder { color: #9D9D9D; }
+.fi-sidebar-search-icon { color: #9D9D9D; }
+
 /* CRMS active states: merah, bukan emerald */
 :root { --crm-nav-active: #E41F07; }
 .fi-sidebar-item.fi-active > .fi-sidebar-item-btn { background: #E41F07 !important; }
