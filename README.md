@@ -20,7 +20,7 @@
 - **Public Marketing + pSEO** — 140+ programmatic SEO pages, marketing landing, /docs, sitemap.xml
 - **API-First** — REST API with Sanctum auth for staff + customer portal
 - **Dynamic Integrations** — Payment / Mail / SMS / Storage / LLM — all owner-configurable via Admin UI, no hardcoded vendors
-- **Reports** — 6 report pages (Sales, Leads, Time, Tickets, Project Profitability, Expense)
+- **Reports** — 7 report pages (Aging, Sales, Leads, Time, Tickets, Project Profitability, Expense — CSV export each)
 
 ## Tech Stack
 
@@ -148,6 +148,12 @@ All planning artifacts in [`/docs`](./docs):
 | 14 | [FLUTTER-MOBILE](./docs/14-FLUTTER-MOBILE.md) | Flutter app spec (Phase 9) |
 | 15 | [MULTI-TENANCY](./docs/15-MULTI-TENANCY.md) | Multi-tenancy spec (Phase 9) |
 | 16 | [AI-FEATURES](./docs/16-AI-FEATURES.md) | AI features spec & architecture |
+| 17 | [SPEC-PRIORITAS](./docs/17-SPEC-PRIORITAS.md) | Spec ide prioritas (depth & polish, tanpa fitur baru) |
+| 18 | [AUDIT-FITUR-SETENGAH-JADI](./docs/18-AUDIT-FITUR-SETENGAH-JADI.md) | Audit fitur setengah jadi (klaim vs implementasi) |
+| 19 | [AUDIT-PERFORMA](./docs/19-AUDIT-PERFORMA.md) | Audit performa & query (temuan + Top 10 fix) |
+| 20 | [REDESIGN-REPORT](./docs/20-REDESIGN-REPORT.md) | Laporan redesign world-class SaaS (implementasi nyata) |
+| 21 | [TABLER-PORT-MAP](./docs/21-TABLER-PORT-MAP.md) | Pemetaan port design system Tabler + migrasi fondasi |
+| 22 | [FINAL-100](./docs/22-FINAL-100.md) | Skor final 100/100: fitur vs bukti vs verifikasi |
 | 17 | [SPEC-PRIORITAS](./docs/17-SPEC-PRIORITAS.md) | Spec ide prioritas (depth & polish, tanpa fitur baru) |
 | 18 | [AUDIT-FITUR-SETENGAH-JADI](./docs/18-AUDIT-FITUR-SETENGAH-JADI.md) | Audit fitur setengah jadi (klaim vs implementasi) |
 | 19 | [AUDIT-PERFORMA](./docs/19-AUDIT-PERFORMA.md) | Audit performa & query (temuan + Top 10 fix) |

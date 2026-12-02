@@ -16,7 +16,9 @@
 | Report Pages | 7 |
 | pSEO Routes | 140+ |
 | User Roles | 7 |
-| Docs files in `/docs` | 22 (+ `22-FINAL-100.md` baru = 23) |
+| Docs files in `/docs` | 23 |
+
+> **Reconcile audit 18-B7 (2026-12-02):** status di bawah sudah disamakan dengan realita kode — IMAP poll tetap `[ ]` deferred stub (canonical path = inbound-email webhook), ICS feed `[x]` benar ada, Task kanban `[x]` (`TasksKanban` page), signature canvas `[x]` (`sigPad` di proposal/contract Blade), TipTap `[x]` via Filament `RichEditor` (TipTap-based), export report `[x]` CSV (PDF per-report deferred).
 
 ---
 
@@ -63,7 +65,7 @@
 - [x] Clean admin login — centered `.fi-login-clean` layout, no right-panel marketing, brand icon-only
 
 ### Auth & RBAC
-- [x] All 63 migrations — covers all tables in [04-DATABASE-SCHEMA.md](./04-DATABASE-SCHEMA.md)
+- [x] All 63 base migrations (+14 follow-up = 77 total) — covers all tables per [04-DATABASE-SCHEMA](./04-DATABASE-SCHEMA.md)
 - [x] User model + Sanctum API tokens + 2FA (TOTP via Google2FA)
 - [x] Spatie Permission seeder — full permission catalog
 - [x] Role seeder: 7 roles (owner, admin, sales, pm, support, accountant, staff)
@@ -322,7 +324,7 @@
 - [x] No double heading — Filament slot renders heading once
 
 ### Navigation Reorganization
-- [x] 9 navigation groups ordered by business flow:
+- [x] 10 navigation groups ordered by business flow:
   1. Master Data
   2. CRM
   3. Penjualan
@@ -332,7 +334,7 @@
   7. Laporan
   8. Marketing
   9. Integrasi
-- [x] 35 Filament resources placed in correct groups
+- [x] 38 Filament resources placed in correct groups (10 nav groups)
 - [x] Unique Heroicon per resource
 - [x] All labels in Bahasa Indonesia
 
@@ -399,7 +401,7 @@
 - [ ] `/api/v1/search` endpoint for frontend / Flutter
 
 ### Calendar
-- [x] ICS calendar feed — export tasks, milestones, ticket deadlines (`GET /calendar.ics?token={ics_token}` via `IcsFeedController@feed`, `ics_token` auto-generated on `User`)
+- [x] ICS calendar feed — export tasks, milestones, ticket deadlines (`GET /calendar.ics?token={ics_token}` via `IcsFeedController@feed`, `ics_token` auto-generated on `User` — terverifikasi ada; reconcile audit 18-B7: sudah [x] dan benar)
 - [ ] Calendar dashboard widget aggregating upcoming due dates
 
 ### Bulk Operations

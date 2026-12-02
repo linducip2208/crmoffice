@@ -3,7 +3,7 @@
 **Project:** crmoffice
 **Last updated:** 2026-05-30
 
-This document presents the ERD via Mermaid, generated from the actual 63 migration files. Render with any Mermaid-compatible viewer (GitHub, VS Code Mermaid plugin, mermaid.live). Full DDL specification → [04-DATABASE-SCHEMA.md](./04-DATABASE-SCHEMA.md).
+This document presents the ERD via Mermaid, generated from the actual 77 migration files (63 base + 14 follow-up). Render with any Mermaid-compatible viewer (GitHub, VS Code Mermaid plugin, mermaid.live). Full DDL specification → [04-DATABASE-SCHEMA.md](./04-DATABASE-SCHEMA.md).
 
 ---
 
