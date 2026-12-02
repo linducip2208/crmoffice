@@ -12,7 +12,7 @@ Route::get('/', function () {
         return redirect('/admin');
     }
 
-    return response()->view('marketing');
+    return response()->view('marketing.landing-v2');
 })->name('home');
 
 Route::get('/landing-v2', function () {
