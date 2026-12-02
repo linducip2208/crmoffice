@@ -1,10 +1,15 @@
-@extends('marketing._layout', [
-    'title' => 'CRM Office — Grow Your Business Smarter & Faster',
-    'description' => 'Kelola pelanggan, penjualan, proyek, keuangan, dan support dalam satu platform modern yang powerful dan mudah digunakan.',
-    'canonical' => url('/'),
-])
-
-@section('content')
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Office — Grow Your Business Smarter &amp; Faster</title>
+    <meta name="description" content="Kelola pelanggan, penjualan, proyek, keuangan, dan support dalam satu platform modern yang powerful dan mudah digunakan.">
+    <link rel="canonical" href="{{ url('/') }}">
+    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    @vite(['resources/css/app.css'])
+</head>
+<body class="font-sans bg-white text-slate-900 antialiased">
 {{-- ============ HEADER ============ --}}
 <header class="sticky top-0 z-50 bg-white border-b border-slate-100">
   <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
@@ -187,4 +192,5 @@
     </div>
   </div>
 </section>
-@endsection
+</body>
+</html>
