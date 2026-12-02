@@ -4,6 +4,7 @@
 
 @source '../../../../app/Filament';
 @source '../../../../resources/views/filament';
+@source '../../../../resources/views/vendor';
 @source '../../../../vendor/filament/**/*.blade.php';
 
 @theme {
@@ -524,6 +525,73 @@
         scroll-behavior: auto !important;
     }
 }
+
+/* ============================================================ */
+/* TILLORA TOPBAR + MEGA-MENU (HTML diganti total, modul kita) */
+/* ============================================================ */
+.till-topbar-ctn { position: relative; z-index: 40; }
+.till-topbar {
+    min-height: 60px; background: #ffffff; border-bottom: 1px solid #E2E8F0;
+    display: flex; align-items: center; gap: 1rem; padding: 0 20px;
+}
+.till-topbar-start { display: flex; align-items: center; gap: 0.75rem; }
+.till-brand { display: flex; align-items: center; }
+.till-topbar-search { flex: 1; max-width: 480px; margin-inline: auto; }
+.till-topbar-end { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; }
+.till-burger { display: none; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 8px; color: #1F2020; }
+.till-burger:hover { background: #F7F8F9; }
+.till-navrow { background: #ffffff; border-bottom: 1px solid #E2E8F0; }
+.till-navmenu { display: flex; align-items: stretch; gap: 2px; max-width: 1400px; margin: 0 auto; padding: 0 20px; list-style: none; }
+.till-navitem { position: static; }
+.till-navlink {
+    display: inline-flex; align-items: center; gap: 7px; padding: 12px 14px;
+    font-size: 13.5px; font-weight: 600; color: #454646; background: none; border: 0; cursor: pointer;
+    border-bottom: 2px solid transparent; white-space: nowrap; text-decoration: none;
+}
+.till-navlink svg { width: 17px; height: 17px; }
+.till-navlink:hover { color: #E41F07; }
+.till-navlink.till-active { color: #E41F07; border-bottom-color: #E41F07; }
+.till-caret { width: 13px !important; height: 13px !important; opacity: 0.6; }
+.till-mega {
+    position: absolute; left: 50%; transform: translateX(-50%); top: 100%;
+    width: min(880px, calc(100vw - 32px)); background: #fff; border: 1px solid #E2E8F0;
+    border-radius: 12px; box-shadow: 0 24px 60px -12px rgba(10, 12, 12, 0.22); padding: 18px;
+}
+.till-topbar-ctn { position: relative; }
+.till-navitem { position: static; }
+.till-navrow { position: relative; }
+.till-mega-grid { display: grid; grid-template-columns: repeat(var(--till-cols, 2), minmax(0, 1fr)) 240px; gap: 18px; }
+.till-mega-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #9D9D9D; margin-bottom: 8px; }
+.till-mega-link { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; text-decoration: none; }
+.till-mega-link:hover { background: #fce9e6; }
+.till-mega-link.till-active { background: #fce9e6; }
+.till-mega-icon { width: 34px; height: 34px; border-radius: 9px; background: #F7F8F9; border: 1px solid #E8E8E8; display: grid; place-items: center; color: #454646; flex-shrink: 0; }
+.till-mega-icon svg { width: 18px; height: 18px; }
+.till-mega-link:hover .till-mega-icon, .till-mega-link.till-active .till-mega-icon { background: #E41F07; border-color: #E41F07; color: #fff; }
+.till-mega-text strong { display: block; font-size: 13px; font-weight: 600; color: #1F2020; }
+.till-mega-feature { background: linear-gradient(135deg, #E41F07 0%, #7f0d02 100%); border-radius: 10px; padding: 16px; color: #fff; text-decoration: none; display: flex; flex-direction: column; gap: 6px; }
+.till-mega-feature-icon { font-size: 22px; }
+.till-mega-feature-title { font-weight: 800; font-size: 14px; }
+.till-mega-feature-text { font-size: 12px; color: rgba(255,255,255,0.8); }
+.till-mega-feature-cta { font-size: 13px; font-weight: 700; }
+.till-mobile { display: none; background: #fff; border-bottom: 1px solid #E2E8F0; padding: 8px 16px 16px; max-height: 70vh; overflow-y: auto; }
+.till-mobile-group { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #9D9D9D; padding: 12px 8px 4px; }
+.till-mobile-link { display: block; padding: 9px 8px; border-radius: 8px; font-size: 14px; font-weight: 500; color: #1F2020; text-decoration: none; }
+.till-mobile-link:hover { background: #F7F8F9; }
+.till-mobile-link.till-active { background: #fce9e6; color: #E41F07; font-weight: 700; }
+@media (max-width: 1023px) {
+    .till-navrow { display: none; }
+    .till-burger { display: inline-flex; }
+    .till-mobile { display: block; }
+    .till-topbar-search { display: none; }
+}
+.dark .till-topbar, .dark .till-navrow, .dark .till-mobile { background: #131417; border-color: rgba(255,255,255,0.07); }
+.dark .till-navlink { color: #d6d3d1; }
+.dark .till-navlink:hover, .dark .till-navlink.till-active { color: #ff8a70; }
+.dark .till-mega { background: #1c1917; border-color: rgba(255,255,255,0.08); }
+.dark .till-mega-text strong { color: #fafaf9; }
+.dark .till-mega-icon { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.09); color: #d6d3d1; }
+.dark .till-mobile-link { color: #e7e5e4; }
 
 /* ============================================================ */
 /* GANTT CHART (/admin/task-gantt) — vendor base + tema emerald  */

@@ -1,269 +1,126 @@
-<div class="fi-topbar-ctn">
+{{-- Override: Tillora-style topbar + mega-menu (HTML diganti total, data dari navigasi Filament = modul kita). --}}
+<div class="till-topbar-ctn" x-data="{ mobileOpen: false, openMenu: null }">
     @php
-        $isRtl = __('filament-panels::layout.direction') === 'rtl';
-        $isSidebarCollapsibleOnDesktop = filament()->isSidebarCollapsibleOnDesktop();
-        $isSidebarFullyCollapsibleOnDesktop = filament()->isSidebarFullyCollapsibleOnDesktop();
-        $hasTopNavigation = filament()->hasTopNavigation();
-        $hasNavigation = filament()->hasNavigation();
         $hasTenancy = filament()->hasTenancy();
+        $navigation = filament()->getNavigation();
+        $homeUrl = filament()->getHomeUrl() ?? url('/admin');
+        $isHomeActive = request()->is(trim(parse_url($homeUrl, PHP_URL_PATH) ?? '/admin', '/'));
     @endphp
 
-    <nav class="fi-topbar">
+    {{-- ===== Baris 1: topbar (logo, search, aksi, user) ===== --}}
+    <nav class="till-topbar">
         {{ \Filament\Support\Facades\FilamentView::renderHook(\Filament\View\PanelsRenderHook::TOPBAR_START) }}
 
-        @if ($hasNavigation)
-            <x-filament::icon-button
-                color="gray"
-                :icon="\Filament\Support\Icons\Heroicon::OutlinedBars3"
-                :icon-alias="\Filament\View\PanelsIconAlias::TOPBAR_OPEN_SIDEBAR_BUTTON"
-                icon-size="lg"
-                :label="__('filament-panels::layout.actions.sidebar.expand.label')"
-                x-cloak
-                x-data="{}"
-                x-on:click="$store.sidebar.open()"
-                x-show="! $store.sidebar.isOpen"
-                class="fi-topbar-open-sidebar-btn"
-            />
-
-            <x-filament::icon-button
-                color="gray"
-                :icon="\Filament\Support\Icons\Heroicon::OutlinedXMark"
-                :icon-alias="\Filament\View\PanelsIconAlias::TOPBAR_CLOSE_SIDEBAR_BUTTON"
-                icon-size="lg"
-                :label="__('filament-panels::layout.actions.sidebar.collapse.label')"
-                x-cloak
-                x-data="{}"
-                x-on:click="$store.sidebar.close()"
-                x-show="$store.sidebar.isOpen"
-                class="fi-topbar-close-sidebar-btn"
-            />
-        @endif
-
-        <div class="fi-topbar-start">
-            @if ($isSidebarCollapsibleOnDesktop || $isSidebarFullyCollapsibleOnDesktop)
-                <div
-                    x-show="$store.sidebar.isOpen || @js($isSidebarCollapsibleOnDesktop)"
-                    class="fi-topbar-collapse-sidebar-btn-ctn"
-                >
-                    @if ($isSidebarCollapsibleOnDesktop)
-                        <x-filament::icon-button
-                            color="gray"
-                            :icon="$isRtl ? \Filament\Support\Icons\Heroicon::OutlinedChevronLeft : \Filament\Support\Icons\Heroicon::OutlinedChevronRight"
-                            {{-- @deprecated Use `PanelsIconAlias::SIDEBAR_EXPAND_BUTTON_RTL` instead of `PanelsIconAlias::SIDEBAR_EXPAND_BUTTON` for RTL. --}}
-                            :icon-alias="
-                                $isRtl
-                                ? [
-                                    \Filament\View\PanelsIconAlias::SIDEBAR_EXPAND_BUTTON_RTL,
-                                    \Filament\View\PanelsIconAlias::SIDEBAR_EXPAND_BUTTON,
-                                ]
-                                : \Filament\View\PanelsIconAlias::SIDEBAR_EXPAND_BUTTON
-                            "
-                            icon-size="lg"
-                            :label="__('filament-panels::layout.actions.sidebar.expand.label')"
-                            x-cloak
-                            x-data="{}"
-                            x-on:click="$store.sidebar.open()"
-                            x-show="! $store.sidebar.isOpen"
-                            class="fi-topbar-open-collapse-sidebar-btn"
-                        />
-                    @endif
-
-                    @if ($isSidebarCollapsibleOnDesktop || $isSidebarFullyCollapsibleOnDesktop)
-                        <x-filament::icon-button
-                            color="gray"
-                            :icon="$isRtl ? \Filament\Support\Icons\Heroicon::OutlinedChevronRight : \Filament\Support\Icons\Heroicon::OutlinedChevronLeft"
-                            {{-- @deprecated Use `PanelsIconAlias::SIDEBAR_COLLAPSE_BUTTON_RTL` instead of `PanelsIconAlias::SIDEBAR_COLLAPSE_BUTTON` for RTL. --}}
-                            :icon-alias="
-                                $isRtl
-                                ? [
-                                    \Filament\View\PanelsIconAlias::SIDEBAR_COLLAPSE_BUTTON_RTL,
-                                    \Filament\View\PanelsIconAlias::SIDEBAR_COLLAPSE_BUTTON,
-                                ]
-                                : \Filament\View\PanelsIconAlias::SIDEBAR_COLLAPSE_BUTTON
-                            "
-                            icon-size="lg"
-                            :label="__('filament-panels::layout.actions.sidebar.collapse.label')"
-                            x-cloak
-                            x-data="{}"
-                            x-on:click="$store.sidebar.close()"
-                            x-show="$store.sidebar.isOpen"
-                            class="fi-topbar-close-collapse-sidebar-btn"
-                        />
-                    @endif
-                </div>
-            @endif
-
+        <div class="till-topbar-start">
             {{ \Filament\Support\Facades\FilamentView::renderHook(\Filament\View\PanelsRenderHook::TOPBAR_LOGO_BEFORE) }}
-
-            @if ($homeUrl = filament()->getHomeUrl())
-                <a {{ \Filament\Support\generate_href_html($homeUrl) }}>
-                    <x-filament-panels::logo />
-                </a>
-            @else
+            <a href="{{ $homeUrl }}" class="till-brand">
                 <x-filament-panels::logo />
-            @endif
-
+            </a>
             {{ \Filament\Support\Facades\FilamentView::renderHook(\Filament\View\PanelsRenderHook::TOPBAR_LOGO_AFTER) }}
         </div>
 
-        @if ($hasTopNavigation || (! $hasNavigation))
-            @if ($hasTenancy && filament()->hasTenantMenu())
-                <x-filament-panels::tenant-menu teleport />
-            @endif
-
-            @if ($hasNavigation)
-                @php
-                    $navigation = filament()->getNavigation();
-                @endphp
-
-                <ul class="fi-topbar-nav-groups">
-                    @foreach ($navigation as $group)
-                        @php
-                            $groupLabel = $group->getLabel();
-                            $groupExtraTopbarAttributeBag = $group->getExtraTopbarAttributeBag();
-                            $isGroupActive = $group->isActive();
-                            $groupIcon = $group->getIcon();
-                        @endphp
-
-                        @if ($groupLabel)
-                            <x-filament::dropdown
-                                placement="bottom-start"
-                                teleport
-                                :attributes="\Filament\Support\prepare_inherited_attributes($groupExtraTopbarAttributeBag)"
-                            >
-                                <x-slot name="trigger">
-                                    <x-filament-panels::topbar.item
-                                        :active="$isGroupActive"
-                                        :icon="$groupIcon"
-                                    >
-                                        {{ $groupLabel }}
-                                    </x-filament-panels::topbar.item>
-                                </x-slot>
-
-                                @php
-                                    $lists = [];
-
-                                    foreach ($group->getItems() as $item) {
-                                        if ($childItems = $item->getChildItems()) {
-                                            $lists[] = [
-                                                $item,
-                                                ...$childItems,
-                                            ];
-                                            $lists[] = [];
-
-                                            continue;
-                                        }
-
-                                        if (empty($lists)) {
-                                            $lists[] = [$item];
-
-                                            continue;
-                                        }
-
-                                        $lists[count($lists) - 1][] = $item;
-                                    }
-
-                                    if (empty($lists[count($lists) - 1])) {
-                                        array_pop($lists);
-                                    }
-                                @endphp
-
-                                @foreach ($lists as $list)
-                                    <x-filament::dropdown.list>
-                                        @foreach ($list as $item)
-                                            @php
-                                                $isItemActive = $item->isActive();
-                                                $itemBadge = $item->getBadge();
-                                                $itemBadgeColor = $item->getBadgeColor($itemBadge);
-                                                $itemBadgeTooltip = $item->getBadgeTooltip($itemBadge);
-                                                $itemUrl = $item->getUrl();
-                                                $itemIcon = $isItemActive ? ($item->getActiveIcon() ?? $item->getIcon()) : $item->getIcon();
-                                                $shouldItemOpenUrlInNewTab = $item->shouldOpenUrlInNewTab();
-                                                $itemExtraAttributes = $item->getExtraAttributeBag();
-                                            @endphp
-
-                                            <x-filament::dropdown.list.item
-                                                :badge="$itemBadge"
-                                                :badge-color="$itemBadgeColor"
-                                                :badge-tooltip="$itemBadgeTooltip"
-                                                :color="$isItemActive ? 'primary' : 'gray'"
-                                                :href="$itemUrl"
-                                                :icon="$itemIcon"
-                                                tag="a"
-                                                :target="$shouldItemOpenUrlInNewTab ? '_blank' : null"
-                                                :attributes="\Filament\Support\prepare_inherited_attributes($itemExtraAttributes)"
-                                            >
-                                                {{ $item->getLabel() }}
-                                            </x-filament::dropdown.list.item>
-                                        @endforeach
-                                    </x-filament::dropdown.list>
-                                @endforeach
-                            </x-filament::dropdown>
-                        @else
-                            @foreach ($group->getItems() as $item)
-                                @php
-                                    $isItemActive = $item->isActive();
-                                    $itemActiveIcon = $item->getActiveIcon();
-                                    $itemBadge = $item->getBadge();
-                                    $itemBadgeColor = $item->getBadgeColor($itemBadge);
-                                    $itemBadgeTooltip = $item->getBadgeTooltip($itemBadge);
-                                    $itemIcon = $item->getIcon();
-                                    $shouldItemOpenUrlInNewTab = $item->shouldOpenUrlInNewTab();
-                                    $itemUrl = $item->getUrl();
-                                    $itemExtraAttributes = $item->getExtraAttributeBag();
-                                @endphp
-
-                                <x-filament-panels::topbar.item
-                                    :active="$isItemActive"
-                                    :active-icon="$itemActiveIcon"
-                                    :badge="$itemBadge"
-                                    :badge-color="$itemBadgeColor"
-                                    :badge-tooltip="$itemBadgeTooltip"
-                                    :icon="$itemIcon"
-                                    :should-open-url-in-new-tab="$shouldItemOpenUrlInNewTab"
-                                    :url="$itemUrl"
-                                    :attributes="\Filament\Support\prepare_inherited_attributes($itemExtraAttributes)"
-                                >
-                                    {{ $item->getLabel() }}
-                                </x-filament-panels::topbar.item>
-                            @endforeach
-                        @endif
-                    @endforeach
-                </ul>
-            @endif
-        @endif
-
-        <div
-            @if ($hasTenancy)
-                x-persist="topbar.end.panel-{{ filament()->getId() }}.tenant-{{ filament()->getTenant()?->getKey() }}"
-            @else
-                x-persist="topbar.end.panel-{{ filament()->getId() }}"
-            @endif
-            class="fi-topbar-end"
-        >
+        <div class="till-topbar-search">
             {{ \Filament\Support\Facades\FilamentView::renderHook(\Filament\View\PanelsRenderHook::GLOBAL_SEARCH_BEFORE) }}
-
             @if (filament()->isGlobalSearchEnabled() && filament()->getGlobalSearchPosition() === \Filament\Enums\GlobalSearchPosition::Topbar)
                 @livewire(Filament\Livewire\GlobalSearch::class)
             @endif
-
             {{ \Filament\Support\Facades\FilamentView::renderHook(\Filament\View\PanelsRenderHook::GLOBAL_SEARCH_AFTER) }}
+        </div>
 
+        <div class="till-topbar-end">
+            @if ($hasTenancy && filament()->hasTenantMenu())
+                <x-filament-panels::tenant-menu teleport />
+            @endif
             @if (filament()->auth()->check())
                 @if (filament()->hasDatabaseNotifications() && filament()->getDatabaseNotificationsPosition() === \Filament\Enums\DatabaseNotificationsPosition::Topbar)
                     @livewire(filament()->getDatabaseNotificationsLivewireComponent(), [
                         'lazy' => filament()->hasLazyLoadedDatabaseNotifications(),
                     ])
                 @endif
-
                 @if (filament()->hasUserMenu() && filament()->getUserMenuPosition() === \Filament\Enums\UserMenuPosition::Topbar)
                     <x-filament-panels::user-menu />
                 @endif
             @endif
+            <button type="button" class="till-burger" x-on:click="mobileOpen = ! mobileOpen" aria-label="Buka menu navigasi">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
         </div>
 
         {{ \Filament\Support\Facades\FilamentView::renderHook(\Filament\View\PanelsRenderHook::TOPBAR_END) }}
     </nav>
 
-    <x-filament-actions::modals />
+    {{-- ===== Baris 2: nav horizontal + mega-menu (desktop) ===== --}}
+    <nav class="till-navrow" aria-label="Navigasi utama">
+        <ul class="till-navmenu">
+            <li class="till-navitem">
+                <a href="{{ $homeUrl }}" class="till-navlink {{ $isHomeActive ? 'till-active' : '' }}">
+                    {{ \Filament\Support\generate_icon_html('tabler-layout-dashboard', size: \Filament\Support\Enums\IconSize::Medium) }}
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            @foreach ($navigation as $group)
+                @php
+                    $groupLabel = $group->getLabel();
+                    $groupItems = $group->getItems();
+                    $isGroupActive = $group->isActive();
+                    $chunks = $groupItems->chunk(5);
+                    if ($chunks->count() > 3) { $chunks = $groupItems->chunk((int) ceil($groupItems->count() / 3)); }
+                @endphp
+                @if ($groupLabel && $groupItems->isNotEmpty())
+                    <li class="till-navitem" x-on:mouseenter="openMenu = {{ $loop->index }}" x-on:mouseleave="openMenu = null">
+                        <button
+                            type="button"
+                            class="till-navlink till-navbtn {{ $isGroupActive ? 'till-active' : '' }}"
+                            x-on:click="openMenu = (openMenu === {{ $loop->index }} ? null : {{ $loop->index }})"
+                            x-bind:aria-expanded="openMenu === {{ $loop->index }}"
+                            aria-haspopup="true"
+                        >
+                            @if ($groupIcon = $group->getIcon())
+                                {{ \Filament\Support\generate_icon_html($groupIcon, size: \Filament\Support\Enums\IconSize::Medium) }}
+                            @endif
+                            <span>{{ $groupLabel }}</span>
+                            <svg class="till-caret" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+                        </button>
+                        <div class="till-mega" x-show="openMenu === {{ $loop->index }}" x-cloak x-on:click.away="openMenu = null" x-on:keydown.escape.window="openMenu = null" x-transition.opacity.duration.120ms>
+                            <div class="till-mega-grid" style="--till-cols: {{ min($chunks->count(), 3) }};">
+                                @foreach ($chunks as $ci => $chunk)
+                                    <div class="till-mega-col">
+                                        @if ($ci === 0)
+                                            <div class="till-mega-title">{{ $groupLabel }}</div>
+                                        @endif
+                                        @foreach ($chunk as $item)
+                                            @php $isItemActive = $item->isActive(); @endphp
+                                            <a href="{{ $item->getUrl() }}" class="till-mega-link {{ $isItemActive ? 'till-active' : '' }}" @if ($item->shouldOpenUrlInNewTab()) target="_blank" @endif>
+                                                <span class="till-mega-icon">{{ \Filament\Support\generate_icon_html($item->getIcon() ?? 'tabler-circle', size: \Filament\Support\Enums\IconSize::Large) }}</span>
+                                                <span class="till-mega-text"><strong>{{ $item->getLabel() }}</strong></span>
+                                            </a>
+                                        @endforeach
+                                    </div>
+                                @endforeach
+                                <a class="till-mega-feature" href="{{ $groupItems->first()->getUrl() }}">
+                                    <span class="till-mega-feature-icon">⚡</span>
+                                    <span class="till-mega-feature-title">Pintasan {{ $groupLabel }}</span>
+                                    <span class="till-mega-feature-text">Buka halaman pertama grup ini untuk mulai bekerja.</span>
+                                    <span class="till-mega-feature-cta">Buka →</span>
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+                @endif
+            @endforeach
+        </ul>
+    </nav>
+
+    {{-- ===== Panel mobile ===== --}}
+    <div class="till-mobile" x-show="mobileOpen" x-cloak x-transition.opacity.duration.150ms>
+        <a href="{{ $homeUrl }}" class="till-mobile-link {{ $isHomeActive ? 'till-active' : '' }}">Dashboard</a>
+        @foreach ($navigation as $group)
+            @if ($group->getLabel() && $group->getItems()->isNotEmpty())
+                <div class="till-mobile-group">{{ $group->getLabel() }}</div>
+                @foreach ($group->getItems() as $item)
+                    <a href="{{ $item->getUrl() }}" class="till-mobile-link {{ $item->isActive() ? 'till-active' : '' }}">{{ $item->getLabel() }}</a>
+                @endforeach
+            @endif
+        @endforeach
+    </div>
 </div>

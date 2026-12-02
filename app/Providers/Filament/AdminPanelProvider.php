@@ -70,6 +70,7 @@ class AdminPanelProvider extends PanelProvider
             ->sidebarWidth('15.5rem')
             ->collapsedSidebarWidth('4rem')
             ->topbar(true)
+            ->topNavigation()
             ->navigationGroups([
                 NavigationGroup::make('Master Data')->collapsed(false),
                 NavigationGroup::make('CRM')->collapsed(false),
