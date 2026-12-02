@@ -58,6 +58,7 @@
                     <span>Dashboard</span>
                 </a>
             </li>
+            @php $tillTotal = count($navigation); $tillHalf = (int) ceil($tillTotal / 2); @endphp
             @foreach ($navigation as $group)
                 @php
                     $groupLabel = $group->getLabel();
@@ -81,7 +82,7 @@
                             <span>{{ $groupLabel }}</span>
                             <svg class="till-caret" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
                         </button>
-                        <div class="till-mega" x-show="openMenu === {{ $loop->index }}" x-cloak x-on:click.away="openMenu = null" x-on:keydown.escape.window="openMenu = null" x-transition.opacity.duration.120ms>
+                        <div class="till-mega {{ $loop->index >= $tillHalf ? 'till-right' : 'till-left' }}" x-show="openMenu === {{ $loop->index }}" x-cloak x-on:click.away="openMenu = null" x-on:keydown.escape.window="openMenu = null" x-transition.opacity.duration.120ms>
                             <div class="till-mega-grid" style="--till-cols: {{ min($chunks->count(), 3) }};">
                                 @foreach ($chunks as $ci => $chunk)
                                     <div class="till-mega-col">
