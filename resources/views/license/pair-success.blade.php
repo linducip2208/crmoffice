@@ -8,9 +8,9 @@
 <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;min-height:100vh;background:linear-gradient(135deg,#ecfdf5,#fff 55%,#f0fdfa);display:flex;align-items:center;justify-content:center;padding:40px 16px;color:#0f172a}
+  body{font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;min-height:100vh;background:linear-gradient(135deg,#eef2ff,#fff 55%,#f0fdfa);display:flex;align-items:center;justify-content:center;padding:40px 16px;color:#0f172a}
   a{border-radius:6px}
-  a:focus-visible{outline:2px solid #059669;outline-offset:2px}
+  a:focus-visible{outline:2px solid #4F46E5;outline-offset:2px}
   @keyframes check-pop{0%{transform:scale(0);opacity:0}50%{transform:scale(1.2)}100%{transform:scale(1);opacity:1}}
   @keyframes fade-up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
   @media (prefers-reduced-motion:reduce){.check-pop,.fade-up{animation:none}}
@@ -18,7 +18,7 @@
   .fade-up{animation:fade-up .5s ease-out .3s both}
   .wrap{width:100%;max-width:560px}
   .card{background:#fff;border-radius:16px;box-shadow:0 24px 64px -16px rgba(6,78,59,.25);overflow:hidden;border:1px solid #e7e5e4}
-  .banner{background:linear-gradient(135deg,#10b981,#0d9488);padding:40px 28px;text-align:center;color:#fff}
+  .banner{background:linear-gradient(135deg,#4F46E5,#06B6D4);padding:40px 28px;text-align:center;color:#fff}
   .check-ring{display:inline-flex;align-items:center;justify-content:center;width:80px;height:80px;background:rgba(255,255,255,.2);border-radius:50%;margin-bottom:16px}
   .banner h1{font-size:24px;font-weight:800;letter-spacing:-.01em}
   .banner p{color:#d1fae5;margin-top:4px;font-size:14px}
@@ -30,7 +30,7 @@
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   @media(max-width:480px){.grid2{grid-template-columns:1fr}}
   .mono{font-family:ui-monospace,monospace;font-size:13px;color:#0f172a;word-break:break-all}
-  .confirm{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:16px;display:flex;gap:12px;font-size:14px;color:#065f46;line-height:1.6}
+  .confirm{background:#eef2ff;border:1px solid #a7f3d0;border-radius:10px;padding:16px;display:flex;gap:12px;font-size:14px;color:#065f46;line-height:1.6}
   .cta{display:block;width:100%;text-align:center;padding:14px 24px;background:#09090b;color:#fff;font-weight:700;text-decoration:none;border-radius:10px}
   .cta:hover{background:#1c1917}
   .redirect{text-align:center;font-size:12px;color:#64748b}
@@ -74,7 +74,7 @@
       </div>
 
       <div class="confirm">
-        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#059669" style="flex-shrink:0;margin-top:2px"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#4F46E5" style="flex-shrink:0;margin-top:2px"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
         <div>
           <strong>Konfirmasi:</strong> nama produk di atas harus cocok dengan yang kamu beli. Kalau salah, klik "Revoke" di marketplace dan re-pair dengan key yang benar.
         </div>

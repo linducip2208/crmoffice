@@ -14,7 +14,7 @@
         />
         {{-- honeypot --}}
         <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" />
-        <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-lg px-4 py-2">
+        <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg px-4 py-2">
             Subscribe
         </button>
     </form>

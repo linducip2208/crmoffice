@@ -23,7 +23,7 @@
         </div>
         @if($p->progress > 0)
           <div style="margin-top:12px;background:#e5e7eb;border-radius:99px;height:8px;overflow:hidden">
-            <div style="width:{{ $p->progress }}%;height:100%;background:linear-gradient(90deg,#059669,#0d9488);border-radius:99px"></div>
+            <div style="width:{{ $p->progress }}%;height:100%;background:linear-gradient(90deg,#4F46E5,#06B6D4);border-radius:99px"></div>
           </div>
           <p style="font-size:12px;color:#64748b;margin-top:4px">{{ $p->progress }}% complete</p>
         @endif

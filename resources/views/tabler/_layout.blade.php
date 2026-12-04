@@ -10,31 +10,31 @@
     <link href="{{ asset('vendor/tabler/css/tabler.min.css') }}" rel="stylesheet">
     <style>
         :root {
-            --tblr-primary: #E41F07;
-            --tblr-primary-rgb: 228, 31, 7;
+            --tblr-primary: #4F46E5;
+            --tblr-primary-rgb: 79, 70, 229;
             --tblr-primary-fg: #ffffff;
-            --tblr-primary-darken: #c11a06;
-            --tblr-link-color: #E41F07;
-            --tblr-link-hover-color: #c11a06;
+            --tblr-primary-darken: #4338CA;
+            --tblr-link-color: #4F46E5;
+            --tblr-link-hover-color: #4338CA;
         }
         .navbar-brand-logo {
             width: 32px; height: 32px; border-radius: 8px; flex: none;
             display: inline-flex; align-items: center; justify-content: center;
-            font-weight: 800; color: #fff; background: linear-gradient(135deg, #E41F07, #FFA201);
+            font-weight: 800; color: #fff; background: linear-gradient(135deg, #4F46E5, #06B6D4);
         }
         a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
-            outline: 2px solid #E41F07; outline-offset: 2px;
+            outline: 2px solid #4F46E5; outline-offset: 2px;
         }
         /* Mega-menu ala Tillora: grid 2 kolom link + panel pintasan merah */
         .t-mega { width: min(680px, calc(100vw - 2rem)); padding: 1rem; }
         .t-mega-grid { display: grid; grid-template-columns: 1fr 1fr 200px; gap: 1rem; }
-        .t-mega-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #9D9D9D; margin: 0 0 0.35rem 0.5rem; }
-        .t-mega-link { display: flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.5rem; border-radius: 8px; color: #1F2020; text-decoration: none; }
-        .t-mega-link:hover { background: #fce9e6; color: #1F2020; }
-        .t-mega-link.active { background: #fce9e6; color: #E41F07; font-weight: 600; }
-        .t-mega-ico { width: 32px; height: 32px; border-radius: 8px; background: #F7F8F9; border: 1px solid #E8E8E8; display: inline-flex; align-items: center; justify-content: center; color: #454646; flex: none; }
-        .t-mega-link:hover .t-mega-ico, .t-mega-link.active .t-mega-ico { background: #E41F07; border-color: #E41F07; color: #fff; }
-        .t-mega-feature { border-radius: 10px; padding: 1rem; color: #fff; text-decoration: none; display: flex; flex-direction: column; gap: 0.35rem; background: linear-gradient(135deg, #E41F07 0%, #7f0d02 100%); }
+        .t-mega-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #637089; margin: 0 0 0.35rem 0.5rem; }
+        .t-mega-link { display: flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.5rem; border-radius: 10px; color: #1E2639; text-decoration: none; }
+        .t-mega-link:hover { background: rgba(79,70,229,0.06); color: #1E2639; }
+        .t-mega-link.active { background: rgba(79,70,229,0.1); color: #4F46E5; font-weight: 600; }
+        .t-mega-ico { width: 32px; height: 32px; border-radius: 8px; background: #F7F8FC; border: 1px solid #E4E8F1; display: inline-flex; align-items: center; justify-content: center; color: #47526A; flex: none; }
+        .t-mega-link:hover .t-mega-ico, .t-mega-link.active .t-mega-ico { background: #4F46E5; border-color: #4F46E5; color: #fff; }
+        .t-mega-feature { border-radius: 14px; padding: 1rem; color: #fff; text-decoration: none; display: flex; flex-direction: column; gap: 0.35rem; background: linear-gradient(135deg, #4F46E5 0%, #0B1530 100%); }
         .t-mega-feature:hover { color: #fff; filter: brightness(1.05); }
         .t-mega-feature .t-mega-feature-title { font-weight: 800; font-size: 14px; }
         .t-mega-feature .t-mega-feature-text { font-size: 12px; color: rgba(255,255,255,0.8); }
@@ -54,7 +54,7 @@
             <a href="{{ route('t.home') }}" class="navbar-brand navbar-brand-autodark d-none-navbar-horizontal pe-0 pe-md-3">
                 <span class="navbar-brand-logo" aria-hidden="true">c</span>
                 <span>{{ config('app.name', 'crmoffice') }}</span>
-                <span class="badge bg-red-lt ms-2">Tabler</span>
+                <span class="badge bg-indigo-lt ms-2">Tabler</span>
             </a>
             <div class="navbar-nav flex-row order-md-last">
                 <div class="nav-item dropdown">

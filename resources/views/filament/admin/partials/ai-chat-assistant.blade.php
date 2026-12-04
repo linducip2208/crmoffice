@@ -5,15 +5,15 @@
     .ai-chat-assistant { position: fixed; bottom: 24px; right: 24px; z-index: 9998; font-family: var(--font-sans, 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif); }
     .ai-chat-fab {
         width: 52px; height: 52px; border-radius: 999px;
-        background: linear-gradient(135deg, #E41F07 0%, #c11a06 100%);
+        background: linear-gradient(135deg, #4F46E5 0%, #4338CA 100%);
         color: #fff; border: none; cursor: pointer;
         display: flex; align-items: center; justify-content: center;
-        box-shadow: 0 1px 2px rgba(13, 148, 136, 0.25), 0 10px 28px -6px rgba(228, 31, 7, 0.45);
+        box-shadow: 0 1px 2px rgba(13, 148, 136, 0.25), 0 10px 28px -6px rgba(79, 70, 229, 0.45);
         transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
-    .ai-chat-fab:hover { transform: translateY(-2px); box-shadow: 0 2px 6px rgba(13, 148, 136, 0.3), 0 16px 36px -8px rgba(228, 31, 7, 0.55); }
+    .ai-chat-fab:hover { transform: translateY(-2px); box-shadow: 0 2px 6px rgba(13, 148, 136, 0.3), 0 16px 36px -8px rgba(79, 70, 229, 0.55); }
     .ai-chat-fab:active { transform: translateY(0) scale(0.97); }
-    .ai-chat-fab:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(228, 31, 7, 0.35), 0 10px 28px -6px rgba(228, 31, 7, 0.45); }
+    .ai-chat-fab:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.35), 0 10px 28px -6px rgba(79, 70, 229, 0.45); }
     .ai-chat-panel {
         position: fixed; bottom: 88px; right: 24px;
         width: 400px; max-width: calc(100vw - 32px);
@@ -32,7 +32,7 @@
     }
     .ai-chat-header-chip {
         width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
-        background: linear-gradient(135deg, #E41F07 0%, #c11a06 100%);
+        background: linear-gradient(135deg, #4F46E5 0%, #4338CA 100%);
         color: #fff; display: flex; align-items: center; justify-content: center;
     }
     .ai-chat-close { color: #78716c; background: none; border: none; cursor: pointer; border-radius: 8px; padding: 6px; transition: background 0.15s, color 0.15s; display: flex; }
@@ -41,19 +41,19 @@
     .ai-chat-msg-user { display: flex; justify-content: flex-end; }
     .ai-chat-msg-ai { display: flex; justify-content: flex-start; }
     .ai-chat-bubble { max-width: 85%; padding: 10px 14px; border-radius: 14px; font-size: 13px; line-height: 1.55; word-break: break-word; }
-    .ai-chat-bubble-user { background: linear-gradient(135deg, #E41F07 0%, #c11a06 100%); color: #fff; border-bottom-right-radius: 4px; }
+    .ai-chat-bubble-user { background: linear-gradient(135deg, #4F46E5 0%, #4338CA 100%); color: #fff; border-bottom-right-radius: 4px; }
     .ai-chat-bubble-ai { background: #fff; color: #292524; border: 1px solid rgba(28, 25, 23, 0.08); border-bottom-left-radius: 4px; white-space: pre-wrap; }
-    .ai-chat-bubble-ai strong { color: #c11a06; }
+    .ai-chat-bubble-ai strong { color: #4338CA; }
     .ai-chat-input-area { display: flex; gap: 8px; padding: 12px; border-top: 1px solid rgba(28, 25, 23, 0.07); background: #fff; flex-shrink: 0; }
     .ai-chat-input {
         flex: 1; padding: 10px 14px; border: 1.5px solid rgba(28, 25, 23, 0.12); border-radius: 12px;
         font-size: 13px; outline: none; transition: border-color 0.15s, box-shadow 0.15s; background: #fafaf9;
         color: #1c1917;
     }
-    .ai-chat-input:focus { border-color: #E41F07; box-shadow: 0 0 0 3px rgba(228, 31, 7, 0.14); background: #fff; }
+    .ai-chat-input:focus { border-color: #4F46E5; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14); background: #fff; }
     .ai-chat-input::placeholder { color: #a8a29e; }
     .ai-chat-send {
-        width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #E41F07 0%, #c11a06 100%);
+        width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #4F46E5 0%, #4338CA 100%);
         color: #fff; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
         transition: opacity 0.15s, transform 0.15s; flex-shrink: 0;
     }
@@ -63,7 +63,7 @@
         font-size: 12px; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(28, 25, 23, 0.12);
         background: #fff; color: #57534e; cursor: pointer; transition: all 0.15s; white-space: nowrap;
     }
-    .ai-suggestion-chip:hover { border-color: #E41F07; color: #c11a06; background: #fce9e6; }
+    .ai-suggestion-chip:hover { border-color: #4F46E5; color: #4338CA; background: #fce9e6; }
     .ai-typing-dot {
         width: 7px; height: 7px; border-radius: 50%; background: #a8a29e;
         animation: aiTypingBounce 0.6s ease-in-out infinite;
@@ -78,13 +78,13 @@
     .dark .ai-chat-close:hover { background: rgba(255, 255, 255, 0.06); color: #f5f5f4; }
     .dark .ai-chat-messages { background: #101216; }
     .dark .ai-chat-bubble-ai { background: #1c1f26; border-color: rgba(255, 255, 255, 0.08); color: #e7e5e4; }
-    .dark .ai-chat-bubble-ai strong { color: #ffb199; }
+    .dark .ai-chat-bubble-ai strong { color: #a5b4fc; }
     .dark .ai-chat-input-area { background: #16181d; border-color: rgba(255, 255, 255, 0.08); }
     .dark .ai-chat-input { background: #101216; border-color: rgba(255, 255, 255, 0.12); color: #e7e5e4; }
     .dark .ai-chat-input:focus { background: #101216; }
     .dark .ai-chat-input::placeholder { color: #57534e; }
     .dark .ai-suggestion-chip { background: #1c1f26; border-color: rgba(255, 255, 255, 0.12); color: #a8a29e; }
-    .dark .ai-suggestion-chip:hover { border-color: #E41F07; color: #ffb199; background: rgba(228, 31, 7, 0.1); }
+    .dark .ai-suggestion-chip:hover { border-color: #4F46E5; color: #a5b4fc; background: rgba(79, 70, 229, 0.1); }
 
     @media (max-width: 440px) {
         .ai-chat-panel { width: calc(100vw - 32px); right: 16px; bottom: 76px; height: 460px; }
@@ -324,7 +324,7 @@
 
                         const ctx = canvas.getContext('2d');
                         const type = m.chart.type || 'bar';
-                        const colors = ['#E41F07', '#c11a06', '#FFA201', '#ffb199', '#FFA201', '#c11a06', '#E41F07', '#c11a06'];
+                        const colors = ['#4F46E5', '#4338CA', '#FFA201', '#a5b4fc', '#FFA201', '#4338CA', '#4F46E5', '#4338CA'];
 
                         this.charts[canvasId] = new Chart(ctx, {
                             type: type,

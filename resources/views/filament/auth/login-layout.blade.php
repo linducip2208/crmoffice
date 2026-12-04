@@ -18,7 +18,7 @@
         .fi-simple-main { width: 100%; max-width: 100% !important; padding: 0 !important; }
         .fi-layout-base { display: contents; }
         body { margin: 0; background: #fafaf9; }
-        :focus-visible { outline: 2px solid #059669; outline-offset: 2px; border-radius: 4px; }
+        :focus-visible { outline: 2px solid #4F46E5; outline-offset: 2px; border-radius: 4px; }
     </style>
 </head>
 <body class="font-sans bg-stone-50 text-stone-900 antialiased min-h-screen flex flex-col">
@@ -37,31 +37,31 @@
 <main class="flex-1">
     <div class="min-h-[calc(100vh-200px)] grid lg:grid-cols-2 gap-0">
         {{-- Left: hero brand panel (tanpa logo duplikat — identitas tunggal di header) --}}
-        <div class="hidden lg:flex relative bg-gradient-to-br from-[#E41F07] via-[#a31505] to-[#3d0602] p-12 flex-col justify-between overflow-hidden">
+        <div class="hidden lg:flex relative bg-gradient-to-br from-[#0B1530] via-[#2b2fbf] to-[#4F46E5] p-12 flex-col justify-between overflow-hidden">
             <div class="absolute inset-0 opacity-30"
-                 style="background-image: radial-gradient(circle at 30% 20%, rgba(255,162,1,.35), transparent 50%), radial-gradient(circle at 70% 80%, rgba(228,31,7,.45), transparent 50%);"></div>
+                 style="background-image: radial-gradient(circle at 30% 20%, rgba(6,182,212,.35), transparent 50%), radial-gradient(circle at 70% 80%, rgba(124,58,237,.4), transparent 50%);"></div>
 
             <div class="relative text-white pt-8">
-                <p class="text-xs font-bold uppercase tracking-widest text-orange-200/80 mb-4">Self-hostable Business CRM</p>
+                <p class="text-xs font-bold uppercase tracking-widest text-cyan-200/80 mb-4">Self-hostable Business CRM</p>
                 <h2 class="text-5xl font-extrabold leading-tight mb-4 tracking-tight">Kelola Bisnis Tanpa Batas</h2>
-                <p class="text-orange-100/90 text-lg leading-relaxed mb-8 max-w-md">CRM self-hosted lengkap untuk agency, freelancer, dan SMB. Clients, leads, invoices, projects, tickets — semua dalam satu dashboard.</p>
+                <p class="text-indigo-100/90 text-lg leading-relaxed mb-8 max-w-md">CRM self-hosted lengkap untuk agency, freelancer, dan SMB. Clients, leads, invoices, projects, tickets — semua dalam satu dashboard.</p>
                 <ul class="grid grid-cols-3 gap-4 max-w-md list-none p-0 m-0">
                     <li class="bg-white/10 p-4 rounded-2xl ring-1 ring-white/10">
                         <div class="text-sm font-bold">CRM Lengkap</div>
-                        <div class="text-xs text-orange-100/70 mt-1">Leads → Client</div>
+                        <div class="text-xs text-indigo-100/70 mt-1">Leads → Client</div>
                     </li>
                     <li class="bg-white/10 p-4 rounded-2xl ring-1 ring-white/10">
                         <div class="text-sm font-bold">Self-Hosted</div>
-                        <div class="text-xs text-orange-100/70 mt-1">Data milikmu</div>
+                        <div class="text-xs text-indigo-100/70 mt-1">Data milikmu</div>
                     </li>
                     <li class="bg-white/10 p-4 rounded-2xl ring-1 ring-white/10">
                         <div class="text-sm font-bold">BYO Integrasi</div>
-                        <div class="text-xs text-orange-100/70 mt-1">Tanpa lock-in</div>
+                        <div class="text-xs text-indigo-100/70 mt-1">Tanpa lock-in</div>
                     </li>
                 </ul>
             </div>
 
-            <div class="relative text-orange-200/60 text-xs">
+            <div class="relative text-indigo-200/60 text-xs">
                 &copy; {{ date('Y') }} {{ $appName }} &middot; Powered by Laravel
             </div>
         </div>

@@ -25,7 +25,7 @@
                     <input wire:model="timezone" class="w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-800">
                 </div>
             </div>
-            <button wire:click="saveProfile" class="mt-4 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-sm font-semibold">Save Profile</button>
+            <button wire:click="saveProfile" class="mt-4 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 text-sm font-semibold">Save Profile</button>
         </div>
 
         <div class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6">
@@ -44,7 +44,7 @@
                     <input wire:model="newPasswordConfirmation" type="password" class="w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-800">
                 </div>
             </div>
-            <button wire:click="changePassword" class="mt-4 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-sm font-semibold">Change Password</button>
+            <button wire:click="changePassword" class="mt-4 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 text-sm font-semibold">Change Password</button>
         </div>
 
         <div class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6">
@@ -70,7 +70,7 @@
 
             @else
                 <p class="mb-4 text-sm text-gray-700 dark:text-gray-300">Add extra security with TOTP (Time-based One-Time Password).</p>
-                <button wire:click="start2FaSetup" class="rounded-md bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-sm font-semibold">Enable 2FA</button>
+                <button wire:click="start2FaSetup" class="rounded-md bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 text-sm font-semibold">Enable 2FA</button>
             @endif
         </div>
 

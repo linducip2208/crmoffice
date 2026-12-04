@@ -22,7 +22,7 @@
         beforeDatasetDraw(chart, args) {
             chart.ctx.save();
             if (args.index === 0) {
-                chart.ctx.shadowColor = 'rgba(228, 31, 7, 0.45)';
+                chart.ctx.shadowColor = 'rgba(79, 70, 229, 0.45)';
                 chart.ctx.shadowBlur = 12;
             } else {
                 chart.ctx.shadowColor = 'rgba(245, 158, 11, 0.30)';
@@ -47,7 +47,7 @@
             ctx.beginPath();
             ctx.setLineDash([4, 4]);
             ctx.lineWidth = 1;
-            ctx.strokeStyle = 'rgba(228, 31, 7, 0.4)';
+            ctx.strokeStyle = 'rgba(79, 70, 229, 0.4)';
             ctx.moveTo(x, chartArea.top + 6);
             ctx.lineTo(x, chartArea.bottom);
             ctx.stroke();
@@ -56,8 +56,8 @@
                 ctx.beginPath();
                 ctx.setLineDash([]);
                 ctx.arc(el.element.x, el.element.y, 4, 0, Math.PI * 2);
-                ctx.fillStyle = el.datasetIndex === 0 ? '#E41F07' : '#f59e0b';
-                ctx.shadowColor = el.datasetIndex === 0 ? 'rgba(228,31,7,0.7)' : 'rgba(245,158,11,0.6)';
+                ctx.fillStyle = el.datasetIndex === 0 ? '#4F46E5' : '#f59e0b';
+                ctx.shadowColor = el.datasetIndex === 0 ? 'rgba(79,70,229,0.7)' : 'rgba(245,158,11,0.6)';
                 ctx.shadowBlur = 10;
                 ctx.fill();
                 ctx.shadowBlur = 0;
@@ -167,16 +167,16 @@
 
                 // Gradient fill vertikal (emerald → transparan) — nuansa futuristik yang tetap ringan.
                 const fillGradient = ctx.createLinearGradient(0, 0, 0, h);
-                fillGradient.addColorStop(0, 'rgba(228, 31, 7, 0.30)');
-                fillGradient.addColorStop(0.55, 'rgba(228, 31, 7, 0.08)');
-                fillGradient.addColorStop(1, 'rgba(228, 31, 7, 0.00)');
+                fillGradient.addColorStop(0, 'rgba(79, 70, 229, 0.30)');
+                fillGradient.addColorStop(0.55, 'rgba(79, 70, 229, 0.08)');
+                fillGradient.addColorStop(1, 'rgba(79, 70, 229, 0.00)');
 
                 const outstandingGradient = ctx.createLinearGradient(0, 0, 0, h);
                 outstandingGradient.addColorStop(0, 'rgba(245, 158, 11, 0.16)');
                 outstandingGradient.addColorStop(1, 'rgba(245, 158, 11, 0.00)');
 
                 const lineGradient = ctx.createLinearGradient(0, 0, w, 0);
-                lineGradient.addColorStop(0, '#E41F07');
+                lineGradient.addColorStop(0, '#4F46E5');
                 lineGradient.addColorStop(1, '#FFA201');
 
                 const { labels, rev, out } = this.slice;
@@ -198,7 +198,7 @@
                                 tension: 0.42,
                                 pointRadius: 0,
                                 pointHoverRadius: 5,
-                                pointHoverBackgroundColor: '#E41F07',
+                                pointHoverBackgroundColor: '#4F46E5',
                                 pointHoverBorderColor: '#ffffff',
                                 pointHoverBorderWidth: 2,
                                 pointHitRadius: 24,

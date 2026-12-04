@@ -2,7 +2,7 @@
     <div class="space-y-4">
         <div class="flex items-center gap-3">
             <label for="kanban-user-filter" class="text-sm font-medium text-gray-700 dark:text-gray-300">Filter by user:</label>
-            <select id="kanban-user-filter" wire:model.live="filterUser" class="rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900 text-sm focus:ring-emerald-500 focus:border-emerald-500">
+            <select id="kanban-user-filter" wire:model.live="filterUser" class="rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900 text-sm focus:ring-indigo-500 focus:border-indigo-500">
                 <option value="">All users</option>
                 @foreach($this->getUsers() as $id => $name)
                     <option value="{{ $id }}">{{ $name }}</option>
@@ -31,7 +31,7 @@
                         </div>
                         <div
                             class="kanban-list min-h-12 space-y-2 rounded-md transition"
-                            :class="dropTarget === {{ $col['id'] }} ? 'ring-2 ring-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/20' : ''"
+                            :class="dropTarget === {{ $col['id'] }} ? 'ring-2 ring-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/20' : ''"
                             data-status-id="{{ $col['id'] }}"
                             x-on:dragover.prevent="dropTarget = {{ $col['id'] }}"
                             x-on:dragleave="dropTarget = null"
@@ -39,13 +39,13 @@
                         >
                             @foreach($col['leads'] as $lead)
                                 <div
-                                    class="kanban-card block rounded-md bg-white dark:bg-gray-800 p-3 shadow-sm border border-gray-200 dark:border-gray-700 hover:border-emerald-500 cursor-grab active:cursor-grabbing"
+                                    class="kanban-card block rounded-md bg-white dark:bg-gray-800 p-3 shadow-sm border border-gray-200 dark:border-gray-700 hover:border-indigo-500 cursor-grab active:cursor-grabbing"
                                     draggable="true"
                                     x-on:dragstart="onDragStart($event, {{ $lead->id }}, {{ $col['id'] }})"
                                     x-on:dragend="onDragEnd()"
                                     data-lead-id="{{ $lead->id }}"
                                 >
-                                    <a href="/admin/leads/{{ $lead->id }}/edit" class="block rounded focus-visible:outline-2 focus-visible:outline-emerald-600">
+                                    <a href="/admin/leads/{{ $lead->id }}/edit" class="block rounded focus-visible:outline-2 focus-visible:outline-indigo-600">
                                         <div class="font-medium text-sm text-gray-900 dark:text-gray-100">{{ $lead->name }}</div>
                                         @if($lead->company)
                                             <div class="text-xs text-gray-500 mt-1">{{ $lead->company }}</div>
@@ -69,7 +69,7 @@
                                     <label class="mt-2 flex items-center gap-1.5 text-[11px] text-gray-500">
                                         <span class="sr-only">Pindah status {{ $lead->name }}</span>
                                         <select
-                                            class="w-full rounded border-gray-200 dark:border-gray-700 dark:bg-gray-900 text-[11px] py-1 focus:ring-emerald-500 focus:border-emerald-500"
+                                            class="w-full rounded border-gray-200 dark:border-gray-700 dark:bg-gray-900 text-[11px] py-1 focus:ring-indigo-500 focus:border-indigo-500"
                                             @change="$wire.call('moveLead', {{ $lead->id }}, parseInt($event.target.value))"
                                             aria-label="Pindah {{ $lead->name }} ke status lain"
                                         >

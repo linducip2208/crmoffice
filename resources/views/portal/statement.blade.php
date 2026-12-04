@@ -35,7 +35,7 @@
                 <div style="font-size:18px;font-weight:800;color:{{ $bucketTextColors[$key] }}">Rp {{ number_format($totals[$key], 0, ',', '.') }}</div>
             </div>
         @endforeach
-        <div class="card" style="text-align:center;padding:18px;background:linear-gradient(135deg,#059669,#0d9488);color:#fff">
+        <div class="card" style="text-align:center;padding:18px;background:linear-gradient(135deg,#4F46E5,#06B6D4);color:#fff">
             <div style="font-size:12px;text-transform:uppercase;letter-spacing:.06em;opacity:.8;margin-bottom:6px">Grand Total</div>
             <div style="font-size:20px;font-weight:800">Rp {{ number_format($grandTotal, 0, ',', '.') }}</div>
         </div>

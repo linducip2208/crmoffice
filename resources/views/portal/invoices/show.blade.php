@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="container">
-  <a href="{{ route('portal.invoices.index') }}" style="color:#059669;font-size:13px;font-weight:600;margin-bottom:12px;display:inline-block">&larr; Kembali ke daftar</a>
+  <a href="{{ route('portal.invoices.index') }}" style="color:#4F46E5;font-size:13px;font-weight:600;margin-bottom:12px;display:inline-block">&larr; Kembali ke daftar</a>
   <h1 style="font-size:24px;font-weight:800;margin-bottom:24px">Invoice {{ $invoice->number }}</h1>
 
   <div class="card">

@@ -19,8 +19,8 @@
             <p class="text-xs text-gray-500 mt-1">
               {{ $r['total_responses'] }} respons &middot; Tipe: <span class="uppercase font-medium text-gray-600">{{ $r['type'] }}</span>
               @if($r['is_required']) <span class="text-red-500 ml-1">*</span> @endif
-              @if($r['average'] !== null) &middot; Rata-rata: <strong class="text-emerald-600">{{ $r['average'] }}</strong> @endif
-              @if($r['nps_score'] !== null) &middot; NPS: <strong class="text-emerald-600">{{ $r['nps_score'] }}</strong> @endif
+              @if($r['average'] !== null) &middot; Rata-rata: <strong class="text-indigo-600">{{ $r['average'] }}</strong> @endif
+              @if($r['nps_score'] !== null) &middot; NPS: <strong class="text-indigo-600">{{ $r['nps_score'] }}</strong> @endif
             </p>
           </div>
         </div>
@@ -74,7 +74,7 @@
                     <span class="text-sm text-gray-500">{{ $d['count'] }} ({{ $d['percentage'] }}%)</span>
                   </div>
                   <div class="w-full bg-gray-100 rounded-full h-5 overflow-hidden">
-                    <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-500 flex items-center"
+                    <div class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 transition-all duration-500 flex items-center"
                          style="width:{{ $d['percentage'] }}%">
                       <span class="text-xs text-white font-semibold px-2 leading-none">{{ $d['percentage'] }}%</span>
                     </div>
@@ -90,7 +90,7 @@
         @elseif($r['type'] === 'rating')
           @if($r['average'] !== null)
             <div class="mb-4 flex items-center gap-2">
-              <span class="text-3xl font-extrabold text-emerald-600">{{ $r['average'] }}</span>
+              <span class="text-3xl font-extrabold text-indigo-600">{{ $r['average'] }}</span>
               <div class="flex items-center gap-0.5 text-amber-400">
                 @for($s = 1; $s <= 5; $s++)
                   <svg class="w-6 h-6" fill="{{ $s <= round($r['average']) ? 'currentColor' : 'none' }}" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
@@ -121,7 +121,7 @@
           @if($r['nps_score'] !== null)
             <div class="mb-6">
               <div class="flex items-end gap-4 mb-2">
-                <span class="text-4xl font-extrabold {{ $r['nps_score'] >= 50 ? 'text-emerald-600' : ($r['nps_score'] >= 0 ? 'text-amber-500' : 'text-red-500') }}">{{ $r['nps_score'] }}</span>
+                <span class="text-4xl font-extrabold {{ $r['nps_score'] >= 50 ? 'text-indigo-600' : ($r['nps_score'] >= 0 ? 'text-amber-500' : 'text-red-500') }}">{{ $r['nps_score'] }}</span>
                 <span class="text-sm text-gray-500 mb-1">NPS Score</span>
               </div>
 
@@ -131,7 +131,7 @@
                      style="width:{{ $r['detractor_pct'] }}%">{{ $r['detractor_pct'] }}%</div>
                 <div class="h-full bg-amber-400 transition-all duration-500 flex items-center justify-center text-xs text-white font-bold"
                      style="width:{{ $r['passive_pct'] }}%">{{ $r['passive_pct'] }}%</div>
-                <div class="h-full bg-emerald-500 transition-all duration-500 flex items-center justify-center text-xs text-white font-bold"
+                <div class="h-full bg-indigo-500 transition-all duration-500 flex items-center justify-center text-xs text-white font-bold"
                      style="width:{{ $r['promoter_pct'] }}%">{{ $r['promoter_pct'] }}%</div>
               </div>
               <div class="flex justify-between text-xs text-gray-500 mt-1">
@@ -146,10 +146,10 @@
             <div class="space-y-1">
               @foreach($r['distribution'] as $d)
                 <div class="flex items-center gap-2">
-                  <span class="text-xs font-semibold w-5 text-right shrink-0 {{ $d['zone'] === 'detractor' ? 'text-red-500' : ($d['zone'] === 'passive' ? 'text-amber-500' : 'text-emerald-600') }}">{{ $d['option'] }}</span>
+                  <span class="text-xs font-semibold w-5 text-right shrink-0 {{ $d['zone'] === 'detractor' ? 'text-red-500' : ($d['zone'] === 'passive' ? 'text-amber-500' : 'text-indigo-600') }}">{{ $d['option'] }}</span>
                   <div class="flex-1 bg-gray-100 rounded-full h-4 overflow-hidden">
                     <div class="h-full rounded-full transition-all duration-500
-                         {{ $d['zone'] === 'detractor' ? 'bg-red-400' : ($d['zone'] === 'passive' ? 'bg-amber-400' : 'bg-emerald-500') }}"
+                         {{ $d['zone'] === 'detractor' ? 'bg-red-400' : ($d['zone'] === 'passive' ? 'bg-amber-400' : 'bg-indigo-500') }}"
                          style="width:{{ $d['percentage'] }}%"></div>
                   </div>
                   <span class="text-xs text-gray-500 w-8 text-right shrink-0">{{ $d['count'] }}</span>

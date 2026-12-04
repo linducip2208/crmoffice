@@ -69,7 +69,7 @@
                 @if(empty($hasData))
                     <div class="flex flex-col items-center justify-center h-full text-center py-10" role="status">
                         <p class="text-sm font-semibold text-stone-700">Belum ada data pendapatan</p>
-                        <p class="text-xs text-stone-500 mt-1">Buat invoice pertama untuk melihat tren di sini. <a href="/admin/invoices/create" class="text-emerald-700 font-semibold hover:underline">Buat invoice →</a></p>
+                        <p class="text-xs text-stone-500 mt-1">Buat invoice pertama untuk melihat tren di sini. <a href="/admin/invoices/create" class="text-indigo-700 font-semibold hover:underline">Buat invoice →</a></p>
                     </div>
                 @endif
                 <canvas x-ref="canvas" aria-label="Grafik pendapatan bulanan" role="img"></canvas>

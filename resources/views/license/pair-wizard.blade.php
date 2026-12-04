@@ -9,11 +9,11 @@
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;min-height:100vh;background:linear-gradient(135deg,#022c22,#064e3b 55%,#022c22);display:flex;align-items:center;justify-content:center;padding:40px 16px;color:#0f172a}
   a{border-radius:4px}
-  a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #10b981;outline-offset:2px}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #4F46E5;outline-offset:2px}
   .wrap{width:100%;max-width:560px}
   .hero{text-align:center;margin-bottom:24px}
-  .icon-ring{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);border-radius:16px;margin-bottom:16px;animation:pulse-ring 2.5s cubic-bezier(.66,0,0,1) infinite}
-  @keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(16,185,129,.4)}70%{box-shadow:0 0 0 12px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+  .icon-ring{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;background:rgba(79,70,229,.12);border:1px solid rgba(79,70,229,.35);border-radius:16px;margin-bottom:16px;animation:pulse-ring 2.5s cubic-bezier(.66,0,0,1) infinite}
+  @keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(79,70,229,.4)}70%{box-shadow:0 0 0 12px rgba(79,70,229,0)}100%{box-shadow:0 0 0 0 rgba(79,70,229,0)}}
   @media (prefers-reduced-motion:reduce){.icon-ring{animation:none}}
   .hero h1{font-size:30px;font-weight:800;color:#fff;letter-spacing:-.02em}
   .hero p{color:#a7f3d0;margin-top:8px;font-size:14px}
@@ -26,14 +26,14 @@
   .domain .auto{margin-left:auto;font-size:11px;color:#94a3b8}
   .hint{font-size:12px;color:#64748b;margin-top:6px}
   input[type=text]{display:block;width:100%;padding:14px 16px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;font-family:ui-monospace,monospace;font-size:15px;text-transform:uppercase;letter-spacing:.08em;text-align:center;color:#0f172a}
-  input[type=text]:focus{border-color:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.15);outline:none}
+  input[type=text]:focus{border-color:#4F46E5;box-shadow:0 0 0 3px rgba(79,70,229,.15);outline:none}
   input[type=text]::placeholder{color:#cbd5e1}
-  button[type=submit]{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;background:linear-gradient(135deg,#10b981,#0d9488);color:#fff;font-weight:700;font-size:15px;border:none;border-radius:10px;cursor:pointer;box-shadow:0 8px 24px -8px rgba(16,185,129,.5)}
+  button[type=submit]{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;background:linear-gradient(135deg,#4F46E5,#06B6D4);color:#fff;font-weight:700;font-size:15px;border:none;border-radius:10px;cursor:pointer;box-shadow:0 8px 24px -8px rgba(79,70,229,.5)}
   button[type=submit]:hover:not(:disabled){filter:brightness(1.05)}
   button[type=submit]:disabled{opacity:.5;cursor:not-allowed}
   .foot{border-top:1px solid #f1f5f9;background:#f8fafc;padding:20px 28px}
   .foot p{font-size:12px;color:#64748b;text-align:center;line-height:1.7}
-  .foot a{color:#059669;font-weight:600}
+  .foot a{color:#4F46E5;font-weight:600}
   .note{text-align:center;font-size:12px;color:#6ee7b7;margin-top:24px}
   .note code{color:#a7f3d0}
 </style>

@@ -17,7 +17,7 @@
                                 'budget' => ['bg' => '#dcfce7', 'text' => '#15803d', 'label' => 'Budget'],
                                 'value' => ['bg' => '#dbeafe', 'text' => '#1d4ed8', 'label' => 'Value'],
                                 'mid' => ['bg' => '#fef3c7', 'text' => '#92400e', 'label' => 'Mid'],
-                                'premium' => ['bg' => '#f3e8ff', 'text' => '#0d9488', 'label' => 'Premium'],
+                                'premium' => ['bg' => '#f3e8ff', 'text' => '#06B6D4', 'label' => 'Premium'],
                             ];
                         @endphp
 
@@ -80,7 +80,7 @@
                                     @else
                                         <button type="button"
                                                 wire:click="importPreset('{{ $preset['key'] }}')"
-                                                style="width:100%;padding:9px 16px;border-radius:8px;font-size:13px;font-weight:600;border:none;cursor:pointer;background:linear-gradient(135deg,#059669,#0d9488);color:#fff;transition:opacity .2s"
+                                                style="width:100%;padding:9px 16px;border-radius:8px;font-size:13px;font-weight:600;border:none;cursor:pointer;background:linear-gradient(135deg,#4F46E5,#06B6D4);color:#fff;transition:opacity .2s"
                                                 onmouseover="this.style.opacity='0.9'"
                                                 onmouseout="this.style.opacity='1'">
                                             Gunakan Provider

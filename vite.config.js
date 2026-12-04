@@ -16,6 +16,7 @@ export default defineConfig({
             refresh: true,
             fonts: [
                 bunny('Inter', { weights: [400, 500, 600, 700, 800] }),
+                bunny('Plus Jakarta Sans', { weights: [600, 700, 800] }),
                 bunny('JetBrains Mono', { weights: [400, 500, 700] }),
             ],
         }),

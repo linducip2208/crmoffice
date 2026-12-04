@@ -593,6 +593,125 @@
 .dark .till-mobile-link { color: #e7e5e4; }
 
 /* ============================================================ */
+/* TILLORA 100% — token asli template (indigo #4F46E5, navy,   */
+/* cyan; bg #F3F5FA; radius 14; Inter + Plus Jakarta Sans).   */
+/* Layer final: menimpa skin CRMS/emerald. Core utuh.          */
+/* ============================================================ */
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+@layer base {
+    :root {
+        --crm-accent: 79 70 229;
+        --crm-accent-strong: 67 56 202;
+        --crm-accent-deep: 6 182 212;
+        --crm-ink: 30 38 57;
+        --crm-ink-soft: 71 82 106;
+        --crm-muted: 99 112 137;
+        --crm-muted-soft: 205 212 226;
+        --crm-line: 228 232 241;
+        --crm-line-soft: 238 241 247;
+        --crm-surface: 255 255 255;
+        --crm-surface-soft: 247 248 252;
+        --crm-app-bg: #F3F5FA;
+        --crm-radius-sm: 10px;
+        --crm-radius-md: 14px;
+        --crm-radius-lg: 20px;
+        --crm-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 8px -2px rgba(15, 23, 42, 0.06);
+        --crm-shadow-md: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 28px -12px rgba(30, 41, 80, 0.18);
+        --crm-nav-active: #4F46E5;
+    }
+    body { background-color: #F3F5FA; font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+    h1, h2, h3, .fi-page-header-heading, .fi-section-header-heading, .fi-wi-stats-overview-stat-value, .fi-header-heading {
+        font-family: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    }
+    .dark body, .dark .fi-main { background-color: #070C1A; }
+}
+
+/* Sidebar (cadangan bila topnav mati): putih, aktif indigo */
+.fi-sidebar { background: #ffffff !important; border-right: 1px solid #E4E8F1; }
+.fi-sidebar-item-button { border-radius: 10px; color: #47526A; }
+.fi-sidebar-item-button:hover { background-color: rgba(79, 70, 229, 0.06); transform: none; }
+.fi-sidebar-item-active > .fi-sidebar-item-button { background: rgba(79, 70, 229, 0.1); color: #4F46E5; }
+.dark .fi-sidebar { background: #0F172B !important; border-right-color: #1E2942; }
+
+/* Topbar Tillora: 66px putih + nav 50px */
+.till-topbar { min-height: 66px; border-bottom: 1px solid #E4E8F1; }
+.till-navrow { min-height: 50px; border-bottom: 1px solid #E4E8F1; }
+.till-navlink { font-size: 13px; font-weight: 600; color: #47526A; }
+.till-navlink:hover, .till-navlink.till-active { color: #4F46E5; }
+.till-navlink.till-active { border-bottom-color: #4F46E5; }
+.till-mega { border: 1px solid #E4E8F1; border-radius: 14px; box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 28px 60px -20px rgba(15,23,60,0.32); }
+.till-mega-link:hover { background: rgba(79, 70, 229, 0.06); }
+.till-mega-link.till-active { background: rgba(79, 70, 229, 0.1); }
+.till-mega-link:hover .till-mega-ico, .till-mega-link.till-active .till-mega-ico { background: #4F46E5; border-color: #4F46E5; }
+.till-mega-feature { background: linear-gradient(135deg, #4F46E5 0%, #0B1530 100%); border-radius: 14px; }
+.till-mobile-link.till-active { background: rgba(79, 70, 229, 0.1); color: #4F46E5; }
+.till-navbtn { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+
+/* Kartu Tillora: radius 14, border #E4E8F1, shadow slate */
+.fi-section { border-radius: 14px; border: 1px solid #E4E8F1; background: #ffffff; box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 2px 8px -2px rgba(15,23,42,0.06); }
+.fi-section:hover { box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 12px 28px -12px rgba(30,41,80,0.18); }
+.fi-section-header { padding: 1.35rem; }
+.fi-section-content-ctn > .fi-section-content { padding: 1.35rem; }
+.fi-wi-stats-overview-stat { border-radius: 14px; border: 1px solid #E4E8F1; background: #ffffff; }
+.fi-wi-stats-overview-stat:hover { transform: none; border-color: rgba(79,70,229,0.35); box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 12px 28px -12px rgba(30,41,80,0.18); }
+.fi-wi-stats-overview-stat-value { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-size: 26px; }
+.fi-wi-stats-overview-stat-label { color: #637089; }
+.dark .fi-section, .dark .fi-wi-stats-overview-stat { background: #0F172B; border-color: #1E2942; }
+
+/* Tombol primer indigo Tillora */
+.fi-btn-color-primary.fi-btn-style-filled,
+.fi-btn-color-primary:not(.fi-btn-style-outlined):not(.fi-btn-style-ghost) {
+    background: linear-gradient(135deg, #4F46E5 0%, #4338CA 100%);
+    box-shadow: 0 1px 2px rgba(79, 70, 229, 0.25);
+    border: 0; border-radius: 10px;
+}
+.fi-btn-color-primary.fi-btn-style-filled:hover,
+.fi-btn-color-primary:not(.fi-btn-style-outlined):not(.fi-btn-style-ghost):hover {
+    transform: none; filter: brightness(1.06);
+    box-shadow: 0 1px 2px rgba(79,70,229,0.3), 0 8px 20px -6px rgba(79,70,229,0.45);
+}
+.fi-btn { border-radius: 10px !important; font-weight: 600 !important; }
+
+/* Focus ring indigo */
+.fi-input:focus, .fi-select-input:focus, .fi-fo-textarea:focus {
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    border-color: rgb(var(--crm-accent));
+}
+:focus-visible { outline-color: #4F46E5; }
+* { scrollbar-color: rgba(99, 112, 137, 0.3) transparent; }
+*::-webkit-scrollbar-thumb { background: rgba(99, 112, 137, 0.25); }
+*::-webkit-scrollbar-thumb:hover { background: rgba(79, 70, 229, 0.45); }
+
+/* Tabel Tillora */
+.fi-ta-ctn { border: 1px solid #E4E8F1; border-radius: 14px; overflow: hidden; background: #ffffff; }
+.fi-ta-header-cell { text-transform: none; font-size: 12px; font-weight: 700; color: #1E2639; background: #F7F8FC; padding: 0.9rem 1rem; }
+.fi-ta-cell { padding: 0.9rem 1rem; font-size: 13px; color: #1E2639; }
+.fi-ta-row { border-bottom: 1px solid #EEF1F7; }
+.fi-ta-row:hover { background-color: rgba(79, 70, 229, 0.04); }
+.dark .fi-ta-ctn { background: #0F172B; border-color: #1E2942; }
+
+/* Badge & KPI nuansa Tillora */
+.fi-badge { border-radius: 999px !important; }
+.kpi-category-icon { background: rgba(79, 70, 229, 0.1); color: #4F46E5; }
+.kpi-card:hover { border-color: rgba(79, 70, 229, 0.35); }
+.kpi-card:hover .kpi-card-icon { color: #4F46E5; border-color: rgba(79, 70, 229, 0.4); }
+.kpi-trend-up { background: rgba(5,150,105,0.1); color: #059669; }
+.rc-delta-up { background: rgba(5,150,105,0.1); color: #059669; }
+.rc-period-btn-active {
+    background: linear-gradient(135deg, #4F46E5 0%, #4338CA 100%);
+    box-shadow: 0 1px 2px rgba(79, 70, 229, 0.3), 0 4px 10px -2px rgba(79,70,229,0.4);
+}
+.fi-page-header-heading { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-size: 26px; color: #1E2639; }
+.fi-page-sub-heading, .fi-section-header-description { color: #637089; }
+
+/* Login Tillora: panel navy→indigo */
+.fi-login-clean { background: #F3F5FA; }
+.fi-login-form { border-radius: 14px; border: 1px solid #E4E8F1; box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 2px 8px -2px rgba(15,23,42,0.06); }
+
+/* ============================================================ */
 /* GANTT CHART (/admin/task-gantt) — vendor base + tema emerald  */
 /* ============================================================ */
 

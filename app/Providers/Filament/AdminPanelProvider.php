@@ -59,10 +59,10 @@ class AdminPanelProvider extends PanelProvider
             )
             ->brandName(fn () => config('app.name'))
             ->favicon(asset('favicon.svg'))
-            ->brandLogo(fn () => new HtmlString('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" width="32" height="32" aria-hidden="true"><rect width="48" height="48" rx="12" fill="url(#lg)"/><path d="M14 20l6-6 8 8-6 6-8-8z" fill="#fff" opacity="0.9"/><path d="M22 27l6-6 8 8-6 6-8-8z" fill="#fff" opacity="0.6"/><defs><linearGradient id="lg" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#E41F07"/><stop offset="1" stop-color="#FFA201"/></linearGradient></defs></svg>'))
+            ->brandLogo(fn () => new HtmlString('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" width="32" height="32" aria-hidden="true"><rect width="48" height="48" rx="12" fill="url(#lg)"/><path d="M14 20l6-6 8 8-6 6-8-8z" fill="#fff" opacity="0.9"/><path d="M22 27l6-6 8 8-6 6-8-8z" fill="#fff" opacity="0.6"/><defs><linearGradient id="lg" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#4F46E5"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs></svg>'))
             ->colors([
-                'primary' => Color::hex('#E41F07'),
-                'gray' => Color::Stone,
+                'primary' => Color::hex('#4F46E5'),
+                'gray' => Color::hex('#637089'),
             ])
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->darkMode(true)

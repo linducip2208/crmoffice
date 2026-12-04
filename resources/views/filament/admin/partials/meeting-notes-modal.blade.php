@@ -16,7 +16,7 @@
             :disabled="loading || !rawNotes.trim()"
             x-html="loading ? spinner : '✨ Generate dengan AI'"
             class="inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-white shadow-sm transition disabled:opacity-50"
-            :class="loading ? 'bg-gray-400 cursor-wait' : 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700'"
+            :class="loading ? 'bg-gray-400 cursor-wait' : 'bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-700 hover:to-cyan-700'"
         ></button>
         <span x-show="error" x-text="error" class="text-sm text-danger-600"></span>
     </div>
@@ -106,7 +106,7 @@
                     @click="save"
                     :disabled="saving"
                     x-html="saving ? savingSpinner : 'Simpan Catatan Meeting'"
-                    class="inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-white shadow-sm bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 transition disabled:opacity-50"
+                    class="inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold text-white shadow-sm bg-gradient-to-r from-indigo-500 to-cyan-600 hover:from-indigo-600 hover:to-cyan-700 transition disabled:opacity-50"
                 ></button>
                 <span x-show="saveError" x-text="saveError" class="text-sm text-danger-600"></span>
             </div>

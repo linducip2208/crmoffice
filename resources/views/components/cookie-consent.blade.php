@@ -26,7 +26,7 @@
                 Hanya Essential
             </button>
             <button @click="acceptAll()"
-                class="px-4 py-2 text-sm font-semibold text-white bg-gradient-to-br from-emerald-600 to-teal-600 rounded-lg shadow-md shadow-emerald-600/25 hover:brightness-105 hover:-translate-y-px transition">
+                class="px-4 py-2 text-sm font-semibold text-white bg-gradient-to-br from-indigo-600 to-cyan-600 rounded-lg shadow-md shadow-indigo-600/25 hover:brightness-105 hover:-translate-y-px transition">
                 Terima Semua
             </button>
         </div>
